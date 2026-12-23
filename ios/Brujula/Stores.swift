@@ -7,6 +7,8 @@ final class ReflectionStore: ObservableObject {
     @Published private(set) var state = ReflectionState()
     @Published var error: String?
     @Published private(set) var ready = false
+    var onSave: ((Data) -> Void)?
+    var onClear: (() -> Void)?
     private var url: URL?
     private let directory: () throws -> URL
     private let readFile: (URL) throws -> Data
@@ -37,14 +39,16 @@ final class ReflectionStore: ObservableObject {
     }
 
     @discardableResult
-    func commit(_ candidate: ReflectionState) -> Bool {
+    func commit(_ candidate: ReflectionState, clearing: Bool = false) -> Bool {
         do {
             let target = try url ?? directory().appendingPathComponent("reflections.json")
-            try writeFile(candidate.encoded(), target)
+            let data = try candidate.encoded()
+            try writeFile(data, target)
             url = target
             state = candidate
             ready = true
             error = nil
+            if clearing { onClear?() } else { onSave?(data) }
             return true
         } catch {
             self.error = (error as? ReflectionError)?.errorDescription ?? localized("Changes could not be saved")
@@ -206,7 +210,7 @@ final class ReminderStore: ObservableObject {
             if FileManager.default.fileExists(atPath: destination.path) { original = try readFile(destination) }
             _ = try await replace(ReminderSchedule())
             try writeFile(JSONEncoder().encode(ReminderSchedule()), destination); preferencesChanged = true
-            guard reflections.commit(ReflectionState()) else { throw CocoaError(.fileWriteUnknown) }
+            guard reflections.commit(ReflectionState(), clearing: true) else { throw CocoaError(.fileWriteUnknown) }
             url = destination; schedule = ReminderSchedule(); loaded = true; nextDate = nil; error = nil
             await clearDelivered(); return true
         } catch {

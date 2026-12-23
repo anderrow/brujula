@@ -17,6 +17,7 @@ struct BrujulaApp: App {
     @UIApplicationDelegateAdaptor(ApplicationDelegate.self) private var delegate
     @StateObject private var store = ReflectionStore()
     @StateObject private var reminders = ReminderStore()
+    @StateObject private var backups = AutomaticBackups()
     @AppStorage(AppLanguage.preferenceKey) private var language = AppLanguage.system.rawValue
     @Environment(\.scenePhase) private var phase
 
@@ -25,11 +26,20 @@ struct BrujulaApp: App {
             HomeView()
                 .environmentObject(store)
                 .environmentObject(reminders)
+                .environmentObject(backups)
                 .environment(\.locale, (AppLanguage(rawValue: language) ?? .system).locale)
                 .tint(Palette.green)
                 .preferredColorScheme(.light)
+                .onAppear {
+                    store.onSave = backups.schedule
+                    store.onClear = backups.disable
+                }
                 .task(id: phase) {
-                    if phase == .active { if !store.ready { store.reload() }; await reminders.refresh() }
+                    if phase == .active {
+                        if !store.ready { store.reload() }
+                        if backups.enabled, store.ready, let data = try? store.state.encoded() { backups.schedule(data) }
+                        await reminders.refresh()
+                    } else { backups.flush() }
                 }
                 .task(id: language) {
                     if phase == .active { await reminders.refresh() }

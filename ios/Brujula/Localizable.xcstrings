@@ -1,6 +1,510 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Automatic backups": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic backups"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copias automáticas"
+          }
+        }
+      }
+    },
+    "Set up automatic backups": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up automatic backups"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar copias automáticas"
+          }
+        }
+      }
+    },
+    "Choose a folder": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a folder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir carpeta"
+          }
+        }
+      }
+    },
+    "Back up now": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer una copia ahora"
+          }
+        }
+      }
+    },
+    "Turn off automatic backups": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off automatic backups"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivar copias automáticas"
+          }
+        }
+      }
+    },
+    "Turn off automatic backups?": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off automatic backups?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Desactivar las copias automáticas?"
+          }
+        }
+      }
+    },
+    "Brújula will forget the folder and key on this device. Existing files will stay in the folder. Keep your key to open them.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula will forget the folder and key on this device. Existing files will stay in the folder. Keep your key to open them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula olvidará la carpeta y la clave en este dispositivo. Las copias anteriores seguirán en la carpeta. Conserva la clave para poder abrirlas."
+          }
+        }
+      }
+    },
+    "Choose a local or synced folder. Brújula will save the first backup now and keep the latest three from this device as you make changes. Your provider handles syncing.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a local or synced folder. Brújula will save the first backup now and keep the latest three from this device as you make changes. Your provider handles syncing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una carpeta local o sincronizada. Brújula guardará la primera copia ahora y conservará las tres últimas de este dispositivo tras los cambios. Tu proveedor se encarga de la sincronización."
+          }
+        }
+      }
+    },
+    "Last backup in the folder": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last backup in the folder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última copia en la carpeta"
+          }
+        }
+      }
+    },
+    "Couldn’t update the backup. Check folder access or save a manual backup.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t update the backup. Check folder access or save a manual backup."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo actualizar la copia. Comprueba el acceso a la carpeta o guarda una copia manual."
+          }
+        }
+      }
+    },
+    "Some older versions couldn’t be removed. Check folder permissions.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some older versions couldn’t be removed. Check folder permissions."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron eliminar todas las versiones antiguas. Revisa los permisos de la carpeta."
+          }
+        }
+      }
+    },
+    "Saving backup…": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving backup…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardando la copia…"
+          }
+        }
+      }
+    },
+    "Save your recovery key": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save your recovery key"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda tu clave de recuperación"
+          }
+        }
+      }
+    },
+    "Recovery key": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recovery key"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clave de recuperación"
+          }
+        }
+      }
+    },
+    "Save it separately, for example in your password manager. It’s only shown now. If you lose your device and this key, no one can recover your data.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save it separately, for example in your password manager. It’s only shown now. If you lose your device and this key, no one can recover your data."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guárdala por separado, por ejemplo, en tu gestor de contraseñas. Solo se muestra ahora. Sin ella nadie podrá recuperar tus datos si pierdes el dispositivo."
+          }
+        }
+      }
+    },
+    "This key opens only the backup you’re about to save.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This key opens only the backup you’re about to save."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta clave abre únicamente la copia que vas a guardar."
+          }
+        }
+      }
+    },
+    "Copy key": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy key"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar clave"
+          }
+        }
+      }
+    },
+    "Key copied": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key copied"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clave copiada"
+          }
+        }
+      }
+    },
+    "I’ve saved the key somewhere safe": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I’ve saved the key somewhere safe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He guardado la clave en un lugar seguro"
+          }
+        }
+      }
+    },
+    "Manual backups use the same recovery key.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manual backups use the same recovery key."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las copias manuales usan la misma clave de recuperación."
+          }
+        }
+      }
+    },
+    "Unlock encrypted backup": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock encrypted backup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir copia cifrada"
+          }
+        }
+      }
+    },
+    "Enter the key you saved when you created this backup. You can review the import before replacing your data.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the key you saved when you created this backup. You can review the import before replacing your data."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce la clave que guardaste al crear la copia. Podrás revisar la importación antes de sustituir tus datos."
+          }
+        }
+      }
+    },
+    "Couldn’t open the backup. Check your key and the file. Your data is unchanged.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t open the backup. Check your key and the file. Your data is unchanged."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir la copia. Comprueba la clave y el archivo. Tus datos siguen intactos."
+          }
+        }
+      }
+    },
+    "Save encrypted backup": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save encrypted backup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar copia cifrada"
+          }
+        }
+      }
+    },
+    "Includes your wheel, notes and history. You can also restore older Brújula backups.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Includes your wheel, notes and history. You can also restore older Brújula backups."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluye la rueda, las notas y el historial. También puedes restaurar copias antiguas de Brújula."
+          }
+        }
+      }
+    },
+    "The recovery file is unencrypted. Store it somewhere private.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The recovery file is unencrypted. Store it somewhere private."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo de recuperación se guarda sin cifrar. Guárdalo en un lugar privado."
+          }
+        }
+      }
+    },
+    "Automatic backups will stop. Existing external files will be kept.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic backups will stop. Existing external files will be kept."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las copias automáticas se detendrán y los archivos externos se conservarán."
+          }
+        }
+      }
+    },
+    "Check-ins in this backup · %lld": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check-ins in this backup · %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evaluaciones en esta copia · %lld"
+          }
+        }
+      }
+    },
     "Your notes": {
       "comment": "Brújula interface text.",
       "extractionState": "manual",

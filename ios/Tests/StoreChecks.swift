@@ -83,7 +83,18 @@ struct StoreChecks {
         try corrupt.write(to: remindersURL)
         let invalidReminders = ReminderStore(directory: { directory }, notifications: notifications)
         let failingReflections = ReflectionStore(directory: { directory }, write: { _, _ in throw CocoaError(.fileWriteNoPermission) })
+        var backups: [Data] = []
+        var stopped = 0
+        for store in [reflections, failingReflections] {
+            store.onSave = { backups.append($0) }
+            store.onClear = { stopped += 1 }
+        }
+        check(reflections.commit(valid), "Save a valid state before attempting reset.")
+        let savedData = try valid.encoded()
+        check(backups == [savedData], "Only a successful commit schedules the exact stored data.")
+        check(!failingReflections.commit(ReflectionState()), "Reject an unwritable state.")
         let reset = await invalidReminders.resetReflections(failingReflections)
+        check(stopped == 0 && backups == [savedData], "Failed writes and resets must not affect backups.")
         let reminderBytes = try Data(contentsOf: remindersURL)
         let reflectionBytes = try Data(contentsOf: reflectionsURL)
         check(!reset && reminderBytes == corrupt && !invalidReminders.loaded, "Failed reset must restore invalid preference bytes and validity state.")
@@ -92,6 +103,7 @@ struct StoreChecks {
         let expectedReflections = try valid.encoded()
         check(reflectionBytes == expectedReflections, "Failed reset must preserve the original reflections.")
         let completed = await invalidReminders.resetReflections(reflections)
+        check(stopped == 1 && backups == [savedData], "Reset stops backups without exporting an empty wheel.")
         check(completed && notifications.requests.isEmpty, "Confirmed reset must clear reflections and pending requests.")
         check(reflections.ready && reflections.state == ReflectionState(), "Confirmed reset must leave a usable fresh installation.")
         print("Native store recovery, notification rollback and compound reset checks passed.")

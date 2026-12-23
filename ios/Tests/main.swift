@@ -51,6 +51,22 @@ let scores = draft["scores"] as! [String: Any]
 require(scores.count == 8 && scores.values.allSatisfy { $0 is NSNull }, "Android backups require explicit nulls for unrated areas.")
 
 let backup = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))
+let encrypted = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1] + ".encrypted"))
+let webBackup = try JSONDecoder().decode(PrivateBackup.self, from: encrypted)
+let fixtureKey = PrivateBackup.displayKey(Data((0..<32).map { UInt8($0) }))
+let webState = try webBackup.restore(key: fixtureKey.lowercased().replacingOccurrences(of: "-", with: " "))
+require(webState.draft.note(.health) == String(repeating: "🌱", count: 10_000) &&
+        webState.history.first?.wheel.note(.health) == "Walk by the canal.", "Read encrypted web backups without losing history.")
+let deviceKey = PrivateBackup.generateKey()
+let deviceBackup = try PrivateBackup.seal(webState.encoded(), key: deviceKey)
+let deviceFile = try JSONDecoder().decode(PrivateBackup.self, from: deviceBackup)
+let deviceState = try deviceFile.restore(key: PrivateBackup.displayKey(deviceKey))
+require(deviceState == webState, "Private iPhone backups must preserve the entire state.")
+require((try? deviceFile.restore(key: fixtureKey)) == nil, "A different key cannot restore a backup.")
+var damaged = deviceFile.payload
+damaged[12] ^= 1
+let unreadable = PrivateBackup(format: deviceFile.format, payload: damaged)
+require((try? unreadable.restore(key: PrivateBackup.displayKey(deviceKey))) == nil, "Reject damaged backups.")
 var restored = try ReflectionState.decode(backup)
 require(restored.version == 2 && restored.locale == "en", "The Android backup must migrate to the iPhone format.")
 require(restored.draft.score(.health) == 0 && restored.draft.note(.health) == "Walk by the canal.", "Android scores and notes must survive migration.")

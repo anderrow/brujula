@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 enum Area: String, CaseIterable, Identifiable, Codable {
     case health, work, finances, family, friends, partner, leisure, growth
@@ -112,6 +113,57 @@ struct ReflectionState: Codable, Equatable {
         let data = try encoder.encode(self)
         guard data.count <= Self.maximumBytes else { throw ReflectionError.tooLarge }
         return data
+    }
+}
+
+struct PrivateBackup: Codable {
+    static let identifier = "brujula-secure-v1"
+    static let maximumFileBytes = 11_000_000
+    let format: String
+    let payload: Data
+
+    static func generateKey() -> Data {
+        SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
+    }
+
+    static func displayKey(_ key: Data) -> String {
+        stride(from: 0, to: key.count, by: 4).map { offset in
+            key[offset..<offset + 4].map { String(format: "%02X", $0) }.joined()
+        }.joined(separator: "-")
+    }
+
+    static func parseKey(_ text: String) throws -> Data {
+        let hex = text.filter { !$0.isWhitespace && $0 != "-" }
+        guard hex.utf8.count == 64, hex.allSatisfy({ $0.isASCII && $0.isHexDigit }) else {
+            throw ReflectionError.invalidBackup
+        }
+        var result = Data()
+        var rest = hex[...]
+        while !rest.isEmpty {
+            guard let byte = UInt8(rest.prefix(2), radix: 16) else { throw ReflectionError.invalidBackup }
+            result.append(byte)
+            rest = rest.dropFirst(2)
+        }
+        return result
+    }
+
+    static func seal(_ data: Data, key: Data) throws -> Data {
+        guard data.count <= ReflectionState.maximumBytes, key.count == 32 else { throw ReflectionError.invalidBackup }
+        let box = try AES.GCM.seal(data, using: SymmetricKey(data: key), authenticating: Data(identifier.utf8))
+        guard let combined = box.combined else { throw ReflectionError.invalidBackup }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
+        return try encoder.encode(PrivateBackup(format: identifier, payload: combined))
+    }
+
+    func restore(key: String) throws -> ReflectionState {
+        guard format == Self.identifier, (28...ReflectionState.maximumBytes + 28).contains(payload.count) else {
+            throw ReflectionError.invalidBackup
+        }
+        let box = try AES.GCM.SealedBox(combined: payload)
+        let data = try AES.GCM.open(box, using: SymmetricKey(data: Self.parseKey(key)),
+                                    authenticating: Data(Self.identifier.utf8))
+        return try ReflectionState.decode(data)
     }
 }
 

@@ -13,6 +13,7 @@ struct HomeView: View {
     @State private var exportFile = false
     @State private var backup: BackupDocument?
     @State private var imported: ReflectionState?
+    @State private var encrypted: PrivateBackup?
     @State private var restore = false
     @State private var reset = false
     @State private var notice: String?
@@ -42,7 +43,7 @@ struct HomeView: View {
     }
 
     private enum Sheet: String, Identifiable {
-        case settings, reminders
+        case settings, reminders, unlock
         var id: String { rawValue }
     }
 
@@ -81,6 +82,13 @@ struct HomeView: View {
             switch destination {
             case .settings: settings
             case .reminders: ReminderEditor(schedule: reminders.schedule)
+            case .unlock:
+                if let encrypted {
+                    UnlockBackup(file: encrypted) { candidate in
+                        imported = candidate
+                        dismissSettings { restore = true }
+                    }
+                }
             }
         }
         .alert(localized("Save check-in"), isPresented: $savingCheckIn) {
@@ -97,7 +105,10 @@ struct HomeView: View {
                 imported = nil
             }
             Button("Cancel", role: .cancel) { imported = nil }
-        } message: { Text("This replaces the scores, notes, and check-ins on this device.") }
+        } message: {
+            Text(localized("This replaces the scores, notes, and check-ins on this device.") + "\n" +
+                 localizedFormat("Check-ins in this backup · %lld", imported?.history.count ?? 0))
+        }
         .alert(localized("Clear local data?"), isPresented: $reset) {
             Button("Clear data", role: .destructive) {
                 Task {
@@ -105,7 +116,10 @@ struct HomeView: View {
                 }
             }
             Button("Cancel", role: .cancel) {}
-        } message: { Text("This deletes your local scores, notes, and check-ins and turns off reminders. Export a backup first if you want to keep them.") }
+        } message: {
+            Text(localized("This deletes your local scores, notes, and check-ins and turns off reminders. Export a backup first if you want to keep them.") + " " +
+                 localized("Automatic backups will stop. Existing external files will be kept."))
+        }
         .alert(localized("Brújula"), isPresented: messagePresented) {
             Button("OK") { clearMessages() }
         } message: { Text(store.error ?? reminders.error ?? notice ?? "") }
@@ -477,21 +491,10 @@ struct HomeView: View {
                     Text("Your reflections stay on this device. Brújula has no account, ads, or analytics.")
                     NavigationLink("Privacy policy") { privacy }
                 }
-                Section("Backups") {
-                    Button(store.ready ? localized("Export backup") : localized("Export preserved data (recovery copy)")) {
-                        do {
-                            backup = BackupDocument(data: try store.ready ? store.state.encoded() : store.originalData())
-                            dismissSettings { exportFile = true }
-                        } catch {
-                            let message = (error as? ReflectionError)?.errorDescription
-                                ?? localized("Could not export the backup. Try a different location.")
-                            dismissSettings { notice = message }
-                        }
-                    }
-                    Button("Restore backup") { dismissSettings { importFile = true } }
-                    Text("Backups include your notes and are not encrypted by Brújula. They work on iPhone and Android.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
+                BackupSettings { data in
+                    backup = BackupDocument(data: data)
+                    dismissSettings { exportFile = true }
+                } restore: { dismissSettings { importFile = true } }
                 Section {
                     Button("Clear data and start fresh", role: .destructive) { dismissSettings { reset = true } }
                         .disabled(reminders.busy)
@@ -514,6 +517,7 @@ struct HomeView: View {
     }
 
     private func settingsDismissed() {
+        encrypted = nil
         let action = afterSettings
         afterSettings = nil
         action?()
@@ -544,8 +548,16 @@ struct HomeView: View {
             let url = try result.get()
             let accessed = url.startAccessingSecurityScopedResource()
             defer { if accessed { url.stopAccessingSecurityScopedResource() } }
-            imported = try ReflectionState.decode(LocalFiles.read(url))
-            restore = true
-        } catch { notice = localized("Could not open the backup. Choose a valid Brújula JSON file under 8 MB.") }
+            let data = try LocalFiles.read(url, limit: PrivateBackup.maximumFileBytes)
+            if let privateFile = try? JSONDecoder().decode(PrivateBackup.self, from: data) {
+                guard privateFile.format == PrivateBackup.identifier else { throw ReflectionError.invalidBackup }
+                encrypted = privateFile
+                sheet = .unlock
+            } else {
+                imported = try ReflectionState.decode(data)
+                restore = true
+            }
+        } catch CocoaError.userCancelled { }
+        catch { notice = localized("This file is not a valid Brújula backup.") }
     }
 }
