@@ -1,6 +1,150 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Saved on this device. No account needed.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved on this device. No account needed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado en tu dispositivo. Sin cuenta."
+          }
+        }
+      }
+    },
+    "Your scores, notes and history are saved on this iPhone. Brújula has no accounts, ads or analytics.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your scores, notes and history are saved on this iPhone. Brújula has no accounts, ads or analytics."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus puntuaciones, notas e historial se guardan en este iPhone. Brújula funciona sin cuentas, anuncios ni analítica."
+          }
+        }
+      }
+    },
+    "Optional dictation": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional dictation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictado opcional"
+          }
+        }
+      }
+    },
+    "Dictate uses the microphone only when you start dictation and the system supports on-device speech recognition. Brújula saves editable text and never stores audio. If you use your keyboard’s microphone, the keyboard provider’s privacy settings apply. It may process speech online.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictate uses the microphone only when you start dictation and the system supports on-device speech recognition. Brújula saves editable text and never stores audio. If you use your keyboard’s microphone, the keyboard provider’s privacy settings apply. It may process speech online."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictar solo usa el micrófono cuando inicias el dictado y el sistema admite el reconocimiento de voz en el dispositivo. Brújula guarda el texto editable y nunca almacena el audio. Si usas el micrófono del teclado, se aplican los ajustes de privacidad de su proveedor, que podría procesar la voz por Internet."
+          }
+        }
+      }
+    },
+    "Brújula encrypts your wheel, notes and history before saving a backup. Keep the recovery key separate. Older JSON backups and emergency recovery files may be unencrypted.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula encrypts your wheel, notes and history before saving a backup. Keep the recovery key separate. Older JSON backups and emergency recovery files may be unencrypted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula cifra la rueda, las notas y el historial antes de guardar una copia. Conserva la clave de recuperación por separado. Las copias JSON antiguas y los archivos de recuperación de emergencia pueden estar sin cifrar."
+          }
+        }
+      }
+    },
+    "Automatic backups are optional. Brújula remembers your chosen folder and keeps the key in this iPhone’s Keychain. Your provider handles uploads. The last backup time confirms a file was written. Syncing may still be in progress.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic backups are optional. Brújula remembers your chosen folder and keeps the key in this iPhone’s Keychain. Your provider handles uploads. The last backup time confirms a file was written. Syncing may still be in progress."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las copias automáticas son opcionales. Brújula recuerda la carpeta que elijas y guarda la clave en el llavero de este iPhone. Tu proveedor gestiona las subidas. La hora de la última copia indica cuándo se escribió el archivo. La sincronización puede seguir pendiente."
+          }
+        }
+      }
+    },
+    "Clearing local data stops automatic backups and reminders. External files are kept until you delete them separately.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing local data stops automatic backups and reminders. External files are kept until you delete them separately."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al borrar los datos locales se detienen las copias automáticas y los recordatorios. Los archivos externos se conservan hasta que los borres por separado."
+          }
+        }
+      }
+    },
+    "Support issues are public. Never post private notes, scores, backup files or recovery keys.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support issues are public. Never post private notes, scores, backup files or recovery keys."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las consultas de ayuda son públicas. Nunca publiques notas privadas, puntuaciones, archivos de copia de seguridad ni claves de recuperación."
+          }
+        }
+      }
+    },
     "Automatic backups": {
       "comment": "Brújula interface text.",
       "extractionState": "manual",

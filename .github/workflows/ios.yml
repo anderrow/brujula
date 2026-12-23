@@ -3,18 +3,24 @@ name: iPhone checks
 on:
   push:
     branches: [main]
-    paths: ['ios/**', 'app/src/main/assets/web/core.js', '.github/workflows/ios.yml']
+    paths: ['ios/**', 'app/src/main/assets/web/core.js', 'app/src/main/assets/web/private-backup.js', '.github/workflows/ios.yml']
   pull_request:
-    paths: ['ios/**', 'app/src/main/assets/web/core.js', '.github/workflows/ios.yml']
+    paths: ['ios/**', 'app/src/main/assets/web/core.js', 'app/src/main/assets/web/private-backup.js', '.github/workflows/ios.yml']
   workflow_dispatch:
+    inputs:
+      simulator_host:
+        description: macOS simulator host
+        type: choice
+        default: arm64
+        options: [arm64, intel]
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    runs-on: macos-15
-    timeout-minutes: 20
+    runs-on: ${{ inputs.simulator_host == 'intel' && 'macos-15-intel' || 'macos-15' }}
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

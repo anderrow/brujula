@@ -302,7 +302,7 @@ struct HomeView: View {
                 Text(store.state.draft.complete ? localized("Changes saved automatically") : localized("Rate all eight areas to save a check-in."))
                     .font(.system(.caption2)).foregroundStyle(Palette.muted)
                     .frame(maxWidth: .infinity).padding(.top, 12)
-                Label("Only on this device. No accounts or connection.", systemImage: "lock")
+                Label("Saved on this device. No account needed.", systemImage: "lock")
                     .font(.system(.caption2)).foregroundStyle(Palette.muted)
                     .frame(maxWidth: .infinity).padding(.top, 12)
             }
@@ -488,7 +488,7 @@ struct HomeView: View {
                         .font(.footnote).foregroundStyle(Palette.muted)
                 }
                 Section("Privacy") {
-                    Text("Your reflections stay on this device. Brújula has no account, ads, or analytics.")
+                    Text("Your scores, notes and history are saved on this iPhone. Brújula has no accounts, ads or analytics.")
                     NavigationLink("Privacy policy") { privacy }
                 }
                 BackupSettings { data in
@@ -531,12 +531,19 @@ struct HomeView: View {
             Section("Reminders") {
                 Text("Reminders are off by default. If you enable one, iOS schedules it locally. Notifications never include scores or notes.")
             }
+            Section("Optional dictation") {
+                Text("Dictate uses the microphone only when you start dictation and the system supports on-device speech recognition. Brújula saves editable text and never stores audio. If you use your keyboard’s microphone, the keyboard provider’s privacy settings apply. It may process speech online.")
+            }
+            Section("Backups") {
+                Text("Brújula encrypts your wheel, notes and history before saving a backup. Keep the recovery key separate. Older JSON backups and emergency recovery files may be unencrypted.")
+                Text("Automatic backups are optional. Brújula remembers your chosen folder and keeps the key in this iPhone’s Keychain. Your provider handles uploads. The last backup time confirms a file was written. Syncing may still be in progress.")
+            }
             Section("Retention and deletion") {
-                Text("Use Settings → Clear data and start fresh or remove the app to delete its local data. Exported backups are separate. You choose where to save them and are responsible for deleting them.")
+                Text("Clearing local data stops automatic backups and reminders. External files are kept until you delete them separately.")
             }
             Section("Contact") {
                 Link("Brújula project and support", destination: URL(string: "https://github.com/anderrow/brujula/issues")!)
-                Text("Support issues are public. Do not include private notes, scores, or backups.")
+                Text("Support issues are public. Never post private notes, scores, backup files or recovery keys.")
             }
         }
         .navigationTitle(localized("Privacy policy"))
