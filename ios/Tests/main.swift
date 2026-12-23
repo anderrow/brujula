@@ -67,6 +67,33 @@ var damaged = deviceFile.payload
 damaged[12] ^= 1
 let unreadable = PrivateBackup(format: deviceFile.format, payload: damaged)
 require((try? unreadable.restore(key: PrivateBackup.displayKey(deviceKey))) == nil, "Reject damaged backups.")
+
+let testFolder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+try FileManager.default.createDirectory(at: testFolder, withIntermediateDirectories: false)
+defer { try? FileManager.default.removeItem(at: testFolder) }
+let otherFile = testFolder.appendingPathComponent("brujula-another-installation.json")
+try Data("Unrelated".utf8).write(to: otherFile)
+var folder = try BackupFolder(testFolder)
+var folderState = webState
+for index in 1...4 {
+    folderState.draft.notes["work"] = "Revision \(index)"
+    try folder.write(folderState.encoded(), key: deviceKey, force: false)
+    try folder.rotate()
+    // Reopen the stored bookmark and file list as a new launch would.
+    folder = try JSONDecoder().decode(BackupFolder.self, from: JSONEncoder().encode(folder))
+}
+let names = try FileManager.default.contentsOfDirectory(atPath: testFolder.path)
+require(names.count == 4 && names.contains(otherFile.lastPathComponent) && folder.files.count == 3,
+        "Keep the latest three files without touching another installation.")
+for (index, name) in folder.files.enumerated() {
+    let data = try LocalFiles.read(testFolder.appendingPathComponent(name), limit: PrivateBackup.maximumFileBytes)
+    let file = try JSONDecoder().decode(PrivateBackup.self, from: data)
+    let state = try file.restore(key: PrivateBackup.displayKey(deviceKey))
+    require(state.draft.note(.work) == "Revision \(4 - index)", "Each retained version must restore.")
+}
+let recent = folder.files
+try folder.write(folderState.encoded(), key: deviceKey, force: false)
+require(folder.files == recent, "Reopening an unchanged draft must not displace a backup.")
 var restored = try ReflectionState.decode(backup)
 require(restored.version == 2 && restored.locale == "en", "The Android backup must migrate to the iPhone format.")
 require(restored.draft.score(.health) == 0 && restored.draft.note(.health) == "Walk by the canal.", "Android scores and notes must survive migration.")

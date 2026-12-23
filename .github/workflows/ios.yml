@@ -11,15 +11,15 @@ on:
       simulator_host:
         description: macOS simulator host
         type: choice
-        default: arm64
-        options: [arm64, intel]
+        default: macos-15
+        options: [macos-15, macos-15-intel, macos-26, macos-26-intel]
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    runs-on: ${{ inputs.simulator_host == 'intel' && 'macos-15-intel' || 'macos-15' }}
+    runs-on: ${{ inputs.simulator_host || 'macos-15' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +30,7 @@ jobs:
         run: |
           node ios/Tests/localizations.cjs
           node ios/Tests/android-fixture.cjs "$RUNNER_TEMP/android-backup.json"
-          swiftc ios/Brujula/Localization.swift ios/Brujula/ReflectionModel.swift ios/Brujula/ReminderSchedule.swift ios/Tests/main.swift -o "$RUNNER_TEMP/ios-checks"
+          swiftc ios/Brujula/Localization.swift ios/Brujula/ReflectionModel.swift ios/Brujula/ReminderSchedule.swift ios/Brujula/BackupFolder.swift ios/Tests/main.swift -o "$RUNNER_TEMP/ios-checks"
           "$RUNNER_TEMP/ios-checks" "$RUNNER_TEMP/android-backup.json"
           swiftc ios/Brujula/Localization.swift ios/Brujula/ReflectionModel.swift ios/Brujula/ReminderSchedule.swift ios/Brujula/Stores.swift ios/Tests/StoreChecks.swift -o "$RUNNER_TEMP/store-checks"
           "$RUNNER_TEMP/store-checks"
