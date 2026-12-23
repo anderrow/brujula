@@ -35,6 +35,7 @@ enum WheelInteraction {
 }
 
 struct Wheel: Codable, Equatable {
+    static let maximumNoteLength = 20_000
     var scores = Dictionary(uniqueKeysWithValues: Area.allCases.map { ($0.rawValue, nil as Int?) })
     var notes = Dictionary(uniqueKeysWithValues: Area.allCases.map { ($0.rawValue, "") })
 
@@ -51,7 +52,7 @@ struct Wheel: Codable, Equatable {
         return Set(scores.keys) == keys && Set(notes.keys) == keys &&
             Area.allCases.allSatisfy { area in
                 (score(area).map { (0...10).contains($0) } ?? allowUnanswered) &&
-                note(area).utf16.count <= 4000
+                note(area).utf16.count <= Self.maximumNoteLength
             }
     }
 }

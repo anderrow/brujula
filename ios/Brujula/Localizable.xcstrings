@@ -1,6 +1,258 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Your notes": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your notes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus notas"
+          }
+        }
+      }
+    },
+    "Write or dictate in any area. Your notes save as you go and become part of your next check-in.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write or dictate in any area. Your notes save as you go and become part of your next check-in."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe o dicta en cualquier área. Tus notas se guardan al momento y se incluyen en la próxima evaluación."
+          }
+        }
+      }
+    },
+    "Saved": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener"
+          }
+        }
+      }
+    },
+    "Dictate": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictate"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictar"
+          }
+        }
+      }
+    },
+    "Prompts": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guía"
+          }
+        }
+      }
+    },
+    "The full dictation won’t fit. Copy the part you want to keep.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The full dictation won’t fit. Copy the part you want to keep."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cabe todo el dictado. Copia la parte que quieras conservar."
+          }
+        }
+      }
+    },
+    "Preparing on-device dictation…": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing on-device dictation…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando el dictado local…"
+          }
+        }
+      }
+    },
+    "Listening on this device…": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening on this device…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchando en este dispositivo…"
+          }
+        }
+      }
+    },
+    "Finishing transcription…": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finishing transcription…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminando la transcripción…"
+          }
+        }
+      }
+    },
+    "Allow microphone and speech recognition access in Settings, or tap the microphone on your keyboard. Your keyboard may use the internet.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow microphone and speech recognition access in Settings, or tap the microphone on your keyboard. Your keyboard may use the internet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite el acceso al micrófono y al reconocimiento de voz en Ajustes o toca el micrófono del teclado. El teclado puede usar internet."
+          }
+        }
+      }
+    },
+    "On-device dictation is unavailable. Tap the microphone on your keyboard to dictate. Your keyboard may use the internet.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device dictation is unavailable. Tap the microphone on your keyboard to dictate. Your keyboard may use the internet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dictado local no está disponible. Toca el micrófono del teclado para dictar. El teclado puede usar internet."
+          }
+        }
+      }
+    },
+    "No speech detected. Try again.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No speech detected. Try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha detectado voz. Vuelve a intentarlo."
+          }
+        }
+      }
+    },
+    "Could not export the backup. Try a different location.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not export the backup. Try a different location."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo exportar la copia. Prueba a guardarla en otra ubicación."
+          }
+        }
+      }
+    },
     "Saved reflections could not be opened.": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -266,7 +518,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guarda una instantánea de tus puntuaciones y notas actuales."
+            "value": "Guarda tus puntuaciones y notas actuales en el historial."
           }
         }
       }
@@ -698,7 +950,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tus reflexiones se quedan en este dispositivo. Brújula no tiene cuenta, anuncios ni analítica."
+            "value": "Tus reflexiones se guardan en este dispositivo. Brújula funciona sin cuenta, anuncios ni seguimiento."
           }
         }
       }
@@ -1418,7 +1670,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se eliminará esta evaluación y sus notas del historial."
+            "value": "Se eliminarán del historial esta evaluación y sus notas."
           }
         }
       }
@@ -1927,20 +2179,20 @@
         }
       }
     },
-    "%lld / 4000": {
+    "%lld / 20000": {
       "comment": "Format string. Preserve every placeholder and its order unless Spanish grammar requires a different order.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld / 4000"
+            "value": "%lld / 20000"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld / 4000"
+            "value": "%lld / 20000"
           }
         }
       }
@@ -2269,38 +2521,38 @@
         }
       }
     },
-    "0 · Not at all satisfied": {
+    "0 · Not well at all": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "0 · Not at all satisfied"
+            "value": "0 · Not well at all"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "0 · Nada satisfecho/a"
+            "value": "0 · Nada bien"
           }
         }
       }
     },
-    "10 · Very satisfied": {
+    "10 · Very well": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "10 · Very satisfied"
+            "value": "10 · Very well"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "10 · Muy satisfecho/a"
+            "value": "10 · Muy bien"
           }
         }
       }
@@ -2593,20 +2845,20 @@
         }
       }
     },
-    "Keep your reflection to 4,000 characters or fewer.": {
+    "Keep your reflection to 20,000 characters or fewer.": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep your reflection to 4,000 characters or fewer."
+            "value": "Keep your reflection to 20,000 characters or fewer."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limita tu reflexión a 4.000 caracteres."
+            "value": "Limita tu reflexión a 20.000 caracteres."
           }
         }
       }
@@ -2629,20 +2881,20 @@
         }
       }
     },
-    "Keep notes to 4,000 characters or fewer.": {
+    "Keep notes to 20,000 characters or fewer.": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep notes to 4,000 characters or fewer."
+            "value": "Keep notes to 20,000 characters or fewer."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limita las notas a 4.000 caracteres."
+            "value": "Limita las notas a 20.000 caracteres."
           }
         }
       }

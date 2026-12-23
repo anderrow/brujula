@@ -72,8 +72,8 @@ struct HomeView: View {
             .foregroundStyle(Palette.ink)
             .toolbar(.hidden, for: .navigationBar)
         }
-        .sheet(item: $area) { item in
-            AreaEditor(area: item, wheel: store.state.draft) { score, note in
+        .fullScreenCover(item: $area) { item in
+            AreaEditor(area: item, wheel: store.state.draft, writing: tab == .notes) { score, note in
                 store.edit(item, score: score, note: note)
             }
         }
@@ -112,7 +112,7 @@ struct HomeView: View {
         .fileImporter(isPresented: $importFile, allowedContentTypes: [.json], onCompletion: loadBackup)
         .fileExporter(isPresented: $exportFile, document: backup, contentType: .json,
                       defaultFilename: store.ready ? "brujula-backup" : "brujula-recovery-copy") { result in
-            if case .failure(let error) = result { notice = error.localizedDescription }
+            if case .failure = result { notice = localized("Could not export the backup. Try a different location.") }
             backup = nil
         }
     }
@@ -330,9 +330,8 @@ struct HomeView: View {
     private var notes: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                eyebrow("SPACE TO LISTEN TO YOURSELF")
-                Text("What’s behind\na number.").font(.system(.largeTitle, design: .serif)).tracking(-1.4)
-                Text("Draft notes are saved as you write. Save a check-in to keep that reflection in your history too.")
+                Text("Your notes").font(.system(.largeTitle, design: .serif)).tracking(-1.4)
+                Text("Write or dictate in any area. Your notes save as you go and become part of your next check-in.")
                     .font(.system(.subheadline)).foregroundStyle(Palette.muted).lineSpacing(5)
                 ForEach(Area.allCases) { item in
                     Button { area = item } label: {
@@ -346,13 +345,14 @@ struct HomeView: View {
                             }
                             Text(store.state.draft.note(item).isEmpty ? localized("Add a reflection…") : store.state.draft.note(item))
                                 .font(.system(.subheadline)).foregroundStyle(Palette.muted)
+                                .lineLimit(3)
                                 .lineSpacing(5).frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .reflectionCard()
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(item.title)
-                    .accessibilityValue("\(localizedScore(store.state.draft.score(item))). \(store.state.draft.note(item).isEmpty ? localized("Add a reflection") : store.state.draft.note(item))")
+                    .accessibilityValue("\(localizedScore(store.state.draft.score(item))). \(store.state.draft.note(item).isEmpty ? localized("Add a reflection") : String(store.state.draft.note(item).prefix(120)))")
                     .accessibilityIdentifier("note-\(item.rawValue)")
                 }
             }
@@ -482,7 +482,11 @@ struct HomeView: View {
                         do {
                             backup = BackupDocument(data: try store.ready ? store.state.encoded() : store.originalData())
                             dismissSettings { exportFile = true }
-                        } catch { notice = error.localizedDescription }
+                        } catch {
+                            let message = (error as? ReflectionError)?.errorDescription
+                                ?? localized("Could not export the backup. Try a different location.")
+                            dismissSettings { notice = message }
+                        }
                     }
                     Button("Restore backup") { dismissSettings { importFile = true } }
                     Text("Backups include your notes and are not encrypted by Brújula. They work on iPhone and Android.")

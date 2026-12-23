@@ -8,6 +8,13 @@ func require(_ condition: Bool, _ message: String) {
 }
 
 let empty = ReflectionState()
+var longNote = ReflectionState()
+let fullText = String(repeating: "a", count: 19_998) + "🌱"
+longNote.draft.notes["health"] = fullText
+let roundTrip = try ReflectionState.decode(longNote.encoded())
+require(roundTrip.draft.note(.health) == fullText, "Accept the full note limit across backup and restore.")
+longNote.draft.notes["health"] = fullText + "!"
+require(!longNote.draft.valid(allowUnanswered: true), "Reject oversized notes without truncating them.")
 let languageDomain = "BrujulaLanguageTests.\(UUID().uuidString)"
 let languageDefaults = UserDefaults(suiteName: languageDomain)!
 defer { languageDefaults.removePersistentDomain(forName: languageDomain) }

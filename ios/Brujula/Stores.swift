@@ -47,7 +47,7 @@ final class ReflectionStore: ObservableObject {
             error = nil
             return true
         } catch {
-            self.error = error.localizedDescription
+            self.error = (error as? ReflectionError)?.errorDescription ?? localized("Changes could not be saved")
             return false
         }
     }
@@ -57,7 +57,7 @@ final class ReflectionStore: ObservableObject {
         candidate.draft.scores.updateValue(score, forKey: area.rawValue)
         candidate.draft.notes[area.rawValue] = note
         guard candidate.draft.valid(allowUnanswered: true) else {
-            error = localized("Keep notes to 4,000 characters or fewer.")
+            error = localized("Keep notes to 20,000 characters or fewer.")
             return false
         }
         return commit(candidate)
