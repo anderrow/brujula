@@ -12,7 +12,7 @@ function complete(copy,allowed=new Set()){
 }
 test('Shared interface has complete, distinct English and Spanish translations',()=>{
  const copy=sharedCopy();complete(copy);
- const source=read('app/src/main/assets/web/app.js');
+ const source=read('app/src/main/assets/web/app.js')+read('app/src/main/assets/web/dictation.js');
  for(const [,key] of source.matchAll(/\bt\('([^']+)'\)/g))assert.ok(key in copy.en,'Missing UI key: '+key);
 });
 test('Website translations cover every marked element and include native installation',()=>{
@@ -23,7 +23,8 @@ test('Website translations cover every marked element and include native install
 });
 test('Generated browser app retains Spanish and language selection',()=>{
  const source=read('docs/web-app/app.js');assert.match(source,/es: \{/);
- assert.match(source,/\+languageOptions\+/);assert.doesNotMatch(source,/if\(web\)state.locale='en'/);
+ for(const locale of ['es','en'])assert.ok(source.includes('data-lang="'+locale+'" lang="'+locale+'"'));
+ assert.doesNotMatch(source,/if\s*\(web\)\s*state\.locale\s*=\s*'en'/);
  for(const area of ['Salud','Trabajo','Finanzas','Familia','Amistades','Pareja','Ocio','Crecimiento'])assert.ok(read('docs/web-app/core.js').includes(area));
 });
 test('Privacy paragraphs are translated in both locales',()=>{

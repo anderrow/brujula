@@ -53,7 +53,7 @@ def valid_command(name, argv):
     command = Path(argv[0]).name.lower() if argv else ''
     args = argv[1:]
     if name == 'core':
-        return command in {'node', 'node.exe'} and args == ['--test', 'tests/core.test.cjs']
+        return command in {'node', 'node.exe'} and args == ['--test', 'tests/*.test.cjs']
     if name in {'web-generated', 'privacy-generated'}:
         script = 'tools/build-web-app.cjs' if name == 'web-generated' else 'tools/generate-privacy.cjs'
         return command in {'node', 'node.exe'} and args == [script, '--check']

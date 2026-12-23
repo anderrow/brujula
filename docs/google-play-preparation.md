@@ -34,7 +34,7 @@ English full description:
 >
 > Choose an optional daily, weekly or monthly reminder at a local time, or turn reminders off whenever you like. Android battery management may delay notifications.
 >
-> Your reflections stay on your device. No sign-in, ads, analytics or Internet connection are required. Export and restore local JSON backups when you choose. Export before uninstalling or changing phones; exported files include your notes and are not encrypted by Brújula.
+> Write or dictate notes without signing in. Brújula uses on-device dictation where available. Save an encrypted backup manually or choose a compatible folder for automatic backups. Keep your recovery key separately to restore your wheel, notes and history on another device.
 >
 > Available in English and Spanish. Brújula is a personal reflection tool, not a medical device. It does not diagnose, treat, cure or prevent medical conditions and does not replace professional advice.
 
@@ -46,7 +46,7 @@ Spanish full description:
 >
 > Elige un recordatorio diario, semanal o mensual a una hora local, o desactívalo cuando quieras. El ahorro de batería de Android puede retrasar las notificaciones.
 >
-> Tus reflexiones se quedan en tu dispositivo. Sin inicio de sesión, anuncios, analítica ni conexión a Internet. Exporta y restaura copias locales JSON cuando tú decidas. Exporta antes de desinstalar o cambiar de teléfono: las copias incluyen tus notas y Brújula no las cifra.
+> Escribe o dicta tus notas sin iniciar sesión. Brújula transcribe la voz en tu dispositivo cuando es posible. Guarda una copia cifrada a mano o elige una carpeta compatible para hacer copias automáticas. Conserva la clave de recuperación por separado para restaurar tu rueda, tus notas y tu historial en otro dispositivo.
 >
 > Disponible en español e inglés. Brújula es una herramienta de reflexión personal, no un producto sanitario. No diagnostica, trata, cura ni previene enfermedades y no sustituye el consejo profesional.
 
@@ -57,9 +57,9 @@ Suggested category: Lifestyle. Confirm the appropriate category and intended aud
 - Public privacy URL: `https://anderrow.github.io/brujula/privacy.html`. The same policy is available offline under Settings → Privacy policy, in both languages.
 - App access: all features are accessible without credentials; no reviewer account is required.
 - Ads: none. No ads SDK or advertising ID permission.
-- Data Safety draft: the app does not collect or share data off-device. Scores, notes and history are processed locally. An export goes to the document destination selected by the user; the app does not receive data from that destination. Review the current form and Google's definition of collection before submitting. Do not claim an independent security audit, encryption of exported backups, or features that do not exist.
+- Review the Data Safety form against the shipped build. Brújula processes the wheel, notes and history locally. Speech input uses the on-device recognizer only. Users can opt into encrypted files in a folder they choose. A storage provider may sync that folder. Keyboard dictation follows the keyboard provider’s privacy settings.
 - No account creation or server account exists. Local data can be deleted in Settings, through Android storage controls, or by uninstalling. Exported copies require separate deletion by the user.
-- Permissions: notifications for optional reminders; reboot receiver to restore an enabled schedule. No Internet, location, health sensor, Health Connect, broad storage, or exact-alarm permission.
+- Notification access is optional. The reboot receiver reschedules enabled reminders. Microphone permission is requested for local dictation. The system document picker grants access to the chosen files or folder. No Internet, location, health sensor, Health Connect, broad storage or exact-alarm permission is requested.
 - Complete the Health apps declaration, including for testing tracks. Assess the current form's mental-wellbeing/general-wellness categories honestly for a life-reflection app. The presence of a Health area is not a medical certification. No diagnosis, treatment, clinical accuracy or medical outcome is claimed.
 - Complete content rating, target audience, countries, pricing, and any declarations shown by the console. No rating has been assigned yet.
 

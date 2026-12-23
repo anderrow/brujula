@@ -13,26 +13,34 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="install.css">
   <script src="core.js" defer></script>
+  <script src="private-backup.js" defer></script>
+  <script src="automatic-backups.js" defer></script>
+  <script src="privacy-copy.js" defer></script>
+  <script src="dictation.js" defer></script>
   <script src="web-platform.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#wheel" aria-label="Brújula"><span class="brand-icon" aria-hidden="true">✧</span> Brújula<span class="brand-dot">.</span></a>
-    <button id="settings" class="icon-button" aria-label="Settings" aria-haspopup="dialog" aria-controls="sheet"></button>
+    <nav id="navigation" aria-label="Main navigation"></nav>
+    <div class="header-actions">
+      <button id="offline-access" aria-controls="offline-help" aria-expanded="false" hidden>
+        <span class="offline-status" role="status"></span>
+      </button>
+      <button id="settings" class="icon-button" aria-label="Settings" aria-haspopup="dialog" aria-controls="sheet"></button>
+    </div>
   </header>
-  <aside class="install-tip" aria-label="Install Brújula on iPhone">
-    <details open>
-      <summary>Add Brújula to your iPhone</summary>
-      <p>Open this page in Safari. Tap <strong>Share</strong> (in the page menu if needed) and choose <strong>Add to Home Screen</strong>. Enable <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</p>
-      <p>Open the new Home Screen icon once while online before saving your first check-in. Wait for the offline-ready message, then reopen it offline once to verify access. Scheduled reminders are available in the native app.</p>
-    </details>
+  <aside class="install-tip" id="offline-help" aria-labelledby="offline-title" hidden>
+    <h2 id="offline-title"></h2>
+    <p id="install-steps"></p>
+    <p id="offline-info"></p>
+    <button id="retry-offline" class="secondary" hidden></button>
   </aside>
   <main id="main"></main>
-  <nav id="navigation" aria-label="Main navigation"></nav>
   <div id="toast" role="status" aria-live="polite"></div>
   <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
   <input id="backup-file" type="file" accept=".json,application/json" hidden>
-  <noscript>Enable JavaScript to use the life wheel.</noscript>
+  <noscript><p lang="en">Enable JavaScript to use Brújula.</p><p lang="es">Activa JavaScript para usar Brújula.</p></noscript>
 </body>
 </html>

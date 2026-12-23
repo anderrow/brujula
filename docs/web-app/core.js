@@ -13,6 +13,7 @@
   ];
   const clone = value => JSON.parse(JSON.stringify(value));
   const maximumBytes = 8_000_000;
+  const maximumNoteLength = 20_000;
   const byteLength = text => new TextEncoder().encode(text).length;
   function serialize(state) {
     if (!validate(state)) throw new Error('Invalid reflection data');
@@ -31,9 +32,25 @@
     return values.length ? values.reduce((a,b) => a+b,0) / values.length : null;
   }
   function complete(entry) { return categories.every(c => Number.isInteger(entry.scores[c.id])); }
+  function dictatedEdit(text, start, end, transcript) {
+    const words = transcript.trim();
+    if (!words) return null;
+    const before = text.slice(0, start);
+    const after = text.slice(end);
+    const leading = before && !/[\s(¿¡“]$/.test(before) && !/^[.,;:!?)]/.test(words) ? ' ' : '';
+    const trailing = after && !/^[\s.,;:!?)]/.test(after) ? ' ' : '';
+    const prefix = before + leading + words + trailing;
+    if (prefix.length + after.length > maximumNoteLength) return null;
+    return {text: prefix + after, caret: prefix.length};
+  }
   function validEntry(entry, allowUnanswered = false) {
     if (!entry || !entry.scores || !entry.notes) return false;
-    return categories.every(c => ((allowUnanswered && entry.scores[c.id] === null) || (Number.isInteger(entry.scores[c.id]) && entry.scores[c.id] >= 0 && entry.scores[c.id] <= 10)) && typeof entry.notes[c.id] === 'string' && entry.notes[c.id].length <= 4000);
+    return categories.every(c => {
+      const score = entry.scores[c.id];
+      const validScore = (allowUnanswered && score === null) ||
+        (Number.isInteger(score) && score >= 0 && score <= 10);
+      return validScore && typeof entry.notes[c.id] === 'string' && entry.notes[c.id].length <= maximumNoteLength;
+    });
   }
   function validate(state) {
     if (!state || state.version !== 2 || !['es', 'en'].includes(state.locale) || !validEntry(state.draft, true) || !Array.isArray(state.history) || state.history.length > 5000) return false;
@@ -61,7 +78,8 @@
       return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r };
     });
   }
-  const api = { categories, clone, initial, average, validate, migrate, complete, snapshot, points, maximumBytes, byteLength, serialize };
+  const api = { categories, clone, initial, average, validate, migrate, complete, snapshot, points, maximumBytes,
+    byteLength, serialize, maximumNoteLength, dictatedEdit };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BrujulaCore = api;
 })(typeof window === 'undefined' ? globalThis : window);

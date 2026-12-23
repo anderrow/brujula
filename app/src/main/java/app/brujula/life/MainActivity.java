@@ -6,6 +6,8 @@ import android.content.pm.PackageManager;
 import android.provider.Settings;
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.database.sqlite.SQLiteStatement;
 import android.database.sqlite.SQLiteDoneException;
 import android.database.sqlite.SQLiteDatabase;
@@ -33,14 +35,17 @@ import java.util.Collections;
 /** Offline-only shell. Only packaged resources can execute code or access the bridge. */
 public class MainActivity extends Activity {
     static final int EXPORT = 11, IMPORT = 12;
+    private static final int BACKUP_FOLDER = 13;
     private static final String ORIGIN = "https://app.brujula.local/";
     private WebView web;
     private SQLiteDatabase database;
     private String pendingExport = "";
     private BackupTransfer backups;
+    private AutomaticBackups automatic;
     private volatile boolean pageReady;
     private int pageGeneration;
     private JSONObject pendingReminder;
+    private LocalDictation dictation;
     private static final int NOTIFICATIONS = 21;
 
     // JavaScript runs only packaged assets. External navigation and network requests
@@ -49,6 +54,8 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         openDatabase();
+        automatic = AutomaticBackups.get(this);
+        automatic.attach(this);
         try { backups = BackupTransfer.get(this); pendingExport = backups.pendingExport(); }
         catch (RuntimeException ignored) { backups = null; }
         if (state != null) pendingExport = state.getString("pendingExport", pendingExport);
@@ -85,6 +92,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
                 pageReady = false; pageGeneration++;
+                if (dictation != null) dictation.cancel();
                 if (backups != null) backups.pageChanged(MainActivity.this);
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) { return true; }
@@ -114,6 +122,20 @@ public class MainActivity extends Activity {
     }
 
     private final class LocalStore {
+        @JavascriptInterface public void startDictation(int id, String language) {
+            runOnUiThread(() -> {
+                if (web == null || !pageReady || isFinishing()) return;
+                if (dictation != null) dictation.cancel();
+                dictation = new LocalDictation(MainActivity.this, id, language);
+                dictation.start();
+            });
+        }
+        @JavascriptInterface public void stopDictation(int id) {
+            runOnUiThread(() -> { if (dictation != null && dictation.id == id) dictation.stop(); });
+        }
+        @JavascriptInterface public void cancelDictation(int id) {
+            runOnUiThread(() -> { if (dictation != null && dictation.id == id) dictation.cancel(); });
+        }
         @JavascriptInterface public String readReminders() { return Reminders.settings(MainActivity.this).toString(); }
         @JavascriptInterface public void configureReminder(String json) {
             runOnUiThread(() -> {
@@ -141,11 +163,44 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public String read() { return readState(openDatabase()); }
-        @JavascriptInterface public boolean write(String value) { return writeState(openDatabase(), value, null); }
+        @JavascriptInterface public boolean write(String value) {
+            if (!writeState(openDatabase(), value, null)) return false;
+            automatic.schedule(value);
+            return true;
+        }
         @JavascriptInterface public boolean restoreData(String value, String operation) {
             boolean ok = writeState(openDatabase(), value, operation);
+            if (ok) automatic.schedule(value);
             if (ok && backups != null) backups.consume(operation);
             return ok;
+        }
+        @JavascriptInterface public String backupStatus() { return automatic.status(); }
+        @JavascriptInterface public void resumeAutomaticBackup() { automatic.schedule(read()); }
+        @JavascriptInterface public void retryAutomaticBackup() { automatic.retry(read(), true); }
+        @JavascriptInterface public void stopAutomaticBackup() { automatic.stop(); }
+        @JavascriptInterface public void exportWithSavedKey(String value) { automatic.export(value, backups); }
+        @JavascriptInterface public void copyRecoveryKey(String key) {
+            runOnUiThread(() -> {
+                ClipData clip = ClipData.newPlainText("Brújula", key);
+                android.os.PersistableBundle options = new android.os.PersistableBundle();
+                options.putBoolean("android.content.extra.IS_SENSITIVE", true);
+                clip.getDescription().setExtras(options);
+                getSystemService(ClipboardManager.class).setPrimaryClip(clip);
+            });
+        }
+        @JavascriptInterface public void chooseBackupFolder(String recovery) {
+            runOnUiThread(() -> {
+                try {
+                    automatic.prepare(recovery);
+                    Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+                        .addFlags(AutomaticBackups.ACCESS | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+                            | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+                    startActivityForResult(picker, BACKUP_FOLDER);
+                } catch (RuntimeException unavailable) {
+                    automatic.selected(null, "");
+                    refreshBackups("failed");
+                }
+            });
         }
         @JavascriptInterface public void consumeTransfer(String operation) { if (backups != null && operation != null) backups.consume(operation); }
         @JavascriptInterface public void pageReady() {
@@ -169,6 +224,7 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void resetData(String value) {
             boolean ok = resetState(MainActivity.this, openDatabase(), value);
+            if (ok) automatic.stop();
             runOnUiThread(() -> { if (web != null) web.evaluateJavascript("window.resetResult({ok:" + ok + "})", null); });
         }
     }
@@ -262,8 +318,21 @@ public class MainActivity extends Activity {
             if (web != null) web.evaluateJavascript("window.reminderResult(" + result + ")", null);
         } catch (Exception ignored) { notifyJs("reminderFailed"); }
     }
+    void dictationResult(LocalDictation session, String event, String text) {
+        if (dictation != session) return;
+        if (!"listening".equals(event)) dictation = null;
+        if (pageReady && web != null) {
+            web.evaluateJavascript("window.onDictation?.(" + session.id + "," +
+                JSONObject.quote(event) + "," + JSONObject.quote(text) + ")", null);
+        }
+    }
+
     @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grants) {
         super.onRequestPermissionsResult(requestCode, permissions, grants);
+        if (requestCode == LocalDictation.MICROPHONE && dictation != null) {
+            if (grants.length > 0 && grants[0] == PackageManager.PERMISSION_GRANTED) dictation.start();
+            else dictation.denied();
+        }
         if (requestCode == NOTIFICATIONS) {
             JSONObject config = pendingReminder; pendingReminder = null;
             if (config != null && grants.length > 0 && grants[0] == PackageManager.PERMISSION_GRANTED) {
@@ -287,8 +356,22 @@ public class MainActivity extends Activity {
         if (web != null) web.evaluateJavascript("window.nativeNotice(" + JSONObject.quote(key) + ")", null);
     }
 
+    void refreshBackups(String result) {
+        runOnUiThread(() -> {
+            if (!backupPageReady()) return;
+            if (result != null) web.evaluateJavascript("window.backupFolderSelected(" + JSONObject.quote(result) + ")", null);
+            web.evaluateJavascript("window.backupStatusChanged()", null);
+        });
+    }
+
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent result) {
         super.onActivityResult(requestCode, resultCode, result);
+        if (requestCode == BACKUP_FOLDER) {
+            Uri tree = resultCode == RESULT_OK && result != null ? result.getData() : null;
+            try { automatic.selected(tree, tree == null ? "" : readState(openDatabase())); }
+            catch (RuntimeException unavailable) { automatic.selected(tree, ""); }
+            return;
+        }
         if (requestCode != EXPORT && requestCode != IMPORT) return;
         if (resultCode != RESULT_OK || result == null || result.getData() == null) {
             if (backups != null) backups.cancelPicker(requestCode, pendingExport);
@@ -304,8 +387,14 @@ public class MainActivity extends Activity {
     private void handleBack() {
         web.evaluateJavascript("window.handleBack()", result -> { if (!"true".equals(result)) finish(); });
     }
+    @Override protected void onStop() {
+        if (dictation != null) dictation.cancel();
+        automatic.flush();
+        super.onStop();
+    }
     @Override protected void onDestroy() {
         pageReady = false;
+        if (dictation != null) dictation.cancel();
         if (backups != null) backups.detach(this);
         if (web != null) { web.removeJavascriptInterface("BrujulaNative"); web.destroy(); web = null; }
         // SQLite is process-owned; do not close it while a bridge call may be in flight.

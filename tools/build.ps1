@@ -29,7 +29,7 @@ function Capture-Check([string]$Name, [string[]]$CommandArgs) {
 }
 & python 'tools/verification.py' begin
 if ($LASTEXITCODE -ne 0) { throw 'Could not initialize verification' }
-Capture-Check 'core' @('node', '--test', 'tests/core.test.cjs')
+Capture-Check 'core' @('node', '--test', 'tests/*.test.cjs')
 Capture-Check 'web-generated' @('node', 'tools/build-web-app.cjs', '--check')
 Capture-Check 'privacy-generated' @('node', 'tools/generate-privacy.cjs', '--check')
 Capture-Check 'packaging-tests' @('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'verification_test.py')

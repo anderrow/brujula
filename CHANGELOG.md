@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Write up to 20,000 characters per area in a full-screen editor with autosave and optional prompts.
+- Dictate on the device when available. The editor offers keyboard guidance otherwise.
+- Save an encrypted backup manually or choose a supported folder for automatic backups. Keep the recovery key separate. Each installation keeps its latest three automatic versions.
+- Restore the wheel, notes and history from encrypted or earlier JSON backups. Clearing local data stops automatic backups and leaves external copies untouched.
+- Use English or Spanish throughout the native apps, website, offline web app and privacy information.
+
 ## 1.3.0 (Android) / 1.2.0 build 8 (iPhone)
 
 - Keep three optional reflection prompts visible beside each area note on Android, iPhone and the browser app.

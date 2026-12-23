@@ -84,11 +84,11 @@ async (page) => {
     });
     const app = await installed.newPage(); await app.goto(base);
     check(await app.locator('.offline-status').isVisible(), 'Installed app keeps offline preparation visible');
-    await app.getByRole('button', {name: 'Retry offline setup', exact: true}).waitFor();
+    await app.getByRole('button', {name: 'Try again', exact: true}).waitFor();
     check(await app.locator('.offline-status').isVisible(), 'Installed app keeps offline failure and retry visible');
-    check(await app.locator('.install-tip details').isHidden(), 'Installed app hides only installation instructions');
-    await app.getByRole('button', {name: 'Retry offline setup', exact: true}).click();
-    await app.getByText('Ready for offline use.', {exact: false}).waitFor();
+    check(await app.locator('#offline-help').isVisible() && await app.locator('#install-steps').isHidden(), 'Installed app hides only installation instructions');
+    await app.getByRole('button', {name: 'Try again', exact: true}).click();
+    await app.getByText('Offline ready', {exact: true}).waitFor();
     check(await app.locator('.offline-status').isVisible(), 'Successful offline retry remains observable in installed mode');
     await app.evaluate(async () => { if (!navigator.serviceWorker.controller) await new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, {once: true})); });
     await installed.setOffline(true); await app.reload();

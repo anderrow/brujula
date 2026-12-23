@@ -15,10 +15,10 @@ The historical iPhone version line started at **1.0.0 (build 1)**. Current sourc
 - Bundle ID: `app.brujula.life.ios`. Icon name (`CFBundleDisplayName`): Brújula: Wheel of Life (English) and Brújula: Rueda de la vida (Spanish). Short bundle name (`CFBundleName`): BrujulaLife. Category: Lifestyle (`public.app-category.lifestyle`). iPhone only (`TARGETED_DEVICE_FAMILY = 1`). Portrait only.
 - Version: `MARKETING_VERSION` 1.2.0. Build: `CURRENT_PROJECT_VERSION` 8. Version 1.0.0 used builds 1 through 4: 1 and 2 were rejected, 3 was cancelled, and 4 is the internal TestFlight build. Apple keeps those build numbers.
 - Minimum iOS: 16.0. That meets Apple’s current minimum of iOS 13 (since September 9, 2026) and the April 2027 minimum of iOS 15.
-- `ITSAppUsesNonExemptEncryption` is `false` in Debug and Release. The app does not call CryptoKit, CommonCrypto, or its own network stack. Local files use Apple’s complete file protection, which is operating-system encryption. Standard exempt encryption is why the flag is false. Leaving it false lets TestFlight skip the Missing Compliance stop on every upload. If a later change adds non-exempt cryptography, remove this assumption and follow Apple’s export questionnaire.
+- `ITSAppUsesNonExemptEncryption` is `false` in the current configurations. This source uses Apple CryptoKit for AES-GCM backups, Keychain for the device-only key, and complete file protection for local reflection files. Review [Apple’s export compliance guidance](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption) against the actual archive and distribution territories before submission.
 - `PrivacyInfo.xcprivacy` is in the app bundle. Tracking is off and collected-data types are empty. App-specific UserDefaults language preferences are declared under NSPrivacyAccessedAPICategoryUserDefaults with reason CA92.1. Inspect the current archive privacy report before submission.
 - The 1024×1024 App Store icon is an sRGB PNG with no alpha channel. The artwork is a full square; iOS applies the icon mask.
-- No third-party SDKs, entitlements, push, iCloud, HealthKit, or advertising frameworks are linked. Charts, SwiftUI, UIKit, Foundation, and UserNotifications are system frameworks. The Release binary also weak-links `libswiftCoreLocation`; the app does not import CoreLocation or request location, and it has no location purpose string. Do not add a purpose string for an API the app does not use.
+- No third-party SDKs, entitlements, push, iCloud, HealthKit, or advertising frameworks are linked. Charts, SwiftUI, UIKit, Foundation, UserNotifications, CryptoKit, Security, AVFoundation and Speech are system frameworks. The Release binary also weak-links `libswiftCoreLocation`; the app does not import CoreLocation or request location, and it has no location purpose string. Do not add a purpose string for an API the app does not use.
 - `ALWAYS_SEARCH_USER_PATHS` is `NO`, which removes Xcode 27’s traditional-headermap warning.
 - The Apple Developer team is not stored in the project. Select it locally under Signing & Capabilities. Automatic signing stays on. A free Personal Team cannot upload to TestFlight.
 
@@ -47,7 +47,7 @@ Checked on the iPhone 17 simulator on November 5, 2026, in English:
 2. Register the App ID `app.brujula.life.ios` with no extra capabilities. In Xcode, choose the team and keep automatic signing. Keep this bundle ID for as long as installed copies should retain their local data.
 3. Create the App Store Connect record: name **Brújula**, primary language English (U.S.), bundle ID above, SKU `brujula-ios` (any unique SKU is fine).
 4. Select Any iOS Device (arm64), then Product → Archive, using Release. Distribute to App Store Connect and upload. Wait until the build appears under TestFlight and processing finishes. Check email as well as the TestFlight tab; a processing failure can leave no build.
-5. Confirm the build is not stuck on Missing Compliance. The encryption flag above is what answers that question.
+5. Confirm the export compliance determination and resolve any Missing Compliance prompt for the submitted build.
 6. Add an internal group and invite people who already have a role on the App Store Connect team. Internal testing does not require Beta App Review. Install through the TestFlight app.
 7. On a physical iPhone, with the network off as well as on, check:
    - a new install opens an empty wheel, with unanswered areas distinct from a chosen zero;
@@ -56,7 +56,9 @@ Checked on the iPhone 17 simulator on November 5, 2026, in English:
    - reminders off by default, the permission prompt, denial, and a saved daily, weekly, and end-of-month date;
    - notification text contains no scores or notes;
    - export, restore, and Clear data and start fresh;
-   - an Android JSON backup restores scores, notes, and check-ins, and does not turn reminders on.
+   - a legacy Android JSON backup and a current encrypted file restore scores, notes and check-ins with reminders unchanged.
+   - Dictate on a supported iPhone works in airplane mode, and declining access leaves the keyboard usable.
+   - the selected Files folder remains accessible after relaunch. Check the first write, rotation after four changes and restoration on a different device with only the saved key and file. Check remote sync separately.
 8. Builds expire 90 days after upload.
 
 ## External TestFlight
@@ -67,7 +69,7 @@ Before inviting external testers, enter:
 
 - App Privacy, published: **Data Not Collected**. Reflections stay on the device. The developer does not receive them. A file the person saves with the document picker is not collection by Brújula. There is no tracking and no third-party partner.
 - Privacy policy URL: `https://anderrow.github.io/brujula/privacy.html`
-- Beta App Description, for example: “Private wheel of life for iPhone. Scores, notes, history, and optional local reminders stay on the device. No account.”
+- Suggested Beta App Description — “A private wheel of life for iPhone. Write or dictate your notes, set local reminders and keep optional encrypted backups. No account needed.”
 - Feedback email: a real address the Account Holder chooses. The repository does not contain one. GitHub Issues are public and are not a substitute for this field.
 - Beta App Review contact name, phone, and email. Leave sign-in empty. There is no account and no demo password.
 - Notes: “No login. The first screen is an empty wheel. Settings contains export, restore, clear data, and the privacy policy. Reminders are optional and local. The Health row is a self-assigned life-area score, not a medical feature.”
@@ -80,7 +82,7 @@ Add English (U.S.) and Spanish localizations in App Store Connect. The iPhone in
 | --- | --- |
 | Name | Brújula: Wheel of Life |
 | Subtitle | Private wheel of life |
-| Promotional text | A private wheel for eight areas of life. Scores, notes, and history stay on your iPhone. Optional local reminders. No account. |
+| Promotional text | Reflect on eight areas of life. Write or dictate your notes, set local reminders and save encrypted backups. No account needed. |
 | Keywords | `reflection,journal,wheel of life,notes,check-in,offline,private,reminder,lifestyle` |
 | Support URL | `https://github.com/anderrow/brujula/issues` |
 | Marketing URL | Leave blank until the public website describes the App Store app. The current site tells iPhone visitors to use the Safari web app and offers an Android APK. |
@@ -98,7 +100,7 @@ Description:
 >
 > Choose an optional daily, weekly, or monthly reminder at a local time, or turn reminders off whenever you like. iOS notification settings and Focus apply. Dates from the 29th through the 31st use that month’s last day when the date does not exist.
 >
-> Your reflections stay on your iPhone. No sign-in, ads, analytics, or Internet connection are required. Export and restore local JSON backups when you choose, including a backup made on Android. Export before deleting the app or changing phones. Exported files include your notes and are not encrypted by Brújula.
+> Write or dictate your notes without signing in. Brújula transcribes speech on your iPhone when available. Choose a folder for automatic encrypted backups or save one manually. Keep your recovery key separately so you can restore your wheel, notes and history on another device.
 >
 > English and Spanish follow the language of your iPhone. Brújula is a personal reflection tool, not a medical device. It does not diagnose, treat, cure, or prevent any condition, and it does not replace professional advice.
 
@@ -108,7 +110,7 @@ Spanish subtitle: **Rueda de la vida privada**.
 
 Spanish promotional text:
 
-> Una rueda privada para ocho áreas de tu vida. Puntuaciones, notas e historial se quedan en el iPhone. Recordatorios locales opcionales. Sin cuenta.
+> Reflexiona sobre ocho áreas de tu vida. Escribe o dicta tus notas, programa recordatorios locales y guarda copias cifradas. Sin necesidad de crear una cuenta.
 
 Spanish keywords: `reflexión,diario,rueda de la vida,notas,evaluación,sin conexión,privado,recordatorio,estilo de vida`
 
@@ -120,9 +122,9 @@ Spanish description:
 >
 > Elige un recordatorio diario, semanal o mensual a una hora local, o desactívalo cuando quieras. Se aplican los ajustes de notificaciones y Concentración de iOS. Del 29 al 31, si ese día no existe, se usa el último día del mes.
 >
-> Tus reflexiones se quedan en el iPhone. Sin inicio de sesión, anuncios, analítica ni conexión a Internet. Exporta y restaura copias locales JSON cuando tú decidas, también una copia hecha en Android. Exporta antes de borrar la app o cambiar de teléfono. Las copias incluyen tus notas y Brújula no las cifra.
+> Escribe o dicta tus notas sin iniciar sesión. Brújula transcribe la voz en tu iPhone cuando es posible. Elige una carpeta para hacer copias cifradas automáticas o guarda una copia a mano. Conserva la clave de recuperación por separado para restaurar tu rueda, tus notas y tu historial en otro dispositivo.
 >
-> El iPhone usa el idioma del teléfono: español e inglés. Brújula es una herramienta de reflexión personal, no un producto sanitario. No diagnostica, trata, cura ni previene enfermedades y no sustituye el consejo profesional.
+> Brújula está disponible en español e inglés. Puedes usar el idioma del iPhone o elegir otro en Ajustes. Es una herramienta de reflexión personal, no un producto sanitario. No diagnostica, trata, cura ni previene enfermedades y no sustituye el consejo profesional.
 
 ### Age rating questionnaire
 
@@ -146,7 +148,7 @@ From April 2027, apps built with the iOS 27.1 SDK or later also need iPhone Duo 
 
 ### Review notes
 
-> No login, demo account, or network service. The first launch is an empty wheel. Rate all eight areas, then save a check-in from the main screen. Settings includes export, restore, clear data, and the privacy policy. Reminders are off until enabled and are scheduled locally; the notification does not include scores or notes. Health is one self-rated life area. Brújula does not provide medical advice.
+> No login or demo account is required. Rate all eight areas on the empty wheel and save a check-in. Open Notes to write or try on-device dictation. Settings includes optional encrypted backups, restore, clear data and the privacy policy. A chosen folder can be synced by its provider. Reminders are opt-in, run locally and omit scores and notes. Health is one self-rated life area. Brújula does not provide medical advice.
 
 ### EU Digital Services Act
 

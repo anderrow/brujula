@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#F7F6F1">
-  <meta name="description" content="Get Brújula for Android and iPhone. A private, offline wheel of life with personal reflections, check-in history and optional reminders.">
+  <meta name="description" content="Rate eight areas of your life, write or dictate your reflections and see what changes. Use Brújula on the web, Android or iPhone.">
   <meta name="color-scheme" content="light">
-  <title>Brújula — A moment for yourself</title>
+  <title>Brújula — Your wheel of life</title>
   <link rel="icon" type="image/svg+xml" href="compass.svg">
-  <link rel="stylesheet" href="style.css?v=2026-11-12">
+  <link rel="stylesheet" href="style.css?v=2026-12-23">
   <script src="config.js" defer></script>
-  <script src="translations.js?v=locales-2026-11-12" defer></script>
-  <script src="app.js?v=locales-2026-11-12" defer></script>
+  <script src="translations.js?v=2026-12-23" defer></script>
+  <script src="app.js?v=2026-12-23" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -28,54 +28,42 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span><span data-i18n="heroEyebrow">A MOMENT FOR YOURSELF</span></p>
         <h1 id="hero-title"><span data-i18n="heroTitleFirst">Your life,</span><br><span data-i18n="heroTitleLast">in perspective.</span></h1>
-        <p class="intro"><span data-i18n="heroIntroFirst">Eight areas. A little room to reflect.</span><br><span data-i18n="heroIntroLast">Find your own direction with Brújula, a private wheel of life for Android and iPhone.</span></p>
+        <p class="intro" data-i18n="heroIntro">Rate eight areas of your life. Write or dictate the story behind each score and revisit it whenever you like.</p>
         <div class="hero-actions">
-          <div>
-            <a class="button primary download-link" data-download href="https://github.com/anderrow/brujula/releases/latest/download/Brujula.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span class="button-text" data-i18n="download">Download for Android</span><span aria-hidden="true">↗</span></a>
-            <p class="download-meta"><span id="hero-version">Latest stable release</span><span class="divider">·</span>Android 8.0+</p>
-          </div>
-          <div>
-            <a class="button outline" href="https://testflight.apple.com/join/KRNwfG1G" data-i18n="iphoneDownload">Get the iPhone beta</a>
-            <p class="download-meta" data-i18n="iphoneMeta">iPhone · TestFlight beta</p>
-          </div>
-          <div>
-            <a class="button outline" href="web-app/" data-i18n="openDemo">Open Demo</a>
-            <p class="download-meta" data-i18n="demoMeta">Web demo · Try in your browser</p>
-          </div>
+          <a class="button primary" href="web-app/" data-i18n="openDemo">Open the web app</a>
+          <a class="button outline download-link" data-download href="https://github.com/anderrow/brujula/releases/latest/download/Brujula.apk"><span class="button-text" data-i18n="download">Download for Android</span></a>
+          <a class="button outline" href="https://testflight.apple.com/join/KRNwfG1G" data-i18n="iphoneDownload">iPhone beta</a>
         </div>
-        <p class="private-line"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span data-i18n="privateLine">No account. No ads. No Internet needed in the app.</span></p>
+        <p class="private-line"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span data-i18n="privateLine">No account or ads. Your notes are saved on your device.</span></p>
       </div>
       <div class="hero-visual">
         <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
-        <span class="visual-label" aria-hidden="true" data-i18n="visualLabel">YOUR OWN STARTING POINT</span>
-        <div class="phone"><div class="phone-speaker" aria-hidden="true"></div><img src="app-preview.png?v=1.1.1" width="393" height="852" data-i18n-alt="previewAlt" alt="The Brújula app starts with a clean wheel of life and a labeled reminder bell in the header. All eight categories are unrated and no personal data is preloaded."></div>
-        <span class="visual-note"><span data-i18n="visualNoteFirst">A clean wheel.</span><br><span data-i18n="visualNoteLast">A space that is yours.</span></span>
+        <div class="phone"><div class="phone-speaker" aria-hidden="true"></div><img src="app-preview-en.png" width="393" height="852" data-i18n-alt="previewAlt" alt="Brújula’s wheel before the first check-in, with all eight areas unrated."></div>
       </div>
     </section>
     <div class="areas wrap" aria-label="The eight areas of your wheel" data-i18n-aria="areasLabel"><span data-i18n="health">Health</span><span data-i18n="work">Work</span><span data-i18n="finances">Finances</span><span data-i18n="family">Family</span><span data-i18n="friends">Friends</span><span data-i18n="partner">Partner</span><span data-i18n="leisure">Leisure</span><span data-i18n="growth">Growth</span></div>
     <section class="reflection wrap" aria-labelledby="reflection-title">
-      <div class="section-intro"><p class="eyebrow" data-i18n="reflectionEyebrow">LESS NOISE. MORE PERSPECTIVE.</p><h2 id="reflection-title"><span data-i18n="reflectionTitleFirst">You don’t need</span><br><span data-i18n="reflectionTitleLast">a perfect wheel.</span></h2><p data-i18n="reflectionIntro">Just an honest moment with yourself. Rate each area, add the story behind the number, and notice what changes over time.</p></div>
+      <div class="section-intro"><p class="eyebrow" data-i18n="reflectionEyebrow">THE WHEEL OF LIFE</p><h2 id="reflection-title"><span data-i18n="reflectionTitleFirst">A moment</span><br><span data-i18n="reflectionTitleLast">to check in.</span></h2><p data-i18n="reflectionIntro">Start with one area today. When you’re ready to save a check-in, rate all eight.</p></div>
       <div class="feature-list">
-        <article><span class="feature-number">01</span><div><h3 data-i18n="featureStartTitle">Start with a blank page</h3><p data-i18n="featureStartBody">No sample scores, personal notes or saved evaluations. Your first check-in begins with you.</p></div></article>
-        <article><span class="feature-number">02</span><div><h3 data-i18n="featureHistoryTitle">Keep the whole story</h3><p data-i18n="featureHistoryBody">Explore an interactive wheel, write notes for each area, and compare your saved moments in the history.</p></div></article>
-        <article><span class="feature-number">03</span><div><h3 data-i18n="featureReminderTitle">Find a rhythm that fits</h3><p data-i18n="featureReminderBody">Tap the Reminders bell to choose an optional daily, weekly or monthly reminder. Pick a time, or switch it off whenever you like.</p></div></article>
+        <article><div><h3 data-i18n="featureStartTitle">Room to write</h3><p data-i18n="featureStartBody">Write up to 20,000 characters per area in a full-screen editor. Open the prompts if you need a starting point. Your words are saved as you write.</p></div></article>
+        <article><div><h3 data-i18n="featureHistoryTitle">See what’s changed</h3><p data-i18n="featureHistoryBody">Compare two wheels and read what you wrote at the time. Editing your current wheel keeps the notes in your history intact.</p></div></article>
+        <article><div><h3 data-i18n="featureReminderTitle">At your own pace</h3><p data-i18n="featureReminderBody">On Android and iPhone, tap the bell to set a daily, weekly or monthly reminder. You can turn it off at any time.</p></div></article>
       </div>
     </section>
     <section id="how-to-install" class="install-section" aria-labelledby="install-title">
       <div class="wrap install-layout">
-        <div><p class="eyebrow" data-i18n="installEyebrow">A SMALL FIRST STEP</p><h2 id="install-title"><span data-i18n="installTitleFirst">Make a little</span><br><span data-i18n="installTitleLast">space for yourself.</span></h2><p class="section-copy" data-i18n="installIntro">Install Brújula directly on your Android phone.</p></div>
+        <div><p class="eyebrow" data-i18n="installEyebrow">INSTALLATION</p><h2 id="install-title"><span data-i18n="installTitleFirst">Install Brújula</span><br><span data-i18n="installTitleLast">on your phone.</span></h2><p class="section-copy" data-i18n="installIntro">Follow these steps on Android. On iPhone, use the TestFlight invitation below.</p></div>
         <ol class="install-steps">
-          <li><span>1</span><div><h3 data-i18n="installDownloadTitle">Download the APK</h3><p data-i18n="installDownloadBody">Use the download button on this page. It follows the latest published release.</p></div></li>
+          <li><span>1</span><div><h3 data-i18n="installDownloadTitle">Download the APK</h3><p data-i18n="installDownloadBody">The download button gives you the latest stable version of Brújula for Android.</p></div></li>
           <li><span>2</span><div><h3 data-i18n="installOpenTitle">Open it on your phone</h3><p data-i18n="installOpenBody">Open the file from Downloads or Files. If Android asks, allow installation from that source.</p></div></li>
-          <li><span>3</span><div><h3 data-i18n="installUpdateTitle">Install, or update in place</h3><p data-i18n="installUpdateBody">Choose Install or Update. Keep your existing app installed to preserve your notes and history.</p></div></li>
+          <li><span>3</span><div><h3 data-i18n="installUpdateTitle">Install or update</h3><p data-i18n="installUpdateBody">Tap Install or Update. If you already have Brújula, update it without uninstalling to keep your notes and history.</p></div></li>
         </ol>
       </div>
     </section>
     <div class="release wrap">
       <section class="release-card" aria-labelledby="release-title">
-        <div class="release-heading"><div><p class="eyebrow" data-i18n="releaseEyebrow">READY WHEN YOU ARE</p><h2 id="release-title" data-i18n="releaseTitle">Your next moment starts here.</h2><p id="release-description" aria-live="polite">The download always points to the latest stable release on GitHub.</p></div><span class="android-mark" aria-hidden="true">✧</span></div>
+        <div class="release-heading"><div><p class="eyebrow" id="hero-version">Latest stable release</p><h2 id="release-title" data-i18n="releaseTitle">Brújula for Android</h2><p id="release-description" aria-live="polite">The download always points to the latest stable release on GitHub.</p></div></div>
         <div class="release-actions"><a class="button primary download-link" data-download href="https://github.com/anderrow/brujula/releases/latest/download/Brujula.apk"><span class="button-text" data-i18n="downloadLatest">Download the latest APK</span><span aria-hidden="true">↓</span></a><a class="text-link" data-releases href="https://github.com/anderrow/brujula/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="releaseNotes">Release notes &amp; previous versions</span> <span aria-hidden="true">↗</span></a></div>
         <div class="release-foot"><a data-checksum href="https://github.com/anderrow/brujula/releases/latest/download/Brujula.apk.sha256" data-i18n="checksum">SHA-256 checksum</a><span data-i18n="releaseFoot">Free to download · Android 8.0+</span></div>
       </section>
@@ -84,7 +72,7 @@
           <div>
             <p class="eyebrow" data-i18n="iphoneEyebrow">IPHONE BETA</p>
             <h2 id="iphone-title" data-i18n="iphoneTitle">Install Brújula on iPhone</h2>
-            <p data-i18n="iphoneBody">Get the native iPhone beta through Apple TestFlight. Your reflections stay on your device.</p>
+            <p data-i18n="iphoneBody">The iPhone beta is available through Apple’s TestFlight.</p>
           </div>
         </div>
         <ol class="iphone-steps">
@@ -93,35 +81,37 @@
           <li data-i18n="iphoneStep3">Tap Install, or Update if you already have the beta.</li>
         </ol>
         <div class="release-actions">
-          <a class="button primary" href="https://testflight.apple.com/join/KRNwfG1G" data-i18n="iphoneDownload">Get the iPhone beta</a>
+          <a class="button primary" href="https://testflight.apple.com/join/KRNwfG1G" data-i18n="iphoneDownload">iPhone beta</a>
         </div>
-        <div class="release-foot" data-i18n="iphoneFoot">Beta availability depends on active builds and tester places. New versions become available in TestFlight after publication.</div>
+        <div class="release-foot" data-i18n="iphoneFoot">Joining requires an active beta build and an available tester spot.</div>
       </section>
       <section id="demo" class="release-card" aria-labelledby="demo-title">
         <div class="release-heading">
           <div>
-            <p class="eyebrow" data-i18n="demoEyebrow">WEB DEMO</p>
-            <h2 id="demo-title" data-i18n="demoTitle">Try Brújula in your browser</h2>
-            <p data-i18n="demoBody">Explore the wheel, notes, and check-in history before installing a native app. Your reflections stay in this browser on your device.</p>
+            <p class="eyebrow" data-i18n="demoEyebrow">WEB APP</p>
+            <h2 id="demo-title" data-i18n="demoTitle">Brújula in your browser</h2>
+            <p data-i18n="demoBody">Get started without installing anything. Your notes and history are saved in this browser on this device.</p>
           </div>
         </div>
         <div class="release-actions">
-          <a class="button primary" href="web-app/" data-i18n="openDemo">Open Demo</a>
+          <a class="button primary" href="web-app/" data-i18n="openDemo">Open the web app</a>
         </div>
-        <div class="release-foot" data-i18n="demoFoot">Choose English or Spanish in Settings. Wait for the offline-ready message before using the demo offline. Scheduled reminders are available in the native apps.</div>
+        <div class="release-foot" data-i18n="demoFoot">Choose English or Spanish in Settings. Wait until the app says it’s ready for offline use. Reminders are available on Android and iPhone.</div>
       </section>
     </div>
     <section class="faq wrap" aria-labelledby="questions-title">
-      <h2 id="questions-title" data-i18n="questionsTitle">A few useful things to know.</h2>
+      <h2 id="questions-title" data-i18n="questionsTitle">Frequently asked questions</h2>
       <div>
-        <details><summary data-i18n="faqDataTitle">Where do my reflections live?</summary><p data-i18n="faqDataBody">On your phone. The Android app works offline, with no account, server or analytics. You can export a local JSON backup from Settings. Back up your reflections before uninstalling or changing phones.</p></details>
-        <details><summary data-i18n="faqUpdateTitle">Will an update erase my data?</summary><p data-i18n="faqUpdateBody">Install the new release over your existing app, without uninstalling it. Your reflections and history are preserved. To start fresh instead, use Settings → Clear data and start fresh and confirm.</p></details>
-        <details><summary data-i18n="faqReminderTitle">How do reminders work?</summary><p data-i18n="faqReminderBody">They are off by default. Tap the bell labeled Reminders in the app header, or open Settings → Reflection reminder. Choose a daily, weekly or monthly schedule and a local time, then save. Android will ask for notification permission when needed. You can disable the reminder and save at any time. Battery management may delay delivery.</p></details>
-        <details><summary data-i18n="faqLatestTitle">Does this page stay up to date?</summary><p data-i18n="faqLatestBody">The download points to the latest stable GitHub release. Version information is refreshed from GitHub when available. The permanent APK link follows new releases even if version information is temporarily out of date. This page does not update the app on your phone automatically.</p></details>
+        <details><summary data-i18n="faqDataTitle">Where are my reflections saved?</summary><p data-i18n="faqDataBody">On your device or, on the web, in this browser. Save a backup in Settings before changing phones, uninstalling the app or clearing browser data.</p></details>
+        <details><summary data-i18n="faqVoiceTitle">What happens to my audio when I dictate?</summary><p data-i18n="faqVoiceBody">The Dictate button only transcribes on your device. Brújula saves just the text. If local dictation is unavailable, you’ll see how to use your keyboard microphone. Your keyboard may use the internet depending on its settings.</p></details>
+        <details><summary data-i18n="faqBackupTitle">How do I recover my notes on another device?</summary><p data-i18n="faqBackupBody">In Settings, save an encrypted backup or enable automatic backups in a supported folder. Keep the key separately. If you choose a synced folder, check that your provider has uploaded the file. On your other device, choose Restore backup, select the file and enter the key. For notes over 4,000 characters, update Brújula before restoring.</p></details>
+        <details><summary data-i18n="faqUpdateTitle">Will an update erase my data?</summary><p data-i18n="faqUpdateBody">Update the app without uninstalling it to keep your data. To start fresh, confirm the deletion in Settings. External backups are kept.</p></details>
+        <details><summary data-i18n="faqReminderTitle">How do reminders work?</summary><p data-i18n="faqReminderBody">Reminders are off by default. On Android and iPhone, tap the bell, choose a frequency and time, and save. Allow notifications when your phone asks.</p></details>
+        <details><summary data-i18n="faqLatestTitle">Does this page stay up to date?</summary><p data-i18n="faqLatestBody">The Android button downloads the latest stable release from GitHub. You’ll need to install it on your phone. On iPhone, beta updates come through TestFlight.</p></details>
       </div>
     </section>
   </main>
   <footer class="wrap"><a class="brand" href="#" aria-label="Brújula home" data-i18n-aria="home"><img src="compass.svg" width="26" height="26" alt=""><span>Brújula<span class="dot">.</span></span></a><p data-i18n="footerNote">A place to return to yourself.</p><a href="privacy.html" data-i18n="privacyPolicy">Privacy policy</a><a data-repository href="https://github.com/anderrow/brujula" target="_blank" rel="noopener noreferrer"><span data-i18n="source">Explore the source</span> <span aria-hidden="true">↗</span></a></footer>
-  <noscript><p class="noscript">JavaScript is off. The APK links still download the latest stable release.</p></noscript>
+  <noscript><p class="noscript" lang="en">JavaScript is off. You can still download the latest Android version.</p><p class="noscript" lang="es">JavaScript está desactivado. Puedes descargar la última versión de Android.</p></noscript>
 </body>
 </html>

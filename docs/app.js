@@ -27,6 +27,7 @@
     if(next!=='en'&&next!=='es')return;
     locale=next;
     document.documentElement.lang=locale;
+    document.querySelector('.phone img').src=locale==='es'?'app-preview.png':'app-preview-en.png';
     document.title=t('title');
     document.querySelector('meta[name="description"]').content=t('description');
     document.querySelectorAll('[data-i18n]').forEach(element=>{element.textContent=t(element.dataset.i18n);});

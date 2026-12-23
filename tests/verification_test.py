@@ -34,7 +34,8 @@ class VerificationTests(unittest.TestCase):
 
     def test_receipt_checks_require_the_actual_suite_command(self):
         self.assertFalse(verification.valid_command('core', ['node', '-e', 'console.log("passed")']))
-        self.assertTrue(verification.valid_command('core', ['node', '--test', 'tests/core.test.cjs']))
+        self.assertFalse(verification.valid_command('core', ['node', '--test', 'tests/core.test.cjs']))
+        self.assertTrue(verification.valid_command('core', ['node', '--test', 'tests/*.test.cjs']))
         self.assertFalse(verification.valid_command('unknown', ['node', '--test', 'tests/core.test.cjs']))
 
 

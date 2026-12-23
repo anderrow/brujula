@@ -29,9 +29,11 @@ with zipfile.ZipFile(APK) as z:
 
 permissions = subprocess.check_output([str(SDK / 'build-tools/35.0.0/aapt.exe'), 'dump', 'permissions', str(APK)], text=True, encoding='utf-8')
 declared = set(re.findall(r"uses-permission: name='([^']+)'", permissions))
-assert declared == {'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED'}, 'Unexpected Android permissions: ' + permissions
+assert declared == {'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED',
+                    'android.permission.RECORD_AUDIO'}, 'Unexpected Android permissions: ' + permissions
 badging = subprocess.check_output([str(SDK / 'build-tools/35.0.0/aapt.exe'), 'dump', 'badging', str(APK)], text=True, encoding='utf-8')
 assert "sdkVersion:'26'" in badging and "targetSdkVersion:'36'" in badging
+assert "uses-feature-not-required: name='android.hardware.microphone'" in badging
 assert "application-label:'Brújula'" in badging
 lint = (ROOT / 'app/build/reports/lint-results-release.txt').read_text(encoding='utf-8')
 lint_xml = ET.parse(ROOT / 'app/build/reports/lint-results-release.xml').getroot()
@@ -73,7 +75,7 @@ assert (RELEASE / f'Brujula-{VERSION}.aab.sha256').read_text().split()[0] == aab
 report = f'''# Brújula {VERSION} verification
 
 - APK: `Brujula-{VERSION}.apk`
-- Changes: three optional reflection prompts beside each area note, with existing autosave, history and portable-backup compatibility preserved
+- Full-screen notes support 20,000 characters, optional prompts and on-device dictation. Encrypted backups can be saved manually or in a folder chosen by the user.
 - Update compatibility: versionCode {VERSION_CODE}; same application ID and signing certificate as previous releases
 - Data migration: existing version-1 data is validated and migrated to version 2 without erasing scores, notes, or history; backups remain importable
 - Application ID: `app.brujula.life`
@@ -87,7 +89,7 @@ report = f'''# Brújula {VERSION} verification
 - ZIP alignment: verified with `zipalign -c -v 4`
 - Archive CRC: verified for all entries
 - Packaged HTML, CSS, JavaScript: byte-for-byte matches delivered source
-- Android permissions: POST_NOTIFICATIONS and RECEIVE_BOOT_COMPLETED only; no INTERNET or exact-alarm permission
+- Android requests POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED and RECORD_AUDIO. The microphone is optional. INTERNET and exact-alarm permissions are absent.
 - Required checks: {', '.join(sorted(receipt['checks']))}; every recorded command exited successfully for this source fingerprint
 - Source fingerprint: `{receipt['fingerprint']}`
 - Source base revision: `{receipt['revision']}`; the fingerprint identifies the exact working source
