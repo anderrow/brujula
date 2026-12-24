@@ -7,6 +7,8 @@
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const strings = {
     es: {
+      notePasteTooLong: "El texto no cabe en la nota. Pega un fragmento más corto.",
+      backupAttention: "Revisa tus copias de seguridad",
       autoEnable: "Activar copias automáticas",
       autoChoose: "Elegir carpeta",
       autoRetry: "Hacer una copia ahora",
@@ -107,6 +109,8 @@
       weekdays:['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']
     },
     en: {
+      notePasteTooLong: "This text won’t fit in the note. Paste a shorter passage.",
+      backupAttention: "Check your backups",
       autoEnable: "Set up automatic backups",
       autoChoose: "Choose a folder",
       autoRetry: "Back up now",
@@ -255,7 +259,7 @@
   const scoreText = value => value === null ? '—' : String(value);
   const lowestArea = () => [...C.categories].filter(c => state.draft.scores[c.id] !== null).sort((a,b) => state.draft.scores[a.id] - state.draft.scores[b.id])[0];
   const date = (at, time = false) => new Date(at).toLocaleString(state.locale, time ? { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' } : { day:'numeric', month:'short', year:'numeric' });
-  const title = entry => entry.initial ? t('initial') : entry.title;
+  const title = entry => entry.initial ? t('initial') : entry.title || t('defaultTitle');
   const sorted = () => [...state.history].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   const latest = () => sorted().at(-1);
   function toast(message) {
@@ -295,8 +299,16 @@
     return {};
   }
   function refreshBackups() {
-    if (modalKind !== 'settings') return;
     const status = backupStatus();
+    const settings = $('#settings');
+    if (status.failed || status.cleanupFailed) {
+      settings.setAttribute('aria-description', t('backupAttention'));
+      settings.title = t('backupAttention');
+    } else {
+      settings.removeAttribute('aria-description');
+      settings.removeAttribute('title');
+    }
+    if (modalKind !== 'settings') return;
     const rows = [];
     if (status.folder) rows.push(status.folder);
     if (status.last) {
@@ -536,6 +548,7 @@
   function render() {
     applyLanguage();
     renderReminderShortcut();
+    refreshBackups();
     $('#main').className = tab + '-view';
     renderNav();
     if (tab === 'history') renderHistory();
@@ -681,6 +694,13 @@
       persist();
       countCharacters();
     };
+    note.addEventListener('paste', event => {
+      const pasted = event.clipboardData?.getData('text/plain').replace(/\r\n?/g, '\n');
+      if (pasted && note.value.length - (note.selectionEnd - note.selectionStart) + pasted.length > C.maximumNoteLength) {
+        event.preventDefault();
+        toast(t('notePasteTooLong'));
+      }
+    });
     note.addEventListener('beforeinput', event => {
       if (event.inputType?.startsWith('insert') && note.selectionStart === note.selectionEnd &&
           note.value.length === C.maximumNoteLength) toast(t('noteFull'));
@@ -722,7 +742,7 @@
     openSheet(sheetHead(t('saveTitle'))+'<p class="confirm-copy">'+t('saveCopy')+'</p><label class="field-label" for="check-in-title">'+t('titleLabel')+'</label><input type="text" id="check-in-title" maxlength="80" placeholder="'+esc(t('titlePlaceholder'))+'"><div class="stats"><div class="stat"><div class="small-caps">'+t('average')+'</div><div class="stat-value">'+format(C.average(state.draft.scores))+'<small>/ 10</small></div></div><div class="stat warm"><div class="small-caps">'+t('today')+'</div><div class="stat-foot" style="margin-top:17px">'+esc(date(Date.now()))+'</div></div></div><button id="confirm-save" class="primary">'+t('saveConfirm')+'</button>','save');
     bindClose();
     $('#confirm-save').onclick=()=>{
-      const candidate=C.clone(state);candidate.history.push(C.snapshot(state,$('#check-in-title').value.trim()||t('defaultTitle')));
+      const candidate=C.clone(state);candidate.history.push(C.snapshot(state,$('#check-in-title').value));
       if(commit(candidate)){closeSheet();render();toast(t('saved'));}
     };
   }

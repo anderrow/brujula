@@ -76,6 +76,7 @@ struct CheckIn: Codable, Identifiable, Equatable {
     var id: String
     var at: String
     var title: String
+    var displayTitle: String { title.isEmpty ? localized("My check-in") : title }
     var scores: [String: Int?]
     var notes: [String: String]
     var wheel: Wheel { Wheel(scores: scores, notes: notes) }

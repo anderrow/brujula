@@ -148,6 +148,9 @@ struct BackupSettings: View {
     var body: some View {
         Section("Backups") {
             if store.ready {
+                if backups.failed {
+                    Text("Couldn’t update the backup. Check folder access or save a manual backup.").foregroundStyle(.red)
+                }
                 if backups.enabled {
                     Label("Automatic backups", systemImage: "lock.shield")
                     if let name = backups.name { Text(verbatim: name).foregroundStyle(Palette.muted) }
@@ -158,9 +161,6 @@ struct BackupSettings: View {
                         }.font(.footnote)
                     }
                     if backups.busy { ProgressView(localized("Saving backup…")) }
-                    if backups.failed {
-                        Text("Couldn’t update the backup. Check folder access or save a manual backup.").foregroundStyle(.red)
-                    }
                     if backups.cleanupFailed {
                         Text("Some older versions couldn’t be removed. Check folder permissions.").foregroundStyle(.red)
                     }

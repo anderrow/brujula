@@ -48,6 +48,26 @@ async page => {
         return n;
       });
       check(await fileCount() === 1, locale + ' writes immediately after activation');
+      await click('[data-close]');
+      await app.evaluate(async () => {
+        const directory = await navigator.storage.getDirectory();
+        const prototype = Object.getPrototypeOf(directory);
+        const original = prototype.queryPermission;
+        prototype.queryPermission = async () => 'denied';
+        try {
+          window.BrujulaFolder.schedule(localStorage.getItem('brujula-state-v1'));
+          await window.BrujulaFolder.flush();
+        } finally { prototype.queryPermission = original; }
+      });
+      check(await app.locator('#settings').getAttribute('aria-description') && await fileCount() === 1,
+        locale + ' shows a backup warning outside Settings when folder access is lost');
+      await app.evaluate(async () => {
+        window.BrujulaFolder.schedule(localStorage.getItem('brujula-state-v1'));
+        await window.BrujulaFolder.flush();
+      });
+      check(!await app.locator('#settings').getAttribute('aria-description') && await fileCount() === 1,
+        locale + ' clears the warning after access returns without duplicating an unchanged backup');
+      await click('#settings');
       await app.evaluate(() => { window.BrujulaWeb.exportBackup = data => { window.testFile = data; }; });
       await click('#export');
       await app.waitForFunction(() => !!window.testFile);
@@ -127,8 +147,10 @@ async page => {
     check(file.suggestedFilename() === 'brujula-backup.json', 'The manual backup downloads as a portable file');
     await other.goto(url.href);
     await other.click('#settings');
-    await other.setInputFiles('#backup-file', await file.path());
-    await other.locator('#key-input').waitFor();
+    const chooser = other.waitForEvent('filechooser');
+    await other.click('#import');
+    await (await chooser).setFiles(await file.path());
+    await other.locator('#key-input').waitFor({timeout: 10000});
     await other.evaluate(key => { document.querySelector('#key-input').value = key; }, recovery);
     await other.click('#key-unlock');
     await other.click('#confirm');

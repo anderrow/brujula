@@ -67,6 +67,15 @@ async page => {
       await app.evaluate(() => window.transcript(2, 'late'));
       check(await note.inputValue() === '', locale + ' switching areas cancels dictation');
       await click('#previous-area');
+      await note.fill('a'.repeat(19_999));
+      const prevented = await note.evaluate(n => {
+        n.setSelectionRange(n.value.length, n.value.length);
+        const paste = new Event('paste', {bubbles: true, cancelable: true});
+        Object.defineProperty(paste, 'clipboardData', {value: {getData: () => 'too many characters'}});
+        return !n.dispatchEvent(paste);
+      });
+      check(prevented && (await note.inputValue()).length === 19_999 && await app.locator('.sheet-toast').isVisible(),
+        locale + ' warns before a paste would be silently cut off');
       await note.fill('a'.repeat(20_000));
       await click('#dictate');
       await app.evaluate(() => window.transcript(3, 'extra words'));

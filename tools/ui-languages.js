@@ -61,7 +61,32 @@ async page => {
       await click('[data-close]');
       await click('[data-note=health]');
       check(await app.inputValue('#area-note') === 'An unchanged note.', locale + ' never translates a personal note');
+      await click('#done');
+      await app.evaluate(() => {
+        const state = JSON.parse(localStorage.getItem('brujula-state-v1'));
+        for (const id of Object.keys(state.draft.scores)) state.draft.scores[id] = 6;
+        window.restoreBackup(JSON.stringify(state));
+      });
+      await click('#confirm');
+      await click('[data-tab=wheel]');
+      const titles = {en: 'My check-in', es: 'Mi evaluación'};
+      for (const title of ['', titles[language]]) {
+        await click('#save-check-in');
+        await app.fill('#check-in-title', title);
+        await click('#confirm-save');
+      }
+      await click('#settings');
+      await click('[data-lang=' + alternate + ']');
+      await click('[data-close]');
+      await click('[data-tab=history]');
+      const headings = await app.locator('.history-open h3').allTextContents();
+      check(headings[0] === titles[language] && headings[1] === titles[alternate],
+        locale + ' translates an automatic check-in title and preserves an identical handwritten one');
+      await click('#settings');
+      await click('[data-lang=' + language + ']');
+      await click('[data-close]');
       await app.goto(site.href);
+      await app.locator('.language-switch:not([hidden])').waitFor();
       check(await lang() === language, locale + ' the website remembers the app language');
       check(errors.length === 0, locale + ' has no uncaught localization errors');
     } finally { await context.close(); }

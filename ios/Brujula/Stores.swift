@@ -78,7 +78,7 @@ final class ReflectionStore: ObservableObject {
         }
         var candidate = state
         let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        candidate.history.append(CheckIn(wheel: state.draft, title: title.isEmpty ? localized("My check-in") : title))
+        candidate.history.append(CheckIn(wheel: state.draft, title: title))
         return commit(candidate)
     }
 }

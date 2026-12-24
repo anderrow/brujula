@@ -31,7 +31,11 @@ final class InteractionTests: XCTestCase {
         healthLabel.tap()
         let slider = app.sliders["score-slider"]
         XCTAssertTrue(slider.waitForExistence(timeout: 5))
-        slider.adjust(toNormalizedSliderPosition: 0.7)
+        // Intermediate slider gestures land on different ticks across simulator sizes.
+        slider.adjust(toNormalizedSliderPosition: 1)
+        XCTAssertEqual(app.buttons["score-panel"].value as? String, "10 out of 10")
+        for _ in 0..<3 { app.buttons["Health minus one"].tap() }
+        XCTAssertEqual(app.buttons["score-panel"].value as? String, "7 out of 10")
         XCTAssertFalse(app.staticTexts["reflection-prompt-actions"].exists)
         XCTAssertTrue(app.buttons["dictate"].isHittable)
         app.buttons["toggle-prompts"].tap()
@@ -47,6 +51,8 @@ final class InteractionTests: XCTestCase {
         XCTAssertTrue(note.isHittable)
         note.tap()
         note.typeText("A quiet walk.")
+        XCTAssertEqual(note.value as? String, "A quiet walk.")
+        screenshot("Writing with the keyboard")
         app.buttons["editor-toolbar-done"].tap()
 
         let handle = app.descendants(matching: .any).matching(identifier: "wheel-handle-health").firstMatch

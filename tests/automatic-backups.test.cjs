@@ -119,3 +119,25 @@ test('a stale editor cannot back up over a newer change from another page', asyn
   assert.ok(folder.status().failed);
   await folder.disable();
 });
+
+test('a reset during folder setup forgets the pending key without writing an empty backup', async () => {
+  const env = environment();
+  let stored;
+  const started = Promise.withResolvers();
+  const finish = Promise.withResolvers();
+  const folder = folderBackups(env.platform, async (action, data) => {
+    if (action === 'put') {
+      started.resolve();
+      await finish.promise;
+    }
+    stored = data;
+  }, () => {});
+  const activation = folder.enable(backup.generate(), 'before reset');
+  await started.promise;
+  const stopping = folder.disable();
+  finish.resolve();
+  await Promise.all([activation, stopping]);
+  assert.equal(!!stored, false);
+  assert.equal(folder.status().enabled, false);
+  assert.equal(env.files.size, 1);
+});

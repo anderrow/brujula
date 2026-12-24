@@ -106,6 +106,13 @@ struct StoreChecks {
         check(stopped == 1 && backups == [savedData], "Reset stops backups without exporting an empty wheel.")
         check(completed && notifications.requests.isEmpty, "Confirmed reset must clear reflections and pending requests.")
         check(reflections.ready && reflections.state == ReflectionState(), "Confirmed reset must leave a usable fresh installation.")
+        for area in Area.allCases {
+            check(reflections.edit(area, score: 6, note: ""), "Rate every area.")
+        }
+        check(reflections.saveCheckIn(" ") && reflections.state.history.last?.title == "", "Keep blank titles language-independent.")
+        check(reflections.state.history.last?.displayTitle == localized("My check-in"), "Localize the default title at display time.")
+        check(reflections.saveCheckIn("My check-in") && reflections.state.history.last?.title == "My check-in",
+              "Preserve a typed title even when it matches the default.")
         print("Native store recovery, notification rollback and compound reset checks passed.")
     }
 }

@@ -31,6 +31,13 @@
     try { supported = !!(platform.showDirectoryPicker && platform.indexedDB && platform.crypto?.subtle); }
     catch (_) { /* A storage policy can block access to IndexedDB. */ }
     let plan, timer, pending, running = false, failed = false, generation = 0, initializing = false;
+    // A reset must finish after any pending write of the folder and key.
+    let updates = Promise.resolve();
+    function save(value) {
+      const next = updates.then(() => value ? config('put', value) : config('delete'));
+      updates = next.catch(() => {});
+      return next;
+    }
     const active = () => platform.localStorage.getItem(flag);
     const status = () => ({
       supported, enabled: !!plan || !!active(), busy: initializing || running,
@@ -49,7 +56,7 @@
         plan = saved;
         schedule(pending ?? data);
       } catch (_) { if (generation === token) failed = true; }
-      finally { initializing = false; notify(); }
+      finally { if (generation === token) initializing = false; notify(); }
     }
 
     async function enable(recovery, data) {
@@ -59,23 +66,27 @@
       const key = await backup.writer(recovery);
       const next = {directory, key, id: crypto.randomUUID(), files: []};
       if (token !== generation) return;
-      await config('put', next);
-      if (token !== generation) return;
-      try { platform.localStorage.setItem(flag, next.id); }
-      catch (error) { await config('delete'); throw error; }
-      plan = next;
-      await run(data, true);
+      initializing = true;
+      try {
+        await save(next);
+        if (token !== generation) return;
+        try { platform.localStorage.setItem(flag, next.id); }
+        catch (error) { await save(); throw error; }
+        plan = next;
+      } finally { if (generation === token) initializing = false; }
+      await run(pending ?? data, true);
     }
 
     function disable() {
-      const configured = plan || active();
+      const configured = plan || active() || initializing;
       platform.localStorage.removeItem(flag);
       ++generation;
+      initializing = false;
       clearTimeout(timer);
       pending = plan = undefined;
       failed = false;
       notify();
-      return configured ? config('delete') : Promise.resolve();
+      return configured ? save() : Promise.resolve();
     }
 
     function schedule(data) {
@@ -132,7 +143,7 @@
           }
           if (!current()) return;
           const updated = {...target, digest, last: Date.now(), files: [name, ...target.files]};
-          await config('put', updated);
+          await save(updated);
           Object.assign(target, updated);
         }
         // Only rotate files recorded after verified writes by this installation.
@@ -145,7 +156,7 @@
             catch (error) { if (error.name !== 'NotFoundError') keep.push(old); }
           }
           if (!current()) return;
-          await config('put', {...target, files: keep});
+          await save({...target, files: keep});
           target.files = keep;
         }
         failed = false;

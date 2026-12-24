@@ -1,6 +1,24 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Check your backups": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your backups"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa tus copias de seguridad"
+          }
+        }
+      }
+    },
     "Saved on this device. No account needed.": {
       "comment": "Brújula interface text.",
       "extractionState": "manual",

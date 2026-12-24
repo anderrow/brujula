@@ -206,6 +206,7 @@ struct AreaEditor: View {
     @State private var showScore: Bool
     @State private var showPrompts = false
     @State private var failed = false
+    @State private var atLimit = false
     @State private var overflow: String?
 
     init(area: Area, wheel: Wheel, writing: Bool, save: @escaping (Int?, String) -> Bool) {
@@ -251,7 +252,7 @@ struct AreaEditor: View {
             }
             .onChange(of: score) { _ in _ = persist() }
             .onChange(of: note) { _ in _ = persist() }
-            .onChange(of: focused) { if $0 { showScore = false } }
+            .onChange(of: focused) { if $0 { showScore = false; showPrompts = false } }
             .onChange(of: phase) { if $0 == .background { dictation.cancel() } }
             .onDisappear { dictation.cancel() }
         }
@@ -295,7 +296,7 @@ struct AreaEditor: View {
                 Text("The full dictation won’t fit. Copy the part you want to keep.").font(.footnote)
                 ScrollView { Text(overflow).textSelection(.enabled) }.frame(maxHeight: 90)
             }
-            ReflectionTextView(text: $note, selection: $selection, focused: $focused) {
+            ReflectionTextView(text: $note, selection: $selection, focused: $focused, atLimit: $atLimit) {
                 if dictation.phase != .idle { dictation.cancel() }
                 overflow = nil
             }
@@ -310,9 +311,10 @@ struct AreaEditor: View {
                     .monospacedDigit()
             }
             .font(.caption).foregroundStyle(failed ? .red : Palette.muted)
-            if failed {
-                Text(note.utf16.count > Wheel.maximumNoteLength ? localized("Keep notes to 20,000 characters or fewer.") :
-                     localized("Your edits are still here. Tap Done to try saving again."))
+            if atLimit || note.utf16.count > Wheel.maximumNoteLength {
+                Text("Keep notes to 20,000 characters or fewer.").font(.footnote).foregroundStyle(.red)
+            } else if failed {
+                Text("Your edits are still here. Tap Done to try saving again.")
                     .font(.footnote).foregroundStyle(.red)
             }
         }
@@ -427,6 +429,7 @@ private struct ReflectionTextView: UIViewRepresentable {
     @Binding var text: String
     @Binding var selection: NSRange
     @Binding var focused: Bool
+    @Binding var atLimit: Bool
     let onEdit: () -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -467,8 +470,16 @@ private struct ReflectionTextView: UIViewRepresentable {
         var parent: ReflectionTextView
         var updating = false
         init(_ parent: ReflectionTextView) { self.parent = parent }
+        func textView(_ view: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+            if text.utf16.count > range.length && view.text.utf16.count - range.length + text.utf16.count > Wheel.maximumNoteLength {
+                parent.atLimit = true
+                return false
+            }
+            return true
+        }
         func textViewDidChange(_ view: UITextView) {
             guard !updating else { return }
+            parent.atLimit = false
             parent.onEdit()
             parent.selection = view.selectedRange
             parent.text = view.text
@@ -500,11 +511,11 @@ struct HistoryDetail: View {
                 Picker("Compare with", selection: $comparison) {
                     Text("No comparison").tag("")
                     ForEach(store.state.history.reversed().filter { $0.id != entry.id }) { item in
-                        Text(item.title).tag(item.id)
+                        Text(item.displayTitle).tag(item.id)
                     }
                 }
                 RadarView(wheel: entry.wheel, comparison: other?.wheel)
-                if let other { Label("Dashed line: \(other.title)", systemImage: "minus").foregroundStyle(.secondary) }
+                if let other { Label("Dashed line: \(other.displayTitle)", systemImage: "minus").foregroundStyle(.secondary) }
                 ForEach(Area.allCases) { area in
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
@@ -525,7 +536,7 @@ struct HistoryDetail: View {
             }
             .padding()
         }
-        .navigationTitle(entry.title)
+        .navigationTitle(entry.displayTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .background(Palette.background)

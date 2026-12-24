@@ -5,6 +5,7 @@ import Charts
 struct HomeView: View {
     @EnvironmentObject private var store: ReflectionStore
     @EnvironmentObject private var reminders: ReminderStore
+    @EnvironmentObject private var backups: AutomaticBackups
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private var summaryLayout: AnyLayout { dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 12)) }
     @State private var area: Area?
@@ -165,8 +166,16 @@ struct HomeView: View {
             .accessibilityIdentifier("reminder-shortcut")
             Button { sheet = .settings } label: {
                 Image(systemName: "gearshape").font(.system(.title3)).frame(width: 44, height: 48)
+                    .overlay(alignment: .topTrailing) {
+                        if backups.failed || backups.cleanupFailed {
+                            Image(systemName: "exclamationmark.circle.fill")
+                                .font(.caption).foregroundStyle(Color.white, Color.red)
+                                .padding(4).accessibilityHidden(true)
+                        }
+                    }
             }
             .accessibilityLabel("Settings")
+            .accessibilityValue(backups.failed || backups.cleanupFailed ? localized("Check your backups") : "")
             .accessibilityIdentifier("settings")
         }
         .buttonStyle(.plain)
@@ -417,7 +426,7 @@ struct HomeView: View {
                                     .font(.system(.caption2)).foregroundStyle(Palette.muted)
                             }
                             HStack {
-                                Text(entry.title).font(.system(.body).weight(.semibold))
+                                Text(entry.displayTitle).font(.system(.body).weight(.semibold))
                                 Spacer()
                                 if let average = entry.wheel.average {
                                     Text(average, format: .number.precision(.fractionLength(1)))
