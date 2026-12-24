@@ -8,10 +8,10 @@
   <meta name="color-scheme" content="light">
   <title>Brújula — Your wheel of life</title>
   <link rel="icon" type="image/svg+xml" href="compass.svg">
-  <link rel="stylesheet" href="style.css?v=2026-12-23">
+  <link rel="stylesheet" href="style.css?v=2026-12-24">
   <script src="config.js" defer></script>
-  <script src="translations.js?v=2026-12-23" defer></script>
-  <script src="app.js?v=2026-12-23" defer></script>
+  <script src="translations.js?v=2026-12-24" defer></script>
+  <script src="app.js?v=2026-12-24" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -65,6 +65,7 @@
       <section id="android" class="release-card" aria-labelledby="release-title">
         <div class="release-heading"><div><p class="eyebrow" id="hero-version">Latest stable release</p><h2 id="release-title" data-i18n="releaseTitle">Brújula for Android</h2><p id="release-description" aria-live="polite">The download always points to the latest stable release on GitHub.</p></div></div>
         <div class="release-actions"><a class="button primary download-link" data-download href="https://github.com/anderrow/brujula/releases/latest/download/Brujula.apk"><span class="button-text" data-i18n="downloadLatest">Download the latest APK</span><span aria-hidden="true">↓</span></a><a class="text-link" data-releases href="https://github.com/anderrow/brujula/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="releaseNotes">Release notes &amp; previous versions</span> <span aria-hidden="true">↗</span></a></div>
+        <p class="update-tip" data-i18n="updateTip">For future releases, turn on Update alerts in Settings. Install the APK over your existing app to keep your notes.</p>
         <div class="release-foot"><a data-checksum href="https://github.com/anderrow/brujula/releases/latest/download/Brujula.apk.sha256" data-i18n="checksum">SHA-256 checksum</a><span data-i18n="releaseFoot">Free to download · Android 8.0+</span></div>
       </section>
       <section id="iphone" class="release-card" aria-labelledby="iphone-title">
@@ -72,7 +73,7 @@
           <div>
             <p class="eyebrow" data-i18n="iphoneEyebrow">IPHONE BETA</p>
             <h2 id="iphone-title" data-i18n="iphoneTitle">Install Brújula on iPhone</h2>
-            <p data-i18n="iphoneBody">The iPhone beta is available through Apple’s TestFlight.</p>
+            <p data-i18n="iphoneBody">Apple’s TestFlight distributes the iPhone beta. Its version may differ from the Android and web releases.</p>
           </div>
         </div>
         <ol class="iphone-steps">
@@ -107,7 +108,7 @@
         <details><summary data-i18n="faqBackupTitle">How do I recover my notes on another device?</summary><p data-i18n="faqBackupBody">In Settings, save an encrypted backup or enable automatic backups in a supported folder. Keep the key separately. If you choose a synced folder, check that your provider has uploaded the file. On your other device, choose Restore backup, select the file and enter the key. For notes over 4,000 characters, update Brújula before restoring.</p></details>
         <details><summary data-i18n="faqUpdateTitle">Will an update erase my data?</summary><p data-i18n="faqUpdateBody">Update the app without uninstalling it to keep your data. To start fresh, confirm the deletion in Settings. External backups are kept.</p></details>
         <details><summary data-i18n="faqReminderTitle">How do reminders work?</summary><p data-i18n="faqReminderBody">Reminders are off by default. On Android and iPhone, tap the bell, choose a frequency and time, and save. Allow notifications when your phone asks.</p></details>
-        <details><summary data-i18n="faqLatestTitle">Does this page stay up to date?</summary><p data-i18n="faqLatestBody">The Android button downloads the latest stable release from GitHub. You’ll need to install it on your phone. On iPhone, beta updates come through TestFlight.</p></details>
+        <details><summary data-i18n="faqLatestTitle">How will I know when an update is ready?</summary><p data-i18n="faqLatestBody">On Android, install the latest APK and turn on Update alerts in Settings. Brújula checks GitHub about once a day. You choose when to install. The web app offers to refresh once you finish writing. On iPhone, TestFlight handles beta updates on its own schedule.</p></details>
       </div>
     </section>
   </main>

@@ -17,6 +17,14 @@ def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
 
 
+def write_download_alias(apk, expected):
+    data = apk.read_bytes()
+    if sha256(data).hexdigest() != expected:
+        raise ValueError('The verified APK has changed')
+    apk.with_name('Brujula.apk').write_bytes(data)
+    apk.with_name('Brujula.apk.sha256').write_bytes(f'{expected}  Brujula.apk\n'.encode('ascii'))
+
+
 def fingerprint(root=ROOT, paths=None):
     if paths is None:
         paths = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard'],

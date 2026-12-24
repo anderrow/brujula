@@ -35,7 +35,7 @@ for file in images:
 
 No upload to Play Console or submission has been made.
 
-Upload Brujula-{version}.aab only when you choose to begin testing.
+Brujula-{version}.aab is a preparation artifact. Before Play submission, remove the direct APK\nupdate path from the Play build and verify the resulting bundle.
 Install Brujula-{version}.apk directly on Android to update an existing release installation.
 
 Read google-play-preparation.md and VERIFICATION.md. The account, verified public support email,

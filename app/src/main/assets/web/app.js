@@ -36,6 +36,9 @@
       encryptedSave: "Guardar copia cifrada",
       backupInfo: "Incluye la rueda, las notas y el historial. También puedes restaurar copias antiguas de Brújula.",
       recoveryWarning: "El archivo de recuperación se guarda sin cifrar. Guárdalo en un lugar privado.",
+      updatesLabel: 'Avisos de actualización',
+      updatesInfo: 'Si los activas, Brújula consultará GitHub una vez al día y te avisará cuando haya una versión nueva. GitHub verá tu dirección IP. Tus notas y puntuaciones no se envían.',
+      updatesFailed: 'No se pudieron configurar los avisos. Vuelve a intentarlo.',
       clearExternal: "Las copias automáticas se detendrán y los archivos externos se conservarán.",
       cryptoUnavailable: "El cifrado no está disponible en este dispositivo. Prueba con la app o un navegador actualizado.",
       dictate: "Dictar",
@@ -91,7 +94,7 @@
       deleteCopy:'Se eliminará esta evaluación y sus notas del historial. Tu borrador no cambiará. Esta acción no se puede deshacer.', deleted:'Evaluación eliminada',
       privacyPolicy:'Política de privacidad', language:'Idioma', privacy:'Tu espacio privado', privacyCopy:'Tus reflexiones se guardan en este dispositivo. Brújula funciona sin cuenta, anuncios ni analítica.',
       backup:'Copias de seguridad',
-      import:'Restaurar copia de seguridad', version:'Brújula 1.4.0 · Un lugar para volver a ti.', exported:'Copia de seguridad exportada',
+      import:'Restaurar copia de seguridad', version:'Brújula 1.4.1 · Un lugar para volver a ti.', exported:'Copia de seguridad exportada',
       transferBusy:'Termina o cancela la operación de copia de seguridad actual antes de iniciar otra.',
       exportFailed:'No se pudo exportar la copia. Inténtalo de nuevo.', importFailed:'No se pudo leer la copia de seguridad.', invalidBackup:'La copia no es válida o no es compatible con esta versión.',
       importTitle:'¿Restaurar esta copia?', importCopy:'Se sustituirán el borrador, las notas y todo el historial de este dispositivo por el contenido de la copia.', importConfirm:'Restaurar los datos', imported:'Copia restaurada',
@@ -104,7 +107,7 @@
       reminders:'Recordatorio de reflexión', reminderShortcut:'Recordatorios', reminderIntro:'Un pequeño espacio para volver a ti. Elige cuándo quieres recibir una notificación.', reminderEnabled:'Activar recordatorio', frequency:'Frecuencia', daily:'Cada día', weekly:'Un día de la semana', monthly:'Un día del mes', atTime:'Hora', weekday:'Día de la semana', monthDay:'Día del mes',
       monthHint:'Si ese día no existe en un mes, se usará su último día.', timingHint:'La hora es aproximada: Android puede retrasar el aviso por ahorro de batería. Si fuerzas la detención de la app, vuelve a abrirla para reactivar los avisos.',
       reminderApply:'Guardar recordatorio', reminderSaved:'Recordatorio programado', reminderDisabled:'Recordatorio desactivado', reminderFailed:'No se pudo guardar el recordatorio. Inténtalo de nuevo.', reminderBlocked:'Las notificaciones están bloqueadas. Actívalas en los ajustes de Android.', androidNotifications:'Permisos de notificaciones', reminderNext:'Próximo aviso previsto', reminderOff:'Desactivado', reminderStateOn:'Activado',
-      clearData:'Borrar datos y empezar de cero', clearTitle:'¿Empezar de cero?', clearCopy:'Se borrarán todas las puntuaciones, notas y evaluaciones de este dispositivo. También se desactivará el recordatorio. Exporta una copia antes si quieres conservarlas. Esta acción no se puede deshacer.', clearConfirm:'Borrar mis datos', cleared:'Tus datos se han borrado. Puedes empezar de cero.',
+      clearData:'Borrar datos y empezar de cero', clearTitle:'¿Empezar de cero?', clearCopy:'Se borrarán todas las puntuaciones, notas y evaluaciones de este dispositivo. También se desactivarán el recordatorio y los avisos de actualización. Exporta una copia antes si quieres conservarlas. Esta acción no se puede deshacer.', clearConfirm:'Borrar mis datos', cleared:'Tus datos se han borrado. Puedes empezar de cero.',
       weekdays:['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']
     },
     en: {
@@ -138,6 +141,9 @@
       encryptedSave: "Save encrypted backup",
       backupInfo: "Includes your wheel, notes and history. You can also restore older Brújula backups.",
       recoveryWarning: "The recovery file is unencrypted. Store it somewhere private.",
+      updatesLabel: 'Update alerts',
+      updatesInfo: 'If enabled, Brújula checks GitHub once a day and lets you know when a new version is available. GitHub sees your IP address. Your notes and scores are never sent.',
+      updatesFailed: 'Could not set up update alerts. Please try again.',
       clearExternal: "Automatic backups will stop. Existing external files will be kept.",
       cryptoUnavailable: "Encryption is unavailable here. Try the app or an up-to-date browser.",
       dictate: "Dictate",
@@ -193,7 +199,7 @@
       deleteCopy:'This check-in and its notes will be removed from history. Your draft will stay the same. This cannot be undone.', deleted:'Check-in deleted',
       privacyPolicy:'Privacy policy', language:'Language', privacy:'Your private space', privacyCopy:'Your reflections are saved on this device. Brújula works without accounts, ads or analytics.',
       backup:'Backups',
-      import:'Restore backup', version:'Brújula 1.4.0 · A place to return to yourself', exported:'Backup exported',
+      import:'Restore backup', version:'Brújula 1.4.1 · A place to return to yourself', exported:'Backup exported',
       transferBusy:'Finish or cancel the current backup operation before starting another.',
       exportFailed:'Could not export the backup. Please try again.', importFailed:'Could not read the backup.', invalidBackup:'This backup is invalid or incompatible with this version.',
       importTitle:'Restore this backup?', importCopy:'This device’s draft, notes and entire history will be replaced with the contents of this backup.', importConfirm:'Restore data', imported:'Backup restored',
@@ -206,7 +212,7 @@
       reminders:'Reflection reminder', reminderShortcut:'Reminders', reminderIntro:'A little space to come back to yourself. Choose when you would like a notification.', reminderEnabled:'Enable reminder', frequency:'Frequency', daily:'Every day', weekly:'One day of the week', monthly:'One day of the month', atTime:'Time', weekday:'Day of the week', monthDay:'Day of the month',
       monthHint:'If the day does not exist in a month, its last day will be used.', timingHint:'The time is approximate: Android may delay the reminder to save battery. If you force-stop the app, reopen it to resume reminders.',
       reminderApply:'Save reminder', reminderSaved:'Reminder scheduled', reminderDisabled:'Reminder disabled', reminderFailed:'Could not save the reminder. Please try again.', reminderBlocked:'Notifications are blocked. Enable them in Android settings.', androidNotifications:'Notification permissions', reminderNext:'Next planned reminder', reminderOff:'Off', reminderStateOn:'On',
-      clearData:'Clear data and start fresh', clearTitle:'Start fresh?', clearCopy:'All scores, notes and check-ins on this device will be deleted. The reminder will also be disabled. Export a backup first if you want to keep them. This cannot be undone.', clearConfirm:'Delete my data', cleared:'Your data has been cleared. You can start fresh.',
+      clearData:'Clear data and start fresh', clearTitle:'Start fresh?', clearCopy:'All scores, notes and check-ins on this device will be deleted. Reminders and update alerts will also be turned off. Export a backup first if you want to keep them. This cannot be undone.', clearConfirm:'Delete my data', cleared:'Your data has been cleared. You can start fresh.',
       weekdays:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
     }
   };
@@ -299,6 +305,7 @@
   }
   function refreshBackups() {
     const status = backupStatus();
+    refreshWebUpdate();
     const settings = $('#settings');
     if (status.failed || status.cleanupFailed) {
       settings.setAttribute('aria-description', t('backupAttention'));
@@ -423,7 +430,12 @@
       }
     };
   }
+  function refreshWebUpdate() {
+    web?.setUpdateAllowed?.(loaded && !sheet.open && !dirty && !saveError && !preserveOriginal &&
+      !activeImport && !pendingReset && !web.hasConflict && !backupStatus().busy);
+  }
   function updateSaveStatus() {
+    refreshWebUpdate();
     let banner = $('#save-status');
     if (!banner) {
       banner = document.createElement('section'); banner.id = 'save-status'; banner.className = 'save-status'; banner.setAttribute('role', 'alert');
@@ -820,6 +832,19 @@
       cards.join('') + '<p class="quiet-line">' + icon('lock') + t('local') + '</p>';
     $('#main').querySelectorAll('[data-note]').forEach(btn => btn.onclick = () => editArea(btn.dataset.note, true));
   }
+  function refreshUpdates(failed = false) {
+    const toggle = $('#updates-enabled');
+    if (!toggle) return;
+    const status = JSON.parse(native.readUpdates());
+    toggle.checked = !!status.enabled;
+    toggle.disabled = false;
+    const blocked = !status.canNotify && (failed || status.enabled || !$('#updates-settings').hidden);
+    const message = $('#updates-status');
+    message.hidden = !blocked && !failed && (!status.enabled || status.scheduled);
+    message.textContent = message.hidden ? '' : t(blocked ? 'reminderBlocked' : 'updatesFailed');
+    $('#updates-settings').hidden = !blocked;
+  }
+  window.updateAlertsResult = ok => refreshUpdates(!ok);
   function settings(showBackup = false) {
     const languageOptions = '<section class="settings-section"><h3 id="language-label">'+t('language')+'</h3>' +
       '<div class="language-options" role="group" aria-labelledby="language-label">' +
@@ -831,12 +856,25 @@
       '<button class="secondary" id="export">' + t('encryptedSave') + '</button>' +
       '<button class="secondary" id="import">' + t('import') + '</button>' +
       '<button class="secondary" id="stop-backup" hidden>' + t('autoDisable') + '</button></section>';
+    const updateOptions = native?.readUpdates ? '<section class="settings-section settings-updates">' +
+      '<label class="switch-row" for="updates-enabled"><span>' + t('updatesLabel') + '</span>' +
+      '<input type="checkbox" id="updates-enabled" role="switch" aria-describedby="updates-info"></label>' +
+      '<p id="updates-info">' + t('updatesInfo') + '</p><p id="updates-status" role="status" hidden></p>' +
+      '<button class="secondary" id="updates-settings" hidden>' + t('androidNotifications') + '</button></section>' : '';
     const privacyOptions = '<section class="settings-section"><h3>' + t('privacy') + '</h3>' +
       '<p>' + esc(web?.privacySummary?.[state.locale] ?? t('privacyCopy')) + '</p>' +
       '<button class="secondary" id="privacy-policy">' + t('privacyPolicy') + '</button></section>';
-    openSheet(sheetHead(t('settings')) + languageOptions + backupOptions + privacyOptions +
-      '<p class="quiet-line">' + esc(web?.versionLabel?.[state.locale] ?? t('version')) + '</p>', 'settings');
+    openSheet(sheetHead(t('settings')) + languageOptions + backupOptions + updateOptions + privacyOptions +
+      '<p class="quiet-line">' + esc(t('version')) + '</p>', 'settings');
     bindClose();
+    if (updateOptions) {
+      refreshUpdates();
+      $('#updates-enabled').onchange = event => {
+        event.target.disabled = true;
+        native.configureUpdates(event.target.checked, state.locale);
+      };
+      $('#updates-settings').onclick = () => native.notificationSettings();
+    }
     $('#privacy-policy').onclick=()=>{
       const policy=window.BrujulaPrivacy[state.locale];
       openSheet(sheetHead(policy.title)+'<p class="section-copy">'+esc(policy.updated)+'</p>'+policy.sections.map(([heading,body])=>'<section class="settings-section"><h3>'+esc(heading)+'</h3><p>'+esc(body)+'</p></section>').join(''),'privacy');
@@ -921,7 +959,7 @@
     if(modalKind==='reminder'){reminderDialog();}
     toast(t(result.key));
   };
-  window.reminderRefresh=()=>{renderReminderShortcut();if(modalKind==='reminder')reminderDialog();};
+  window.reminderRefresh=()=>{renderReminderShortcut();if(modalKind==='reminder')reminderDialog();if(modalKind==='settings')refreshUpdates();};
   window.nativeNotice=key=>{
     toast(t(key));
     if(key==='exportFailed' && native?.retryExport){saveError=t(key);updateSaveStatus();const retry=document.createElement('button');retry.className='secondary';retry.textContent=t('retryExport');retry.onclick=()=>native.retryExport();$('#save-status').append(retry);}

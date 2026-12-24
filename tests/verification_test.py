@@ -10,6 +10,21 @@ spec.loader.exec_module(verification)
 
 
 class VerificationTests(unittest.TestCase):
+    def test_permanent_downloads_match_the_verified_android_artifact(self):
+        with tempfile.TemporaryDirectory() as directory:
+            apk = Path(directory) / 'Brujula-2.0.0.apk'
+            apk.write_bytes(b'current release')
+            alias = apk.with_name('Brujula.apk')
+            alias.write_bytes(b'previous release')
+            expected = verification.digest(apk)
+            verification.write_download_alias(apk, expected)
+            self.assertEqual(alias.read_bytes(), apk.read_bytes())
+            self.assertEqual(apk.with_name('Brujula.apk.sha256').read_text(), expected + '  Brujula.apk\n')
+            apk.write_bytes(b'changed after verification')
+            with self.assertRaises(ValueError):
+                verification.write_download_alias(apk, expected)
+            self.assertEqual(verification.digest(alias), expected)
+
     def test_fingerprint_detects_source_changes_and_is_order_independent(self):
         output = Path(__file__).resolve().parents[1] / 'output' / 'verification-tests'
         output.mkdir(parents=True, exist_ok=True)

@@ -32,7 +32,7 @@ if ($Stage -in 'open','open-web') {
     if (-not $match.Success) { throw 'Health button missing from current snapshot' }
     Invoke-Ui @('click', $match.Groups[1].Value)
     Invoke-Ui @('snapshot')
-} elseif ($Stage -in 'flows','reminders','reliability','writing','private-backups','languages') {
+} elseif ($Stage -in 'flows','reminders','reliability','writing','private-backups','languages','updates') {
     $scriptName = if ($Stage -eq 'flows') { 'reminders' } else { $Stage }
     Invoke-Ui @('run-code', "--filename=tools/ui-$scriptName.js")
     if ($Stage -eq 'flows') { Invoke-Ui @('console','error') }

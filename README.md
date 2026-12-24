@@ -42,9 +42,17 @@ Reminders are generated entirely on the phone, without Internet access. The noti
 
 Reminder preferences are device-specific and are not included in reflection-data backups. Restoring a backup does not enable reminders or modify the current schedule. Exporting and importing backups does not require notification permission.
 
+## Update alerts
+
+- **Android** — Install the latest signed APK over the existing app. In **Settings → Update alerts**, turn on the switch and allow notifications. This is separate from reflection reminders and off by default. Android schedules a network check roughly once a day. Battery restrictions and connectivity can delay it. GitHub sees the IP address and standard request metadata. The request carries no notes, scores, backups, device identifier or installed version. The bundled editor blocks network loads.
+- **Web** — The app offers **Refresh** or **Later** once a new offline version is ready. It waits until the editor is closed and changes have been saved. There is no push subscription.
+- **iPhone** — TestFlight handles beta delivery separately. See the [signed build and notification steps](docs/app-store-preparation.md#deliver-the-iphone-update).
+
+Android checks the latest stable release for a newer numeric `vX.Y.Z` tag and an uploaded `Brujula.apk`. Each new version triggers at most one notice. The action opens the official download page. Installation is always a user choice. Turning off alerts cancels the job and notification. Clearing local data also resets that choice. Restoring a reflection backup cannot enable it.
+
 ## Local storage and backup
 
-Android stores reflections in private SQLite storage and reminder settings in private preferences. Device backups and automatic transfers are excluded. The app has no Internet permission. On iPhone, the app uses protected files. In the browser, it uses local storage for this origin.
+Android stores reflections in private SQLite storage and reminder settings in private preferences. Device backups and automatic transfers are excluded. On iPhone, the app uses protected files. In the browser, it uses local storage for this origin.
 
 **Settings → Set up automatic backups** generates a recovery key. Keep it separate from the backup files, for example in your password manager. Choose a writable folder in a compatible provider. Brújula writes the first backup immediately, saves further versions after changes while the app can run, and keeps three recent versions per installation. The time shown is the last verified file write. Check the provider for remote sync status. The app retries pending changes when reopened. Turning off automatic backups forgets the folder and local key and leaves existing files intact.
 
@@ -89,7 +97,7 @@ The public static download website lives in `docs/` and is served by GitHub Page
 
 The header offers English and Spanish. The first visit follows the browser language, and an explicit selection is remembered locally in that browser. Page content, release dates, metadata, and accessibility labels follow the selected language. Language switching also works when browser storage is unavailable, without persisting the choice.
 
-When publishing a future release, attach the signed APK under its versioned name and also as **`Brujula.apk`**. Include `Brujula.apk.sha256` for that alias. The permanent `/releases/latest/download/Brujula.apk` URL then follows the newest stable release without a website edit. The page also supports versioned-only APK names when release metadata is available. Publishing a release does not automatically install the update on a phone.
+When publishing a future release, attach the signed APK under its versioned name and also as **`Brujula.apk`**. Include `Brujula.apk.sha256` for that alias. The packaging script generates both aliases from the verified APK. Upload all assets to the draft before publishing. The permanent `/releases/latest/download/Brujula.apk` URL then follows the newest stable release without a website edit. The page also supports versioned-only APK names when release metadata is available. Publishing a release does not automatically install the update on a phone.
 
 ## Future Google Play submission
 

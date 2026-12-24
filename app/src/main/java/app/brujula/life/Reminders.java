@@ -37,8 +37,11 @@ public final class Reminders {
         manager.createNotificationChannel(new NotificationChannel(CHANNEL, name, NotificationManager.IMPORTANCE_DEFAULT));
     }
     public static boolean allowed(Context ctx) {
+        return allowed(ctx, CHANNEL);
+    }
+    static boolean allowed(Context ctx, String channelId) {
         NotificationManager manager = ctx.getSystemService(NotificationManager.class);
-        NotificationChannel channel = manager.getNotificationChannel(CHANNEL);
+        NotificationChannel channel = manager.getNotificationChannel(channelId);
         return (Build.VERSION.SDK_INT < 33 || ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
             && manager.areNotificationsEnabled() && (channel == null || channel.getImportance() != NotificationManager.IMPORTANCE_NONE);
     }

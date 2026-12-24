@@ -288,6 +288,34 @@ public class MainActivityTest {
             assertFalse(web.getSettings().getAllowFileAccess());
             assertFalse(web.getSettings().getAllowContentAccess());
             assertFalse(web.getSettings().getDomStorageEnabled());
+            assertTrue(web.getSettings().getBlockNetworkLoads());
+        }
+    }
+
+    @Test public void updateChecksRequireSeparateConsentEvenWithNotificationsGranted() throws Exception {
+        Application app = RuntimeEnvironment.getApplication();
+        shadowOf(app).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS);
+        android.app.job.JobScheduler jobs = app.getSystemService(android.app.job.JobScheduler.class);
+        try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup()) {
+            Object bridge = shadowOf(shellWeb(controller.get())).getJavascriptInterface("BrujulaNative");
+            java.lang.reflect.Method read = bridge.getClass().getMethod("readUpdates");
+            java.lang.reflect.Method configure = bridge.getClass().getMethod("configureUpdates", boolean.class, String.class);
+            assertFalse(new JSONObject((String) read.invoke(bridge)).getBoolean("enabled"));
+            assertTrue(jobs.getAllPendingJobs().isEmpty());
+            configure.invoke(bridge, true, "es");
+            shadowOf(Looper.getMainLooper()).idle();
+            assertTrue(new JSONObject((String) read.invoke(bridge)).getBoolean("enabled"));
+            assertEquals(1, jobs.getAllPendingJobs().size());
+            android.app.job.JobInfo check = jobs.getAllPendingJobs().get(0);
+            assertTrue(check.isPeriodic());
+            assertTrue(check.isPersisted());
+            assertEquals(java.util.concurrent.TimeUnit.DAYS.toMillis(1), check.getIntervalMillis());
+            assertEquals(android.app.job.JobInfo.NETWORK_TYPE_ANY, check.getNetworkType());
+            assertFalse(Reminders.settings(app).getBoolean("enabled"));
+            configure.invoke(bridge, false, "en");
+            shadowOf(Looper.getMainLooper()).idle();
+            assertFalse(new JSONObject((String) read.invoke(bridge)).getBoolean("enabled"));
+            assertTrue(jobs.getAllPendingJobs().isEmpty());
         }
     }
 }

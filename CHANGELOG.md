@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1 (Android and web)
+
+- Turn on optional Android update alerts in Settings. A daily check looks for new stable APK releases on GitHub. It sends no reflection data.
+- Refresh the web app when a new offline version is ready or choose Later. Writing and unsaved edits take priority.
+- Find update instructions and the updated privacy policy in English and Spanish.
+- The iPhone source is ready for separate signing and TestFlight distribution. This release does not change the live iPhone beta.
 ## 1.4.0 (Android and web)
 
 - Write up to 20,000 characters per area in a full-screen editor with autosave and optional prompts.

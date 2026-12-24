@@ -47,6 +47,8 @@ public class MainActivity extends Activity {
     private JSONObject pendingReminder;
     private LocalDictation dictation;
     private static final int NOTIFICATIONS = 21;
+    private static final int UPDATE_NOTIFICATIONS = 22;
+    private String pendingUpdateLocale;
 
     // JavaScript runs only packaged assets. External navigation and network requests
     // are blocked, CSP is restrictive, and user-written text is always escaped.
@@ -61,6 +63,7 @@ public class MainActivity extends Activity {
         if (state != null) pendingExport = state.getString("pendingExport", pendingExport);
         if (backups != null && state != null) backups.restorePicker(state.getInt("pendingPicker", 0));
         Reminders.ensureChannel(this);
+        if (state != null) pendingUpdateLocale = state.getString("pendingUpdateLocale");
         if (state != null && state.getString("pendingReminder") != null) {
             try { pendingReminder = Reminders.parse(state.getString("pendingReminder")); } catch (Exception ignored) { }
         }
@@ -84,6 +87,7 @@ public class MainActivity extends Activity {
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(false);
+        settings.setBlockNetworkLoads(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -136,6 +140,16 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void cancelDictation(int id) {
             runOnUiThread(() -> { if (dictation != null && dictation.id == id) dictation.cancel(); });
         }
+        @JavascriptInterface public String readUpdates() { return UpdateService.settings(MainActivity.this).toString(); }
+        @JavascriptInterface public void configureUpdates(boolean enabled, String locale) {
+            runOnUiThread(() -> {
+                if (enabled && android.os.Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    pendingUpdateLocale = locale;
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, UPDATE_NOTIFICATIONS);
+                } else applyUpdates(enabled, locale);
+            });
+        }
         @JavascriptInterface public String readReminders() { return Reminders.settings(MainActivity.this).toString(); }
         @JavascriptInterface public void configureReminder(String json) {
             runOnUiThread(() -> {
@@ -150,6 +164,7 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public void updateReminderLocale(String locale) {
+            UpdateService.updateLocale(MainActivity.this, locale);
             try {
                 JSONObject config = Reminders.settings(MainActivity.this);
                 config.put("locale", "en".equals(locale) ? "en" : "es");
@@ -272,7 +287,10 @@ public class MainActivity extends Activity {
             JSONObject previous = Reminders.settings(context);
             JSONObject disabled = Reminders.parse(previous.toString()); disabled.put("enabled", false);
             if (!Reminders.save(context, disabled)) return false;
-            if (writeState(db, value, null)) return true;
+            if (writeState(db, value, null)) {
+                UpdateService.reset(context);
+                return true;
+            }
             Reminders.restoreAfterFailedReset(context, previous);
         } catch (Exception ignored) { }
         return false;
@@ -305,6 +323,10 @@ public class MainActivity extends Activity {
     void backupStagingFailed() { notifyJs("exportFailed"); }
     void backupBusy() { notifyJs("transferBusy"); if (backups != null) backups.dispatch(); }
 
+    private void applyUpdates(boolean enabled, String locale) {
+        boolean ok = UpdateService.configure(this, enabled, locale);
+        if (web != null) web.evaluateJavascript("window.updateAlertsResult?.(" + ok + ")", null);
+    }
     private void applyReminder(JSONObject config) throws Exception {
         if (config.getBoolean("enabled") && !Reminders.allowed(this)) {
             reminderReply(false, "reminderBlocked"); return;
@@ -333,6 +355,11 @@ public class MainActivity extends Activity {
             if (grants.length > 0 && grants[0] == PackageManager.PERMISSION_GRANTED) dictation.start();
             else dictation.denied();
         }
+        if (requestCode == UPDATE_NOTIFICATIONS && pendingUpdateLocale != null) {
+            String locale = pendingUpdateLocale;
+            pendingUpdateLocale = null;
+            applyUpdates(true, locale);
+        }
         if (requestCode == NOTIFICATIONS) {
             JSONObject config = pendingReminder; pendingReminder = null;
             if (config != null && grants.length > 0 && grants[0] == PackageManager.PERMISSION_GRANTED) {
@@ -342,6 +369,7 @@ public class MainActivity extends Activity {
     }
     @Override protected void onSaveInstanceState(Bundle outState) {
         if (pendingReminder != null) outState.putString("pendingReminder", pendingReminder.toString());
+        if (pendingUpdateLocale != null) outState.putString("pendingUpdateLocale", pendingUpdateLocale);
         outState.putString("pendingExport", pendingExport);
         if (backups != null) outState.putInt("pendingPicker", backups.pickerRequest());
         super.onSaveInstanceState(outState);
@@ -349,6 +377,7 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         try { Reminders.reschedule(this); } catch (RuntimeException ignored) { }
+        UpdateService.resume(this);
         if (web != null) web.evaluateJavascript("window.reminderRefresh && window.reminderRefresh()", null);
     }
 
