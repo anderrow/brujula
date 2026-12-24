@@ -57,8 +57,14 @@ struct BackupFolder: Codable {
         try access { folder in
             try Self.coordinate(folder.appendingPathComponent(filename)) { url in
                 try content.write(to: url, options: .withoutOverwriting)
-                guard try LocalFiles.read(url, limit: PrivateBackup.maximumFileBytes) == content else {
-                    throw CocoaError(.fileWriteUnknown)
+                do {
+                    guard try LocalFiles.read(url, limit: PrivateBackup.maximumFileBytes) == content else {
+                        throw CocoaError(.fileWriteUnknown)
+                    }
+                } catch {
+                    // Discard only the unverified file created by this write.
+                    try? FileManager.default.removeItem(at: url)
+                    throw error
                 }
             }
         }

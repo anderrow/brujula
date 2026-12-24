@@ -47,6 +47,7 @@ node ios/Tests/localizations.cjs
 node ios/Tests/android-fixture.cjs /tmp/brujula-android-backup.json
 swiftc ios/Brujula/Localization.swift ios/Brujula/ReflectionModel.swift ios/Brujula/ReminderSchedule.swift ios/Brujula/BackupFolder.swift ios/Tests/main.swift -o /tmp/brujula-ios-checks
 /tmp/brujula-ios-checks /tmp/brujula-android-backup.json
+node ios/Tests/android-fixture.cjs /tmp/brujula-android-backup.json --verify-return
 xcodebuild -project ios/Brujula.xcodeproj -scheme Brujula -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 

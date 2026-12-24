@@ -32,6 +32,7 @@ jobs:
           node ios/Tests/android-fixture.cjs "$RUNNER_TEMP/android-backup.json"
           swiftc ios/Brujula/Localization.swift ios/Brujula/ReflectionModel.swift ios/Brujula/ReminderSchedule.swift ios/Brujula/BackupFolder.swift ios/Tests/main.swift -o "$RUNNER_TEMP/ios-checks"
           "$RUNNER_TEMP/ios-checks" "$RUNNER_TEMP/android-backup.json"
+          node ios/Tests/android-fixture.cjs "$RUNNER_TEMP/android-backup.json" --verify-return
           swiftc ios/Brujula/Localization.swift ios/Brujula/ReflectionModel.swift ios/Brujula/ReminderSchedule.swift ios/Brujula/Stores.swift ios/Tests/StoreChecks.swift -o "$RUNNER_TEMP/store-checks"
           "$RUNNER_TEMP/store-checks"
       - name: Build for iPhone Simulator
@@ -54,7 +55,7 @@ jobs:
           xcrun simctl terminate "$simulator" app.brujula.life.ios
       - name: Exercise wheel gestures, persistence, and reminder controls
         run: |
-          xcodebuild -project ios/Brujula.xcodeproj -scheme Brujula -configuration Debug -destination "platform=iOS Simulator,id=$BRUJULA_SIMULATOR" -derivedDataPath "$RUNNER_TEMP/brujula-simulator" -resultBundlePath "$RUNNER_TEMP/brujula-ui.xcresult" CODE_SIGNING_ALLOWED=NO test
+          xcodebuild -project ios/Brujula.xcodeproj -scheme Brujula -configuration Debug -destination "platform=iOS Simulator,id=$BRUJULA_SIMULATOR" -derivedDataPath "$RUNNER_TEMP/brujula-simulator" -resultBundlePath "$RUNNER_TEMP/brujula-ui.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
       - name: Export simulator screenshots
         if: always()
         run: |

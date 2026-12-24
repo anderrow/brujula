@@ -42,6 +42,20 @@ struct Wheel: Codable, Equatable {
 
     func score(_ area: Area) -> Int? { scores[area.rawValue] ?? nil }
     func note(_ area: Area) -> String { notes[area.rawValue] ?? "" }
+
+    static func dictatedEdit(_ note: String, selection: NSRange, words: String) -> (text: String, caret: Int)? {
+        guard !words.isEmpty, let range = Range(selection, in: note) else { return nil }
+        let before = String(note[..<range.lowerBound])
+        let after = String(note[range.upperBound...])
+        var prefix = before
+        if let last = before.last, let first = words.first, !last.isWhitespace,
+           !"(¿¡“".contains(last), !".,;:!?)".contains(first) { prefix.append(" ") }
+        prefix += words
+        if let next = after.first, !next.isWhitespace, !".,;:!?)".contains(next) { prefix.append(" ") }
+        guard prefix.utf16.count + after.utf16.count <= maximumNoteLength else { return nil }
+        return (prefix + after, prefix.utf16.count)
+    }
+
     var average: Double? {
         let values = Area.allCases.compactMap(score)
         return values.isEmpty ? nil : Double(values.reduce(0, +)) / Double(values.count)

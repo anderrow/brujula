@@ -269,7 +269,6 @@ struct AreaEditor: View {
                     Text("Score")
                     Text(score.map(String.init) ?? "—")
                         .font(.system(.title3, design: .serif))
-                        .accessibilityIdentifier("editor-score")
                     Text("/ 10").font(.subheadline)
                     Spacer()
                 }
@@ -278,7 +277,8 @@ struct AreaEditor: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Score")
+            .accessibilityValue(localizedScore(score))
             .accessibilityIdentifier("score-panel")
             if showScore { rating }
             Divider()
@@ -369,7 +369,8 @@ struct AreaEditor: View {
                 showScore = false
                 showPrompts = false
                 focused = true
-                dictation.start(insertDictation)
+                let insertionPoint = selection
+                dictation.start { insertDictation($0, at: insertionPoint) }
             }
         } label: {
             Label(dictation.active ? localized("Stop") : localized("Dictate"),
@@ -397,21 +398,13 @@ struct AreaEditor: View {
         .background(Palette.pale, in: RoundedRectangle(cornerRadius: 14))
     }
 
-    private func insertDictation(_ words: String) {
-        guard let range = Range(selection, in: note) else { return }
-        let before = String(note[..<range.lowerBound])
-        let after = String(note[range.upperBound...])
-        var prefix = before
-        if let last = before.last, let first = words.first, !last.isWhitespace,
-           !"(¿¡“".contains(last), !".,;:!?)".contains(first) { prefix.append(" ") }
-        prefix += words
-        if let next = after.first, !next.isWhitespace, !".,;:!?)".contains(next) { prefix.append(" ") }
-        guard prefix.utf16.count + after.utf16.count <= Wheel.maximumNoteLength else {
+    private func insertDictation(_ words: String, at insertionPoint: NSRange) {
+        guard let edit = Wheel.dictatedEdit(note, selection: insertionPoint, words: words) else {
             overflow = words
             return
         }
-        selection = NSRange(location: prefix.utf16.count, length: 0)
-        note = prefix + after
+        selection = NSRange(location: edit.caret, length: 0)
+        note = edit.text
         focused = true
     }
 

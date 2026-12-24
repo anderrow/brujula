@@ -13,7 +13,7 @@ final class InteractionTests: XCTestCase {
         untouched.tap()
         let untouchedNote = app.textViews["area-note"]
         XCTAssertTrue(untouchedNote.exists)
-        XCTAssertEqual(app.staticTexts["editor-score"].label, "—")
+        XCTAssertEqual(app.buttons["score-panel"].value as? String, "Not rated")
         XCTAssertTrue((untouchedNote.value as? String ?? "").isEmpty)
         app.buttons["editor-toolbar-done"].tap()
         XCTAssertTrue(untouched.waitForExistence(timeout: 5))
@@ -23,7 +23,7 @@ final class InteractionTests: XCTestCase {
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "wheel-handle-work").firstMatch.value as? String, "Not rated")
         untouched.tap()
         XCTAssertTrue(untouchedNote.exists)
-        XCTAssertEqual(app.staticTexts["editor-score"].label, "—")
+        XCTAssertEqual(app.buttons["score-panel"].value as? String, "Not rated")
         XCTAssertTrue((untouchedNote.value as? String ?? "").isEmpty)
         app.buttons["editor-toolbar-done"].tap()
         XCTAssertTrue(healthLabel.waitForExistence(timeout: 5))
@@ -47,7 +47,7 @@ final class InteractionTests: XCTestCase {
         XCTAssertTrue(note.isHittable)
         note.tap()
         note.typeText("A quiet walk.")
-        app.navigationBars.buttons["Done"].tap()
+        app.buttons["editor-toolbar-done"].tap()
 
         let handle = app.descendants(matching: .any).matching(identifier: "wheel-handle-health").firstMatch
         XCTAssertTrue(handle.waitForExistence(timeout: 5))
@@ -87,7 +87,7 @@ final class InteractionTests: XCTestCase {
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "wheel-handle-health").firstMatch.value as? String, "10 out of 10")
         app.buttons["wheel-area-health"].tap()
         XCTAssertEqual(app.textViews["area-note"].value as? String, "A quiet walk.")
-        app.navigationBars.buttons["Done"].tap()
+        app.buttons["editor-toolbar-done"].tap()
 
         app.buttons["settings"].tap()
         app.buttons["reminder-settings"].tap()

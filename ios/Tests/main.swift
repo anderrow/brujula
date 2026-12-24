@@ -15,6 +15,12 @@ let roundTrip = try ReflectionState.decode(longNote.encoded())
 require(roundTrip.draft.note(.health) == fullText, "Accept the full note limit across backup and restore.")
 longNote.draft.notes["health"] = fullText + "!"
 require(!longNote.draft.valid(allowUnanswered: true), "Reject oversized notes without truncating them.")
+let edit = Wheel.dictatedEdit("A long walk.", selection: NSRange(location: 2, length: 4), words: "quiet")
+require(edit?.text == "A quiet walk." && edit?.caret == 7, "Dictation must replace only the selected text.")
+let insertion = Wheel.dictatedEdit("🌱.", selection: NSRange(location: 2, length: 0), words: "today")
+require(insertion?.text == "🌱 today." && insertion?.caret == 8, "Respect Unicode input and punctuation.")
+require(Wheel.dictatedEdit(fullText, selection: NSRange(location: 20_000, length: 0), words: "more") == nil,
+        "A voice result cannot displace text when the note is full.")
 let languageDomain = "BrujulaLanguageTests.\(UUID().uuidString)"
 let languageDefaults = UserDefaults(suiteName: languageDomain)!
 defer { languageDefaults.removePersistentDomain(forName: languageDomain) }
@@ -57,6 +63,10 @@ let fixtureKey = PrivateBackup.displayKey(Data((0..<32).map { UInt8($0) }))
 let webState = try webBackup.restore(key: fixtureKey.lowercased().replacingOccurrences(of: "-", with: " "))
 require(webState.draft.note(.health) == String(repeating: "🌱", count: 10_000) &&
         webState.history.first?.wheel.note(.health) == "Walk by the canal.", "Read encrypted web backups without losing history.")
+var returning = webState
+returning.draft.notes["work"] = "Added on iPhone"
+let returned = try PrivateBackup.seal(returning.encoded(), key: PrivateBackup.parseKey(fixtureKey))
+try returned.write(to: URL(fileURLWithPath: CommandLine.arguments[1] + ".iphone"))
 let deviceKey = PrivateBackup.generateKey()
 let deviceBackup = try PrivateBackup.seal(webState.encoded(), key: deviceKey)
 let deviceFile = try JSONDecoder().decode(PrivateBackup.self, from: deviceBackup)
