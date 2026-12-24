@@ -1,13 +1,13 @@
-# Google Play preparation — Brújula 1.3.0
+# Google Play preparation — Brújula 1.4.0
 
-Prepared on November 2, 2026. **No app has been uploaded to Play Console, submitted for review, or published on Google Play.** This checklist is preparation, not a guarantee of store acceptance. Recheck requirements when you decide to submit.
+Updated on December 24, 2026. **No app has been uploaded to Play Console, submitted for review, or published on Google Play.** This checklist is preparation, not a guarantee of store acceptance. Recheck requirements when you decide to submit.
 
 ## Build and signing
 
-- Application ID: `app.brujula.life`; version name `1.3.0`; version code `7`.
+- Android version `1.4.0` uses version code `9` and application ID `app.brujula.life`.
 - Minimum Android API: 26 (Android 8). Compile and target API: 36 (Android 16).
-- Release bundle: `Brujula-1.3.0.aab`. This is the file for a future Play Console release; it cannot be installed directly on a phone.
-- Direct installation/update: `Brujula-1.3.0.apk`.
+- Use `Brujula-1.4.0.aab` for a future Play Console submission.
+- Install `Brujula-1.4.0.apk` or the identical `Brujula.apk` directly on Android. Choose **Update** to keep existing data.
 - Both files use the existing Brújula release signing certificate. Check their adjacent SHA-256 files.
 - Expected certificate SHA-256: `9ba64e260876d4c314f13c747486316bbf6078de623274b35a7151855ef94dbe`.
 - Retain the private release keystore and its protected password outside the public repository. Neither is included in delivery archives.
@@ -68,7 +68,7 @@ Suggested category: Lifestyle. Confirm the appropriate category and intended aud
 1. Create and verify the developer account, pay the registration fee, and complete device verification if required.
 2. Confirm the developer identity and public support email that you want shown. The privacy policy currently offers GitHub Issues as a contact mechanism. **Issues are public; never post reflections, backups or sensitive personal information.** Play's listing requires a support email; none has been invented or published for you.
 3. Review the listing copy, privacy policy and declarations against the final app and current Google policies.
-4. Inspect the draft 512×512 icon and 1024×500 feature graphics in the delivery archive. Browser-rendered app previews are labeled as drafts; replace or verify them with real Android screenshots before submission. Never use personal reflections in screenshots.
+4. Prepare a 512×512 icon and 1024×500 feature graphic. Verify any draft previews against real Android screenshots before submission. Never use personal reflections in screenshots.
 5. Test the signed release on actual Android versions, including Android 16, notification permission denial, reboot/rescheduling, system back, IME/cutouts, file import/export, accessibility and an in-place update with a backup available.
 6. Upload the AAB to a testing track only when you choose to. New personal accounts created after November 13, 2023 normally need at least 12 continuously opted-in closed testers for 14 days, followed by an application for production access. Meet the actual requirements shown for your account.
 7. Review pre-launch reports, resolve any findings, obtain production access where required, then submit a production release for review.

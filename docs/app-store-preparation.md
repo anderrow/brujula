@@ -1,19 +1,19 @@
-# Current source update status — November 12, 2026
+# Current source update status — December 24, 2026
 
-Current source is iPhone 1.2.0 (build 8). This checklist retains earlier recorded archive/upload observations as history; they do not establish current account state, acceptance or availability. Recheck App Store Connect before acting on any account/create/upload step. This source update does not claim a new upload.
+The iPhone project still uses version 1.2.1 (build 9). The Android and web release leaves TestFlight unchanged. The archive and upload observations below are historical. Recheck App Store Connect and select a fresh build number before uploading a new iPhone build.
 
-# App Store preparation — Brújula for iPhone 1.1.0 (5)
+## Historical App Store preparation — Brújula for iPhone 1.1.0 (5)
 
 Prepared on November 4, 2026. On November 5, 2026 the App Store Connect record **Brújula: Wheel of Life** (`6831086667`) was created. Builds 1 and 2 were rejected with ITMS-90129 because the icon name was already used by another app. Build 4 is in internal TestFlight. The icon name is **Brújula: Wheel of Life** in English and **Brújula: Rueda de la vida** in Spanish. External testing and App Review have not started. Recheck the linked Apple pages before uploading.
 
 For this update, validate the new archive and current account state before choosing an internal TestFlight build. External testers and the public App Store come after a device pass on that internal build.
 
-The historical iPhone version line started at **1.0.0 (build 1)**. Current source versions are iPhone **1.2.0 (8)** and Android **1.3.0**. English and Spanish follow the iPhone language. Add a later language in the string catalogs and in the Xcode known regions; `ios/Tests/localizations.cjs` fails until every string has that language.
+The historical iPhone version line started at **1.0.0 (build 1)**. The app follows the iPhone language until you choose English or Spanish in Settings. Add any new language to the string catalogs and Xcode known regions. `ios/Tests/localizations.cjs` checks coverage.
 
-## Current source settings (November 12, 2026)
+## Current source settings (December 24, 2026)
 
 - Bundle ID: `app.brujula.life.ios`. Icon name (`CFBundleDisplayName`): Brújula: Wheel of Life (English) and Brújula: Rueda de la vida (Spanish). Short bundle name (`CFBundleName`): BrujulaLife. Category: Lifestyle (`public.app-category.lifestyle`). iPhone only (`TARGETED_DEVICE_FAMILY = 1`). Portrait only.
-- Version: `MARKETING_VERSION` 1.2.0. Build: `CURRENT_PROJECT_VERSION` 8. Version 1.0.0 used builds 1 through 4: 1 and 2 were rejected, 3 was cancelled, and 4 is the internal TestFlight build. Apple keeps those build numbers.
+- The project sets `MARKETING_VERSION` to 1.2.1 and `CURRENT_PROJECT_VERSION` to 9. Version 1.0.0 used builds 1 through 4. Builds 1 and 2 were rejected, 3 was cancelled and 4 reached internal TestFlight.
 - Minimum iOS: 16.0. That meets Apple’s current minimum of iOS 13 (since September 9, 2026) and the April 2027 minimum of iOS 15.
 - `ITSAppUsesNonExemptEncryption` is `false` in the current configurations. This source uses Apple CryptoKit for AES-GCM backups, Keychain for the device-only key, and complete file protection for local reflection files. Review [Apple’s export compliance guidance](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption) against the actual archive and distribution territories before submission.
 - `PrivacyInfo.xcprivacy` is in the app bundle. Tracking is off and collected-data types are empty. App-specific UserDefaults language preferences are declared under NSPrivacyAccessedAPICategoryUserDefaults with reason CA92.1. Inspect the current archive privacy report before submission.
