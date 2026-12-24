@@ -40,6 +40,18 @@ test('Generated browser app retains Spanish and language selection',()=>{
  assert.doesNotMatch(source,/if\s*\(web\)\s*state\.locale\s*=\s*'en'/);
  for(const area of ['Salud','Trabajo','Finanzas','Familia','Amistades','Pareja','Ocio','Crecimiento'])assert.ok(read('docs/web-app/core.js').includes(area));
 });
+test('The download page names the actual opt-in switch and the privacy policy explains the public request',()=>{
+ const context={window:{}};
+ vm.runInNewContext(read('docs/translations.js'),context);
+ vm.runInNewContext(read('app/src/main/assets/web/privacy-copy.js'),context);
+ for(const locale of ['es','en']){
+  const site=context.window.BRUJULA_TRANSLATIONS[locale];
+  assert.ok(site.updateTip?.includes(sharedCopy()[locale].updatesLabel));
+  assert.ok(site.faqLatestBody.includes('TestFlight'));
+  const policy=context.window.BrujulaPrivacy[locale];
+  assert.ok(policy.sections.some(([,body])=>body.includes('GitHub')&&body.includes('IP')&&body.includes('Android')));
+ }
+});
 test('Privacy paragraphs are translated in both locales',()=>{
  const context={window:{}};vm.runInNewContext(read('app/src/main/assets/web/privacy-copy.js'),context);
  const {en,es}=context.window.BrujulaPrivacy;assert.equal(en.sections.length,es.sections.length);

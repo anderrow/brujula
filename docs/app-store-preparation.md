@@ -1,6 +1,13 @@
 # Current source update status — December 24, 2026
 
-The iPhone project still uses version 1.2.1 (build 9). The Android and web release leaves TestFlight unchanged. The archive and upload observations below are historical. Recheck App Store Connect and select a fresh build number before uploading a new iPhone build.
+The iPhone source is prepared as version 1.4.1 (candidate build 10). Android and web publication does not update TestFlight. The simulator workflow has no signing or distribution step. The archive and upload observations below are historical.
+
+### Deliver the iPhone update
+
+1. Check the latest build number in the existing App Store Connect record and increase the candidate number if already used. Use the existing team, bundle ID and signing profile.
+2. On a Mac, archive the release for an iOS device. Validate it and [upload to App Store Connect](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/). Review the export compliance questions for the backup feature.
+3. Check an in-place update with the internal group, including an existing journal, local dictation and an encrypted restore. After acceptance, add the build to the existing external TestFlight group, enable [Automatically notify testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/) and complete beta review if required.
+4. Verify the public invitation offers the intended build. TestFlight controls beta notifications. Brújula does not register testers or query GitHub on iPhone.
 
 ## Historical App Store preparation — Brújula for iPhone 1.1.0 (5)
 
@@ -13,7 +20,7 @@ The historical iPhone version line started at **1.0.0 (build 1)**. The app follo
 ## Current source settings (December 24, 2026)
 
 - Bundle ID: `app.brujula.life.ios`. Icon name (`CFBundleDisplayName`): Brújula: Wheel of Life (English) and Brújula: Rueda de la vida (Spanish). Short bundle name (`CFBundleName`): BrujulaLife. Category: Lifestyle (`public.app-category.lifestyle`). iPhone only (`TARGETED_DEVICE_FAMILY = 1`). Portrait only.
-- The project sets `MARKETING_VERSION` to 1.2.1 and `CURRENT_PROJECT_VERSION` to 9. Version 1.0.0 used builds 1 through 4. Builds 1 and 2 were rejected, 3 was cancelled and 4 reached internal TestFlight.
+- The project sets `MARKETING_VERSION` to 1.4.1 and `CURRENT_PROJECT_VERSION` to 10. Version 1.0.0 used builds 1 through 4. Builds 1 and 2 were rejected, 3 was cancelled and 4 reached internal TestFlight.
 - Minimum iOS: 16.0. That meets Apple’s current minimum of iOS 13 (since September 9, 2026) and the April 2027 minimum of iOS 15.
 - `ITSAppUsesNonExemptEncryption` is `false` in the current configurations. This source uses Apple CryptoKit for AES-GCM backups, Keychain for the device-only key, and complete file protection for local reflection files. Review [Apple’s export compliance guidance](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption) against the actual archive and distribution territories before submission.
 - `PrivacyInfo.xcprivacy` is in the app bundle. Tracking is off and collected-data types are empty. App-specific UserDefaults language preferences are declared under NSPrivacyAccessedAPICategoryUserDefaults with reason CA92.1. Inspect the current archive privacy report before submission.

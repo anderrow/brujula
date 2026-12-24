@@ -20,6 +20,22 @@ dialog:not(.area-editor) { scroll-padding-top: 85px; }
 .sheet-head h2 { font-size: clamp(23px, 5vw, 29px); }
 .sheet-head button { flex: none; }
 .settings-section { overflow-wrap: anywhere; }
+.settings-updates .switch-row { padding: 6px 0 10px; min-height: 48px; }
+.switch-row input[role="switch"] {
+  appearance: none; flex: none; margin: 0; width: 46px; height: 28px;
+  border: 2px solid var(--muted); border-radius: 20px; background: var(--paper);
+  display: grid; align-items: center; padding: 2px;
+}
+.switch-row input[role="switch"]::before {
+  content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--muted);
+}
+.switch-row input[role="switch"]:checked { background: var(--green); border-color: var(--green); }
+.switch-row input[role="switch"]:checked::before { justify-self: end; background: var(--paper); }
+.switch-row input[role="switch"]:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .switch-row input[role="switch"] { appearance: auto; }
+  .switch-row input[role="switch"]::before { content: none; }
+}
 #settings[aria-description] { position: relative; }
 #settings[aria-description]::after {
   content: "!"; position: absolute; top: 3px; right: 3px;

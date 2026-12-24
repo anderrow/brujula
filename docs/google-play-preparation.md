@@ -1,13 +1,13 @@
-# Google Play preparation — Brújula 1.4.0
+# Google Play preparation — Brújula 1.4.1
 
 Updated on December 24, 2026. **No app has been uploaded to Play Console, submitted for review, or published on Google Play.** This checklist is preparation, not a guarantee of store acceptance. Recheck requirements when you decide to submit.
 
 ## Build and signing
 
-- Android version `1.4.0` uses version code `9` and application ID `app.brujula.life`.
+- Android version `1.4.1` uses version code `10` and application ID `app.brujula.life`.
 - Minimum Android API: 26 (Android 8). Compile and target API: 36 (Android 16).
-- Use `Brujula-1.4.0.aab` for a future Play Console submission.
-- Install `Brujula-1.4.0.apk` or the identical `Brujula.apk` directly on Android. Choose **Update** to keep existing data.
+- The signed bundle is `Brujula-1.4.1.aab`. Before a Play submission, disable the direct APK update path in the Play build and rely on Google Play for updates. This release targets direct downloads.
+- Install `Brujula-1.4.1.apk` or the identical `Brujula.apk` directly on Android. Choose **Update** to keep existing data.
 - Both files use the existing Brújula release signing certificate. Check their adjacent SHA-256 files.
 - Expected certificate SHA-256: `9ba64e260876d4c314f13c747486316bbf6078de623274b35a7151855ef94dbe`.
 - Retain the private release keystore and its protected password outside the public repository. Neither is included in delivery archives.
@@ -59,7 +59,7 @@ Suggested category: Lifestyle. Confirm the appropriate category and intended aud
 - Ads: none. No ads SDK or advertising ID permission.
 - Review the Data Safety form against the shipped build. Brújula processes the wheel, notes and history locally. Speech input uses the on-device recognizer only. Users can opt into encrypted files in a folder they choose. A storage provider may sync that folder. Keyboard dictation follows the keyboard provider’s privacy settings.
 - No account creation or server account exists. Local data can be deleted in Settings, through Android storage controls, or by uninstalling. Exported copies require separate deletion by the user.
-- Notification access is optional. The reboot receiver reschedules enabled reminders. Microphone permission is requested for local dictation. The system document picker grants access to the chosen files or folder. No Internet, location, health sensor, Health Connect, broad storage or exact-alarm permission is requested.
+- Notification access is optional. The reboot receiver reschedules enabled reminders. Microphone permission is requested for local dictation. The system document picker grants access to the chosen files or folder. INTERNET and ACCESS_NETWORK_STATE support opt-in update alerts for the direct APK. The check contacts GitHub and discloses the IP address and normal connection metadata. Review this against the distribution build and Data Safety answers. No location, health sensor, Health Connect, broad storage or exact-alarm permission is requested.
 - Complete the Health apps declaration, including for testing tracks. Assess the current form's mental-wellbeing/general-wellness categories honestly for a life-reflection app. The presence of a Health area is not a medical certification. No diagnosis, treatment, clinical accuracy or medical outcome is claimed.
 - Complete content rating, target audience, countries, pricing, and any declarations shown by the console. No rating has been assigned yet.
 

@@ -6,7 +6,7 @@ import subprocess
 import zipfile
 import re
 import xml.etree.ElementTree as ET
-from verification import validate, receipt_path
+from verification import validate, receipt_path, write_download_alias
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = ROOT / 'release'
@@ -30,6 +30,7 @@ with zipfile.ZipFile(APK) as z:
 permissions = subprocess.check_output([str(SDK / 'build-tools/35.0.0/aapt.exe'), 'dump', 'permissions', str(APK)], text=True, encoding='utf-8')
 declared = set(re.findall(r"uses-permission: name='([^']+)'", permissions))
 assert declared == {'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED',
+                    'android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE',
                     'android.permission.RECORD_AUDIO'}, 'Unexpected Android permissions: ' + permissions
 badging = subprocess.check_output([str(SDK / 'build-tools/35.0.0/aapt.exe'), 'dump', 'badging', str(APK)], text=True, encoding='utf-8')
 assert "sdkVersion:'26'" in badging and "targetSdkVersion:'36'" in badging
@@ -67,6 +68,7 @@ manifest = ET.fromstring(manifest_text)
 android_ns = '{http://schemas.android.com/apk/res/android}'
 assert manifest.attrib['package'] == 'app.brujula.life'
 assert manifest.attrib[android_ns + 'versionCode'] == VERSION_CODE
+assert {p.attrib[android_ns + 'name'] for p in manifest.findall('uses-permission')} == declared, 'Bundle permissions differ from APK'
 assert manifest.find('uses-sdk').attrib[android_ns + 'targetSdkVersion'] == '36'
 assert manifest.find('uses-sdk').attrib[android_ns + 'minSdkVersion'] == '26'
 subprocess.run([str(java), str(ROOT / 'tools/VerifyBundleSignature.java'), str(AAB), '9ba64e260876d4c314f13c747486316bbf6078de623274b35a7151855ef94dbe'], check=True)
@@ -89,7 +91,7 @@ report = f'''# Brújula {VERSION} verification
 - ZIP alignment: verified with `zipalign -c -v 4`
 - Archive CRC: verified for all entries
 - Packaged HTML, CSS, JavaScript: byte-for-byte matches delivered source
-- Android requests POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED and RECORD_AUDIO. The microphone is optional. INTERNET and exact-alarm permissions are absent.
+- Android declares POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, RECORD_AUDIO, INTERNET and ACCESS_NETWORK_STATE. The microphone and notification features are optional. No exact alarm is requested.
 - Required checks: {', '.join(sorted(receipt['checks']))}; every recorded command exited successfully for this source fingerprint
 - Source fingerprint: `{receipt['fingerprint']}`
 - Source base revision: `{receipt['revision']}`; the fingerprint identifies the exact working source
@@ -98,6 +100,10 @@ report = f'''# Brújula {VERSION} verification
 - App Bundle: structure validated with bundletool 1.18.3; every payload entry verified against the existing release signing certificate
 - App Bundle SHA-256: `{aab_digest}`
 - No bundled native libraries; Java-only runtime satisfies the native-code aspect of 16 KB page-size compatibility
+
+## Update alerts
+
+The optional Android job checks the latest public GitHub release about once per day. It requires a working connection, consent and notification access. The app only announces newer stable versions with a published Android download. Notes and scores stay out of the request. The editor cannot access the network.
 
 ## Reminder behavior
 
@@ -109,9 +115,10 @@ This receipt does not attest a physical-device or emulator installation/runtime 
 
 The deliverables are a signed release APK and Android App Bundle. Google Play account setup, public support email, declarations, closed testing where required, pre-launch reports and review remain pending; nothing has been uploaded to Play Console. No test data, build toolchain, signing password, or private keystore is included in it.
 '''
+write_download_alias(APK, digest)
 (RELEASE / 'VERIFICATION.md').write_text(report, encoding='utf-8')
 (ROOT / f'docs/verification-v{VERSION}.md').write_text(report, encoding='utf-8')
-(RELEASE / 'INSTALL.txt').write_text(f'Brújula {VERSION}\n\n1. Copy Brujula-{VERSION}.apk to an Android 8.0+ phone.\n2. Open it from Files and choose Update or Install.\n3. New installations start empty. Existing data is preserved during an update.\n4. To configure notifications, tap the bell labeled Reminders in the app header. Settings also contains a prominent bell entry. Choose frequency/day/time and save. To stop reminders, turn the switch off and save.\n5. To clear an existing installation, use Settings > Clear data and start fresh, then confirm.\n\nDo not uninstall to update. Export a backup before clearing data if you want to keep previous reflections. Android power management may delay notifications. No login or Internet connection is required.\n', encoding='utf-8')
+(RELEASE / 'INSTALL.txt').write_text(f'Brújula {VERSION}\n\n1. Copy Brujula-{VERSION}.apk to an Android 8.0+ phone.\n2. Open it from Files and choose Update or Install.\n3. New installations start empty. Existing data is preserved during an update.\n4. To configure reflection reminders, tap the bell labeled Reminders in the app header. Settings also contains a prominent bell entry. Choose frequency/day/time and save. To stop reminders, turn the switch off and save.\n5. To hear about future versions, turn on Update alerts in Settings and allow notifications. This optional daily check connects to GitHub.\n6. To clear an existing installation, use Settings > Clear data and start fresh, then confirm.\n\nDo not uninstall to update. Export a backup before clearing data if you want to keep previous reflections. Android power management may delay notifications. No account is needed. You can use the journal offline.\n', encoding='utf-8')
 
 includes = [ROOT / n for n in ['README.md', 'CHANGELOG.md', '.gitignore', '.gitattributes', 'settings.gradle', 'build.gradle', 'gradle.properties', 'gradlew', 'gradlew.bat']]
 for directory in ['app/src', 'gradle/wrapper', 'tools', 'tests', '.github', 'docs', 'ios']:

@@ -34,7 +34,10 @@
       localStorage.setItem(stateKey, data); baseline = data;
     },
     privacySummary: {"en":"Scores, notes, and check-ins are saved in your browser on this device.","es":"Las puntuaciones, notas y evaluaciones se guardan en el navegador de este dispositivo."},
-    versionLabel: {"en":"Brújula web app","es":"Aplicación web de Brújula"},
+    setUpdateAllowed(allowed) {
+      canRefresh = allowed;
+      update.hidden = !canRefresh || !updateReady;
+    },
     clearCopy: {"en":"This deletes the scores, notes, and check-ins saved by this copy of the web app. Export a backup first if you want to keep them.","es":"Se borrarán las puntuaciones, notas y evaluaciones guardadas en esta aplicación web. Exporta antes una copia si quieres conservarlas."},
     exportBackup(data, recovery = false) {
       const url = URL.createObjectURL(new Blob([data], {type: 'application/json'}));
@@ -76,6 +79,7 @@
   const interfaceCopy = {
     en: {
       preparing: 'Preparing…', ready: 'Offline ready', failed: 'Setup failed',
+      update: 'A new version is ready.', refresh: 'Refresh', later: 'Later',
       title: 'Offline access', retry: 'Try again',
       ios: 'In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.',
       android: 'To install Brújula, open your browser menu and choose Add to Home screen or Install app, if available.',
@@ -86,6 +90,7 @@
     },
     es: {
       preparing: 'Preparando…', ready: 'Lista sin conexión', failed: 'Error al preparar',
+      update: 'Hay una nueva versión disponible.', refresh: 'Actualizar', later: 'Más tarde',
       title: 'Acceso sin conexión', retry: 'Volver a intentar',
       ios: 'En Safari, toca Compartir y luego Añadir a pantalla de inicio. Si aparece Abrir como app web, activa la opción y toca Añadir.',
       android: 'Para instalar Brújula, abre el menú del navegador y elige Añadir a pantalla de inicio o Instalar aplicación, si está disponible.',
@@ -98,12 +103,50 @@
   let interfaceLocale = document.documentElement.lang === 'es' ? 'es' : 'en';
   let offlineState = 'preparing';
 
+  const update = document.getElementById('web-update');
+  const apply = document.getElementById('apply-update');
+  const defer = document.getElementById('defer-update');
+  let canRefresh = false, updateReady = false;
+  defer.onclick = () => { updateReady = false; update.hidden = true; };
+  apply.onclick = async () => {
+    if (!canRefresh || !updateReady) return;
+    apply.disabled = true;
+    try {
+      await window.BrujulaWeb.auto.flush();
+      if (canRefresh && updateReady && !exiting && !conflicted) location.reload();
+    } finally { apply.disabled = false; }
+  };
+  if ('serviceWorker' in navigator) {
+    let controlled = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (controlled && navigator.serviceWorker.controller) {
+        updateReady = true;
+        update.hidden = !canRefresh;
+      }
+      controlled = !!navigator.serviceWorker.controller;
+    });
+    // Installed apps can stay open for days without another navigation.
+    let checked = Date.now();
+    async function checkForUpdate() {
+      if (document.hidden || !navigator.onLine || Date.now() - checked < 3600000) return;
+      checked = Date.now();
+      try { await (await navigator.serviceWorker.ready).update(); }
+      catch (_) { /* Keep using the offline copy. */ }
+    }
+    document.addEventListener('visibilitychange', checkForUpdate);
+    window.addEventListener('online', checkForUpdate);
+    setInterval(checkForUpdate, 86400000);
+  }
+
   function showHelp(visible) {
     help.hidden = !visible;
     offlineButton.setAttribute('aria-expanded', String(visible));
   }
   function localizeInterface() {
     const copy = interfaceCopy[interfaceLocale];
+    document.getElementById('update-message').textContent = copy.update;
+    apply.textContent = copy.refresh;
+    defer.textContent = copy.later;
     offlineButton.hidden = false;
     offlineButton.dataset.status = offlineState;
     offlineButton.querySelector('.offline-status').textContent = copy[offlineState];
