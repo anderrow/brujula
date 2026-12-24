@@ -77,6 +77,21 @@ async page => {
       check(prevented && (await note.inputValue()).length === 19_999 && await app.locator('.sheet-toast').isVisible(),
         locale + ' warns before a paste would be silently cut off');
       await note.fill('a'.repeat(20_000));
+      const afterComposition = await note.evaluate(n => {
+        n.setSelectionRange(100, 100);
+        const edit = {bubbles: true, isComposing: true, inputType: 'insertCompositionText', data: 'b'};
+        n.dispatchEvent(new InputEvent('beforeinput', edit));
+        n.setRangeText('b', 100, 100, 'end');
+        n.dispatchEvent(new InputEvent('input', edit));
+        return [n.value === 'a'.repeat(20_000), n.selectionStart, document.querySelector('#note-save-error').hidden];
+      });
+      check(afterComposition[0] && afterComposition[1] === 100 && afterComposition[2],
+        locale + ' mobile composition past the limit preserves the note, caret and saved status');
+      const warning = await app.locator('.sheet-toast').boundingBox();
+      const field = await note.boundingBox();
+      check(warning && warning.y >= field.y + field.height - 1,
+        locale + ' the length warning stays below the text instead of covering the last line');
+      await note.evaluate(n => n.setSelectionRange(n.value.length, n.value.length));
       await click('#dictate');
       await app.evaluate(() => window.transcript(3, 'extra words'));
       check((await note.inputValue()).length === 20_000 && (await app.innerText('#voice-status')).includes('extra words'),

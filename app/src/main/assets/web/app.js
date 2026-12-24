@@ -648,7 +648,10 @@
         <textarea id="area-note" maxlength="${C.maximumNoteLength}" lang="${state.locale}"
           placeholder="${esc(t('notePlaceholder'))}" aria-describedby="char-count note-save-error"></textarea>
         <p id="note-save-error" role="alert" hidden></p>
-        <div class="note-hint"><span id="note-save"></span><span id="char-count"></span></div>
+        <div class="note-hint">
+          <span class="sheet-toast" role="status"></span>
+          <span id="note-save"></span><span id="char-count"></span>
+        </div>
       </div>`, 'editor');
 
     const note = $('#area-note');
@@ -688,7 +691,16 @@
       count.classList.toggle('danger', note.value.length === C.maximumNoteLength);
     }
     countCharacters();
+    let editStart, editEnd;
     note.oninput = () => {
+      // Some mobile keyboards bypass maxlength while composing a word.
+      if (note.value.length > C.maximumNoteLength) {
+        note.value = state.draft.notes[key];
+        note.setSelectionRange(editStart ?? note.value.length, editEnd ?? note.value.length);
+        toast(t('noteFull'));
+        return;
+      }
+      $('.sheet-toast', sheet).classList.remove('show');
       state.draft.notes[key] = note.value;
       persist();
       countCharacters();
@@ -701,8 +713,13 @@
       }
     });
     note.addEventListener('beforeinput', event => {
-      if (event.inputType?.startsWith('insert') && note.selectionStart === note.selectionEnd &&
-          note.value.length === C.maximumNoteLength) toast(t('noteFull'));
+      editStart = note.selectionStart;
+      editEnd = note.selectionEnd;
+      if (event.inputType?.startsWith('insert') && !event.isComposing && event.cancelable &&
+          note.value.length - (editEnd - editStart) + (event.data?.length || 1) > C.maximumNoteLength) {
+        event.preventDefault();
+        toast(t('noteFull'));
+      }
     });
     note.onfocus = () => {
       scorePanel.open = false;

@@ -139,7 +139,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   scroll-padding: 14px;
 }
 #area-note:focus { border-color: var(--green); outline-offset: -1px; }
-.area-editor .sheet-toast { position: absolute; bottom: 42px; left: 16px; right: 16px; }
+.area-editor .sheet-toast {
+  position: static; margin: 0; padding: 0; background: none;
+  color: var(--red); font-size: inherit; font-weight: 600;
+}
+.area-editor .sheet-toast.show + #note-save { display: none; }
+#char-count { white-space: nowrap; }
 @container (height < 500px) {
   .editor-head { min-height: 50px; }
   .note-tools { padding: 3px 0; }
