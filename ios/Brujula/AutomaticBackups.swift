@@ -186,11 +186,13 @@ struct BackupSettings: View {
                         do { export(try backups.encrypt(store.state.encoded())) }
                         catch { exportFailed = true }
                     }
+                    .accessibilityIdentifier("backup-export")
                     Text("Manual backups use the same recovery key.").font(.footnote)
                 } else {
                     NavigationLink {
                         BackupSetup(automatic: false, export: export)
                     } label: { Label("Save encrypted backup", systemImage: "lock.doc") }
+                    .accessibilityIdentifier("backup-export")
                 }
             } else {
                 Text("The recovery file is unencrypted. Store it somewhere private.").font(.footnote)

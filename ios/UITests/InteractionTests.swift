@@ -122,6 +122,9 @@ final class InteractionTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Ajustes"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["language-es"].isSelected)
         screenshot("Spanish language settings")
+        checkBackupActions(app, setup: "Activar copias automáticas", export: "Guardar copia cifrada",
+                           restore: "Restaurar copia de seguridad")
+        screenshot("Spanish backup controls")
         app.buttons["settings-done"].tap()
         app.buttons["tab-wheel"].tap()
         XCTAssertTrue(app.buttons["wheel-area-health"].label.contains("Salud"))
@@ -146,6 +149,8 @@ final class InteractionTests: XCTestCase {
         app.buttons["language-en"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["language-en"].isSelected)
+        checkBackupActions(app, setup: "Set up automatic backups", export: "Save encrypted backup",
+                           restore: "Restore backup")
         app.buttons["settings-done"].tap()
         XCTAssertTrue(app.buttons["wheel-area-health"].label.contains("Health"))
         screenshot("English restored")
@@ -198,6 +203,18 @@ final class InteractionTests: XCTestCase {
         tree.lifetime = .keepAlways
         add(tree)
         try super.tearDownWithError()
+    }
+
+    private func checkBackupActions(_ app: XCUIApplication, setup: String, export: String, restore: String) {
+        let restoreButton = app.buttons["backup-restore"]
+        for _ in 0..<3 {
+            if restoreButton.exists && restoreButton.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(restoreButton.isHittable)
+        XCTAssertTrue(restoreButton.label.contains(restore))
+        XCTAssertTrue(app.buttons["backup-setup"].label.contains(setup))
+        XCTAssertTrue(app.buttons["backup-export"].label.contains(export))
     }
 
     private func waitForValue(_ value: String, of element: XCUIElement) {

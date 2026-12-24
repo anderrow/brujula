@@ -1441,24 +1441,6 @@
         }
       }
     },
-    "Tap an area to rate it and write a note.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap an area to rate it and write a note."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca un área para valorarla y escribir una nota."
-          }
-        }
-      }
-    },
     "Average of rated areas": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -1509,24 +1491,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Valora las ocho áreas para guardar una evaluación."
-          }
-        }
-      }
-    },
-    "Your saved check-ins will appear here.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your saved check-ins will appear here."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aquí aparecerán tus evaluaciones guardadas."
           }
         }
       }
@@ -1603,24 +1567,6 @@
         }
       }
     },
-    "Your reflections stay on this device. Brújula has no account, ads, or analytics.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your reflections stay on this device. Brújula has no account, ads, or analytics."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tus reflexiones se guardan en este dispositivo. Brújula funciona sin cuenta, anuncios ni seguimiento."
-          }
-        }
-      }
-    },
     "Privacy policy": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -1657,24 +1603,6 @@
         }
       }
     },
-    "Export backup": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export backup"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportar copia de seguridad"
-          }
-        }
-      }
-    },
     "Restore backup": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -1689,24 +1617,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restaurar copia de seguridad"
-          }
-        }
-      }
-    },
-    "Backups include your notes and are not encrypted by Brújula. They work on iPhone and Android.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Backups include your notes and are not encrypted by Brújula. They work on iPhone and Android."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las copias incluyen tus notas y Brújula no las cifra. Funcionan en iPhone y Android."
           }
         }
       }
@@ -1819,24 +1729,6 @@
         }
       }
     },
-    "Use Settings → Clear data and start fresh or remove the app to delete its local data. Exported backups are separate. You choose where to save them and are responsible for deleting them.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use Settings → Clear data and start fresh or remove the app to delete its local data. Exported backups are separate. You choose where to save them and are responsible for deleting them."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa Ajustes → Borrar datos y empezar de cero, o elimina la app, para borrar sus datos locales. Las copias exportadas son independientes. Tú eliges dónde guardarlas y eres responsable de borrarlas."
-          }
-        }
-      }
-    },
     "Contact": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -1869,42 +1761,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Proyecto y soporte de Brújula"
-          }
-        }
-      }
-    },
-    "Support issues are public. Do not include private notes, scores, or backups.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Support issues are public. Do not include private notes, scores, or backups."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las incidencias de soporte son públicas. No incluyas notas, puntuaciones ni copias privadas."
-          }
-        }
-      }
-    },
-    "Could not open the backup. Choose a valid Brújula JSON file under 8 MB.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not open the backup. Choose a valid Brújula JSON file under 8 MB."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo abrir la copia. Elige un archivo JSON válido de Brújula de menos de 8 MB."
           }
         }
       }
@@ -2175,24 +2031,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu reflexión"
-          }
-        }
-      }
-    },
-    "Could not save. Your edits are still on this screen.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not save. Your edits are still on this screen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo guardar. Tus cambios siguen en esta pantalla."
           }
         }
       }
@@ -2845,24 +2683,6 @@
         }
       }
     },
-    "%lld / 20000": {
-      "comment": "Format string. Preserve every placeholder and its order unless Spanish grammar requires a different order.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld / 20000"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld / 20000"
-          }
-        }
-      }
-    },
     "On": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
@@ -3025,24 +2845,6 @@
         }
       }
     },
-    "Only on this device. No accounts or connection.": {
-      "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only on this device. No accounts or connection."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo en este dispositivo. Sin cuentas ni conexión."
-          }
-        }
-      }
-    },
     "/ 10": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
@@ -3057,42 +2859,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "/ 10"
-          }
-        }
-      }
-    },
-    "What’s behind\na number.": {
-      "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What’s behind\na number."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lo que hay detrás\nde un número."
-          }
-        }
-      }
-    },
-    "Draft notes are saved as you write. Save a check-in to keep that reflection in your history too.": {
-      "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Draft notes are saved as you write. Save a check-in to keep that reflection in your history too."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las notas de tu borrador se guardan al escribir. Guarda una evaluación para conservar también esa reflexión en el historial."
           }
         }
       }
@@ -3349,24 +3115,6 @@
         }
       }
     },
-    "SPACE TO LISTEN TO YOURSELF": {
-      "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SPACE TO LISTEN TO YOURSELF"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ESPACIO PARA ESCUCHARTE"
-          }
-        }
-      }
-    },
     "YOUR PATH, AT YOUR PACE": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
@@ -3507,24 +3255,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añade una reflexión…"
-          }
-        }
-      }
-    },
-    "Keep your reflection to 20,000 characters or fewer.": {
-      "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep your reflection to 20,000 characters or fewer."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Limita tu reflexión a 20.000 caracteres."
           }
         }
       }
@@ -3774,24 +3504,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Qué pequeño paso te gustaría dar ahora?"
-          }
-        }
-      }
-    },
-    "These questions are optional. Use whichever helps you reflect.": {
-      "comment": "User-facing interface text; translate completely for each supported language.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "These questions are optional. Use whichever helps you reflect."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estas preguntas son opcionales. Utiliza las que te ayuden a reflexionar."
           }
         }
       }
