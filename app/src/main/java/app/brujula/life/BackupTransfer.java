@@ -21,10 +21,10 @@ final class BackupTransfer {
     private static BackupTransfer instance;
     static synchronized BackupTransfer get(Context context) {
         Context app = context.getApplicationContext();
-        if (instance == null || instance.context != app) instance = new BackupTransfer(app);
+        if (instance == null || instance.resolver != app.getContentResolver()) instance = new BackupTransfer(app);
         return instance;
     }
-    private final Context context;
+    private final android.content.ContentResolver resolver;
     private final File directory;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> {
@@ -36,7 +36,7 @@ final class BackupTransfer {
     private int picker;
 
     private BackupTransfer(Context context) {
-        this.context = context;
+        resolver = context.getContentResolver();
         directory = new File(context.getNoBackupFilesDir(), "backup-transfer");
         if (!directory.exists() && !directory.mkdirs()) throw new IllegalStateException("Backup staging unavailable");
     }
@@ -165,16 +165,17 @@ final class BackupTransfer {
                 record("running.json", new JSONObject().put("id", id).put("kind", request == MainActivity.EXPORT ? "export" : "import"));
                 if (request == MainActivity.EXPORT) {
                     if (!id.equals(pendingExport())) throw new IOException("Export payload is unavailable");
-                    try (InputStream in = new FileInputStream(payload(id)); OutputStream out = context.getContentResolver().openOutputStream(uri, "wt")) {
+                    try (InputStream in = new FileInputStream(payload(id)); OutputStream out = resolver.openOutputStream(uri, "wt")) {
                         if (out == null) throw new IOException("Destination unavailable");
                         copy(in, out, 32_000_000);
                     }
                     cancelExport(id); notice("exported");
                 } else {
                     AtomicFile target = new AtomicFile(payload(id)); FileOutputStream out = target.startWrite();
-                    try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+                    try (InputStream in = resolver.openInputStream(uri)) {
                         if (in == null) throw new IOException("Source unavailable");
-                        copy(in, out, 8_000_000); target.finishWrite(out);
+                        // The encrypted envelope includes base64. The decoded state is still limited to 8 MB.
+                        copy(in, out, 11_000_000); target.finishWrite(out);
                     } catch (Exception error) { target.failWrite(out); throw error; }
                     record("result.json", new JSONObject().put("id", id).put("kind", "import"));
                 }

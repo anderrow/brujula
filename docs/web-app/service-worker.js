@@ -2,8 +2,8 @@
 'use strict';
 
 const prefix = 'brujula-web-';
-const cacheName = prefix + '47ba8a9c9c7b295a';
-const assets = ["index.html","app.js","core.js","style.css","install.css","web-platform.js","manifest.webmanifest","icon.png"];
+const cacheName = prefix + '524927e1b71a4082';
+const assets = ["index.html","app.js","core.js","private-backup.js","privacy-copy.js","dictation.js","style.css","install.css","automatic-backups.js","web-platform.js","manifest.webmanifest","icon.png"];
 const scope = self.registration.scope;
 
 self.addEventListener('install', event => {

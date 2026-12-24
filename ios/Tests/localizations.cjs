@@ -61,7 +61,7 @@ for (const literal of literals) {
   if (!strings[literal]) fail(`UI string is missing from the catalog: ${JSON.stringify(literal)}`);
 }
 
-const sameInEveryLanguage = new Set(['Brújula', '%lld / 10', '%lld/10', '%lld / 4000', '.', '/ 10', 'English', 'Español']);
+const sameInEveryLanguage = new Set(['Brújula', '%lld / 10', '%lld/10', '.', '/ 10', 'English', 'Español']);
 for (const [key, entry] of Object.entries(strings)) {
   for (const language of languages) {
     const unit = entry.localizations?.[language]?.stringUnit;
@@ -95,7 +95,7 @@ for (const [english, spanish] of Object.entries(areas)) {
   }
 }
 
-for (const key of ['CFBundleDisplayName', 'CFBundleName']) {
+for (const key of ['CFBundleDisplayName', 'CFBundleName', 'NSMicrophoneUsageDescription', 'NSSpeechRecognitionUsageDescription']) {
   const entry = info.strings?.[key];
   for (const language of languages) {
     const unit = entry?.localizations?.[language]?.stringUnit;

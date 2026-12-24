@@ -13,7 +13,7 @@ final class InteractionTests: XCTestCase {
         untouched.tap()
         let untouchedNote = app.textViews["area-note"]
         XCTAssertTrue(untouchedNote.exists)
-        XCTAssertEqual(app.staticTexts["editor-score"].label, "—")
+        XCTAssertEqual(app.buttons["score-panel"].value as? String, "Not rated")
         XCTAssertTrue((untouchedNote.value as? String ?? "").isEmpty)
         app.buttons["editor-toolbar-done"].tap()
         XCTAssertTrue(untouched.waitForExistence(timeout: 5))
@@ -23,7 +23,7 @@ final class InteractionTests: XCTestCase {
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "wheel-handle-work").firstMatch.value as? String, "Not rated")
         untouched.tap()
         XCTAssertTrue(untouchedNote.exists)
-        XCTAssertEqual(app.staticTexts["editor-score"].label, "—")
+        XCTAssertEqual(app.buttons["score-panel"].value as? String, "Not rated")
         XCTAssertTrue((untouchedNote.value as? String ?? "").isEmpty)
         app.buttons["editor-toolbar-done"].tap()
         XCTAssertTrue(healthLabel.waitForExistence(timeout: 5))
@@ -31,10 +31,18 @@ final class InteractionTests: XCTestCase {
         healthLabel.tap()
         let slider = app.sliders["score-slider"]
         XCTAssertTrue(slider.waitForExistence(timeout: 5))
-        slider.adjust(toNormalizedSliderPosition: 0.7)
+        // Intermediate slider gestures land on different ticks across simulator sizes.
+        slider.adjust(toNormalizedSliderPosition: 1)
+        XCTAssertEqual(app.buttons["score-panel"].value as? String, "10 out of 10")
+        for _ in 0..<3 { app.buttons["Health minus one"].tap() }
+        XCTAssertEqual(app.buttons["score-panel"].value as? String, "7 out of 10")
+        XCTAssertFalse(app.staticTexts["reflection-prompt-actions"].exists)
+        XCTAssertTrue(app.buttons["dictate"].isHittable)
+        app.buttons["toggle-prompts"].tap()
         XCTAssertTrue(app.staticTexts["reflection-prompt-actions"].exists)
         XCTAssertTrue(app.staticTexts["reflection-prompt-possibilities"].exists)
         XCTAssertTrue(app.staticTexts["reflection-prompt-next-step"].exists)
+        app.buttons["toggle-prompts"].tap()
         let note = app.textViews["area-note"]
         for _ in 0..<6 {
             if note.isHittable { break }
@@ -43,7 +51,9 @@ final class InteractionTests: XCTestCase {
         XCTAssertTrue(note.isHittable)
         note.tap()
         note.typeText("A quiet walk.")
-        app.navigationBars.buttons["Done"].tap()
+        XCTAssertEqual(note.value as? String, "A quiet walk.")
+        screenshot("Writing with the keyboard")
+        app.buttons["editor-toolbar-done"].tap()
 
         let handle = app.descendants(matching: .any).matching(identifier: "wheel-handle-health").firstMatch
         XCTAssertTrue(handle.waitForExistence(timeout: 5))
@@ -83,7 +93,7 @@ final class InteractionTests: XCTestCase {
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "wheel-handle-health").firstMatch.value as? String, "10 out of 10")
         app.buttons["wheel-area-health"].tap()
         XCTAssertEqual(app.textViews["area-note"].value as? String, "A quiet walk.")
-        app.navigationBars.buttons["Done"].tap()
+        app.buttons["editor-toolbar-done"].tap()
 
         app.buttons["settings"].tap()
         app.buttons["reminder-settings"].tap()
@@ -97,6 +107,13 @@ final class InteractionTests: XCTestCase {
 
         app.buttons["tab-notes"].tap()
         XCTAssertTrue((app.buttons["note-health"].value as? String)?.contains("A quiet walk.") == true)
+        app.buttons["note-health"].tap()
+        XCTAssertTrue(app.textViews["area-note"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textViews["area-note"].isHittable)
+        XCTAssertFalse(app.sliders["score-slider"].exists)
+        XCTAssertTrue(app.buttons["dictate"].label.contains("Dictate"))
+        screenshot("Writing from Notes")
+        app.buttons["editor-toolbar-done"].tap()
         app.buttons["tab-history"].tap()
         XCTAssertTrue(app.staticTexts["Every moment counts."].exists)
 
@@ -105,12 +122,17 @@ final class InteractionTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Ajustes"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["language-es"].isSelected)
         screenshot("Spanish language settings")
+        checkBackupActions(app, setup: "Activar copias automáticas", export: "Guardar copia cifrada",
+                           restore: "Restaurar copia de seguridad")
+        screenshot("Spanish backup controls")
         app.buttons["settings-done"].tap()
         app.buttons["tab-wheel"].tap()
         XCTAssertTrue(app.buttons["wheel-area-health"].label.contains("Salud"))
         XCTAssertTrue(app.staticTexts["wheel-heading"].label.contains("Tu vida"))
         app.buttons["wheel-area-health"].tap()
         XCTAssertEqual(app.textViews["area-note"].value as? String, "A quiet walk.")
+        XCTAssertTrue(app.buttons["dictate"].label.contains("Dictar"))
+        app.buttons["toggle-prompts"].tap()
         XCTAssertEqual(app.staticTexts["reflection-prompt-actions"].label, "¿Qué has hecho últimamente para mejorar este aspecto de tu vida?")
         XCTAssertEqual(app.staticTexts["reflection-prompt-possibilities"].label, "¿Qué más podrías haber intentado o qué te lo ha impedido?")
         XCTAssertEqual(app.staticTexts["reflection-prompt-next-step"].label, "¿Qué pequeño paso te gustaría dar ahora?")
@@ -127,6 +149,8 @@ final class InteractionTests: XCTestCase {
         app.buttons["language-en"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["language-en"].isSelected)
+        checkBackupActions(app, setup: "Set up automatic backups", export: "Save encrypted backup",
+                           restore: "Restore backup")
         app.buttons["settings-done"].tap()
         XCTAssertTrue(app.buttons["wheel-area-health"].label.contains("Health"))
         screenshot("English restored")
@@ -149,6 +173,12 @@ final class InteractionTests: XCTestCase {
         let slider = app.sliders["score-slider"]
         XCTAssertTrue(slider.waitForExistence(timeout: 5))
         slider.adjust(toNormalizedSliderPosition: 0.5)
+        let guide = app.buttons["toggle-prompts"]
+        for _ in 0..<6 {
+            if guide.isHittable { break }
+            app.scrollViews.firstMatch.swipeUp()
+        }
+        guide.tap()
         let nextStep = app.staticTexts["reflection-prompt-next-step"]
         for _ in 0..<8 {
             if nextStep.isHittable { break }
@@ -173,6 +203,18 @@ final class InteractionTests: XCTestCase {
         tree.lifetime = .keepAlways
         add(tree)
         try super.tearDownWithError()
+    }
+
+    private func checkBackupActions(_ app: XCUIApplication, setup: String, export: String, restore: String) {
+        let restoreButton = app.buttons["backup-restore"]
+        for _ in 0..<3 {
+            if restoreButton.exists && restoreButton.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(restoreButton.isHittable)
+        XCTAssertTrue(restoreButton.label.contains(restore))
+        XCTAssertTrue(app.buttons["backup-setup"].label.contains(setup))
+        XCTAssertTrue(app.buttons["backup-export"].label.contains(export))
     }
 
     private func waitForValue(_ value: String, of element: XCUIElement) {

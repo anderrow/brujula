@@ -56,6 +56,17 @@ public class RemindersTest {
         assertEquals(0, shadowOf(alarms).getScheduledAlarms().size());
         assertEquals(0, shadowOf(notifications).getAllNotifications().size());
     }
+    @Test public void channelAndNotificationsUseTheSelectedLanguage() throws Exception {
+        assertTrue(Reminders.save(app, config(true, "daily").put("locale", "es")));
+        Reminders.deliver(app);
+        assertEquals("Recordatorios de reflexión", notifications.getNotificationChannel(Reminders.CHANNEL).getName());
+        Notification notice = shadowOf(notifications).getAllNotifications().get(0);
+        assertEquals("Un momento para ti", notice.extras.getString(Notification.EXTRA_TITLE));
+
+        assertTrue(Reminders.save(app, config(true, "daily")));
+        assertEquals("Reflection reminders", notifications.getNotificationChannel(Reminders.CHANNEL).getName());
+        assertEquals(1, shadowOf(alarms).getScheduledAlarms().size());
+    }
     @Test public void replacingScheduleLeavesOnlyOneFutureAlarm() throws Exception {
         for (String frequency : new String[]{"daily", "weekly", "monthly"}) {
             assertTrue(Reminders.save(app, config(true, frequency)));

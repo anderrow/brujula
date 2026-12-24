@@ -1,10 +1,10 @@
-# Brújula 1.3.0
+# Brújula
 
-An offline Android wheel-of-life app with optional local reflection reminders. No account, server, analytics, or Internet permission. Spanish and English interfaces are included.
+Brújula is a private wheel of life for Android, iPhone and the web. It supports English and Spanish, works offline after setup, and has no accounts, ads or analytics. The native apps also offer local reminders.
 
 **[Download Brújula](https://anderrow.github.io/brujula/)** · [Latest release](https://github.com/anderrow/brujula/releases/latest) · [Direct APK download](https://github.com/anderrow/brujula/releases/latest/download/Brujula.apk)
 
-![Brújula with an empty wheel of life](docs/images/clean-wheel.png)
+<img src="docs/app-preview-en.png" width="330" alt="Brújula with an empty wheel of life">
 
 ## Install or update
 
@@ -16,7 +16,7 @@ The APK uses the same application ID and release signing key as earlier versions
 
 New installations contain **no preset scores, notes, or historical evaluations**. All eight categories start as Not rated / Sin valorar. An unanswered category is different from an intentional zero. Your first saved check-in is created only after you explicitly rate all eight categories and save.
 
-Existing installations retain their data during an update. To clear an existing installation, open Settings → **Clear data and start fresh** and confirm. This deletes scores, notes, and history and disables the reminder. Export a backup first if you want to keep the old data.
+Updating in place keeps your data. **Settings → Clear data and start fresh** clears local reflections, disables the reminder and stops automatic backups. External files stay in the folder you chose.
 
 ## Reflection and history
 
@@ -24,7 +24,9 @@ Tap a chart label or an area row to rate it from 0 to 10 and add a note. Rated c
 
 The displayed average uses only rated categories until all eight are complete. A blank wheel has no average and does not suggest a category needing improvement.
 
-Each area includes three optional reflection prompts about recent actions, other possibilities or obstacles, and a next small step. The questions remain outside the text field so typing does not replace the guide. Respond freely in the existing note; prompts never add text to it or change the backup format.
+Open a note from **Notes** to start writing immediately, or select an area on the wheel to rate it first. Each full-screen editor saves changes as you type. Open the guide for three optional prompts. The questions stay outside the note. Each area accepts up to 20,000 UTF-16 code units, the same limit on all platforms.
+
+**Dictate** uses only speech recognition that can run on the device. Brújula saves editable text and never records an audio file. When the recognizer or language is unavailable, the editor explains how to use keyboard dictation. The keyboard provider may use the network.
 
 ## Optional reminders
 
@@ -42,9 +44,13 @@ Reminder preferences are device-specific and are not included in reflection-data
 
 ## Local storage and backup
 
-Scores, notes and evaluations are stored in a private SQLite database. New changes and ordinary backups share a compact UTF-8 limit of 8,000,000 bytes. Legacy oversized data is preserved for an explicitly labeled recovery export and confirmed reset; a recovery copy is not promised to be importable as an ordinary backup. Reminder settings use private Android preferences. Automatic cloud backups and automatic device transfers are excluded. Export/import JSON backups through the Android document picker. Older Brújula backup files and installed data are migrated without erasing existing reflections.
+Android stores reflections in private SQLite storage and reminder settings in private preferences. Device backups and automatic transfers are excluded. The app has no Internet permission. On iPhone, the app uses protected files. In the browser, it uses local storage for this origin.
 
-**Export before uninstalling, clearing app data, resetting, or moving to a new phone.** Exported files include notes and are not encrypted by Brújula. Notes support 4,000 characters; history supports up to 5,000 check-ins within the 8 MB data/backup limit.
+**Settings → Set up automatic backups** generates a recovery key. Keep it separate from the backup files, for example in your password manager. Choose a writable folder in a compatible provider. Brújula writes the first backup immediately, saves further versions after changes while the app can run, and keeps three recent versions per installation. The time shown is the last verified file write. Check the provider for remote sync status. The app retries pending changes when reopened. Turning off automatic backups forgets the folder and local key and leaves existing files intact.
+
+**Save encrypted backup** also works without automatic folder access. Standalone exports show a new key. While automatic backups are working, manual files use the same key. The app uses AES-256-GCM through Web Crypto, Android Keystore and Apple CryptoKit. The browser stores a non-extractable encryption key and directory handle in IndexedDB. iPhone uses a device-only Keychain item. There is no recovery service. Keep the key and at least one synced or separately stored file before changing devices.
+
+**Restore backup** accepts encrypted files and older JSON files. Select the file, enter its key if requested, then confirm replacement. This restores the wheel, notes and up to 5,000 check-ins. Update Brújula before restoring encrypted files or notes over 4,000 characters. The decoded UTF-8 state limit remains 8,000,000 bytes. Encrypted files may be larger due to encoding. Oversized or unreadable local data can be exported as a separate, unencrypted emergency recovery file. Keep that file private. It may need manual repair.
 
 ## Build and verify on Windows
 
@@ -53,7 +59,7 @@ Use an ASCII-only checkout/build path such as `C:/dev/brujula`. Gradle test-work
 ```powershell
 python tools/bootstrap.py
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/prepare.ps1
-node --test tests/core.test.cjs
+node --test tests/*.test.cjs
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1
 python tools/package.py
 ```
@@ -70,9 +76,12 @@ Keep `.toolchain/brujula-release.jks` and `.toolchain/signing-password.dpapi` on
 
 ## Validation boundaries
 
-See [the earlier delivered verification report](docs/verification-v1.2.0.md) and the current source/artifact-bound receipt generated by the release build for the delivered file hash, checks and limitations. Robolectric tests exercise Android scheduling, permission checks, notification construction, cancellation, and receiver behavior on simulated Android API 33 and API 36 runtimes. Native-shell tests also cover Android 16 cutout/keyboard insets and offline WebView settings. Headless Playwright tests exercise first use, score entry, migration, resets, and reminder controls using a test bridge. Neither test environment proves delivery timing, manufacturer battery behavior, or permission-dialog behavior on a physical Android phone.
+See the [latest Android verification report](https://github.com/anderrow/brujula/releases/latest/download/VERIFICATION.md) for the file hashes, checks and limitations of the published release. Robolectric tests exercise Android scheduling, permission checks, notification construction, cancellation, and receiver behavior on simulated Android API 33 and API 36 runtimes. Native-shell tests also cover Android 16 cutout/keyboard insets and offline WebView settings. Headless Playwright tests exercise first use, score entry, migration, resets, and reminder controls using a test bridge. Neither test environment proves delivery timing, manufacturer battery behavior, or permission-dialog behavior on a physical Android phone.
 
-Headless UI checks use `tools/ui-check.ps1` with the `open`, `reminders`, and `close` stages. Serve `app/src/main/assets/web` at localhost port 8765. Install Playwright CLI or set `BRUJULA_PLAYWRIGHT_CLI` to its `playwright/cli.js`. Screenshots and logs are in `output/playwright/`.
+Headless UI checks use `tools/ui-check.ps1`. Install Playwright CLI or set `BRUJULA_PLAYWRIGHT_CLI` to its `playwright/cli.js`. Screenshots and logs are in `output/playwright/`.
+
+- For Android UI checks, serve `app/src/main/assets/web` at `127.0.0.1:8765` and run the `open`, `reminders` and `close` stages in order.
+- For the browser and the website, serve the repository root at `127.0.0.1:8877`. Run `open-web`, `writing`, `private-backups`, `languages`, `reliability` and `close`. These checks use temporary profiles, simulated speech events and a private browser filesystem. Verify microphone behavior and the chosen sync provider separately on a device.
 
 ## Download website
 
@@ -84,16 +93,16 @@ When publishing a future release, attach the signed APK under its versioned name
 
 ## Future Google Play submission
 
-The release target `Brujula-1.3.0.aab` targets API 36 and uses the existing Brújula release certificate. The APK remains available for direct installation. See [Google Play preparation](docs/google-play-preparation.md) for store copy, declarations, signing compatibility, and the account/testing/review steps that remain. No Play Console upload or submission has been performed.
+The Android App Bundle targets API 36 and uses the existing Brújula release certificate. The APK remains available for direct installation. See [Google Play preparation](docs/google-play-preparation.md) for store copy, declarations, signing compatibility, and the account, testing and review steps that remain. No Play Console upload or submission has been performed.
 
 The [public privacy policy](https://anderrow.github.io/brujula/privacy.html) is also bundled offline in Settings in English and Spanish. Run `node tools/generate-privacy.cjs` after changing the canonical app policy to regenerate its public copy. Release packaging verifies that both copies match.
 
 ## Future App Store submission
 
-The iPhone source in `ios/` is version 1.2.0 (build 8), separate from Android 1.3.0. Its release settings declare exempt encryption so a TestFlight upload is not held for the export questionnaire. See [App Store preparation](docs/app-store-preparation.md) for the internal TestFlight path, listing copy, and the account steps that remain. Earlier distribution observations are recorded with their build/date in that checklist. This source update does not establish a new TestFlight upload or App Store submission. The iPhone interface defaults to the phone language and supports a saved system/English/Spanish selection in Settings.
+The iPhone source is maintained separately from Android. See [App Store preparation](docs/app-store-preparation.md) for the internal TestFlight path, listing copy, and the account steps that remain. Earlier distribution observations are recorded with their build/date in that checklist. This source update does not establish a new TestFlight upload or App Store submission. The iPhone interface defaults to the phone language and supports a saved system/English/Spanish selection in Settings.
 
 ## Browser application boundaries
 
-The English browser demo stores reflections in localStorage for this browser/origin. It has no scheduled reminders. One upgraded page holds exclusive editing access; another page offers recovery/reload instead of writing a stale snapshot. Browsers without Web Locks remain read-only. Close and reload older cached pages when updating: uncooperative old code cannot be prevented from writing, although detected changes freeze further writes in the new page.
+The web app stores reflections in localStorage for this browser and origin. It shares the website’s English or Spanish language preference. It has no scheduled reminders. One upgraded page holds exclusive editing access; another page offers recovery/reload instead of writing a stale snapshot. Browsers without Web Locks remain read-only. Close and reload older cached pages when updating: uncooperative old code cannot be prevented from writing, although detected changes freeze further writes in the new page.
 
-Wait for the offline-ready message, then verify an installed offline reopen. Browser storage clearing, quota limits and cache eviction can remove data or offline access. Export private backups before relying on long-term browser retention. A persistent failed-save notice means current draft edits remain only in memory; retry or export a recovery copy before closing.
+Wait for the offline status to show that setup is complete, then verify an offline reopen. Browser storage clearing, quota limits and cache eviction can remove data or offline access. Export private backups before relying on long-term browser retention. A persistent failed-save notice means current draft edits remain only in memory; retry or export a recovery copy before closing.

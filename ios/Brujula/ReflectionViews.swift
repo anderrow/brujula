@@ -196,112 +196,218 @@ struct AreaEditor: View {
     let area: Area
     let save: (Int?, String) -> Bool
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @StateObject private var dictation = LocalDictation()
     @State private var score: Int?
     @State private var note: String
+    @State private var selection: NSRange
+    @State private var focused: Bool
+    @State private var showScore: Bool
+    @State private var showPrompts = false
     @State private var failed = false
+    @State private var atLimit = false
+    @State private var overflow: String?
 
-    init(area: Area, wheel: Wheel, save: @escaping (Int?, String) -> Bool) {
+    init(area: Area, wheel: Wheel, writing: Bool, save: @escaping (Int?, String) -> Bool) {
         self.area = area
         self.save = save
+        let text = wheel.note(area)
         _score = State(initialValue: wheel.score(area))
-        _note = State(initialValue: wheel.note(area))
+        _note = State(initialValue: text)
+        _selection = State(initialValue: NSRange(location: text.utf16.count, length: 0))
+        _focused = State(initialValue: writing)
+        _showScore = State(initialValue: !writing)
     }
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    HStack {
-                        AreaBadge(area: area)
-                        Text(localized("Changes saved automatically")).font(.system(.caption)).foregroundStyle(Palette.muted)
-                        Spacer()
-                    }
-                    Text("How do you feel about this area?")
-                        .font(.system(.subheadline)).foregroundStyle(Palette.muted)
-                    HStack {
-                        Button { score = max(0, (score ?? 0) - 1) } label: { stepper("minus") }
-                            .accessibilityLabel(localizedFormat("%@ minus one", area.title))
-                        Spacer()
-                        HStack(alignment: .firstTextBaseline, spacing: 5) {
-                            Text(score.map(String.init) ?? "—").font(.system(.largeTitle, design: .serif))
-                                .accessibilityIdentifier("editor-score")
-                            Text("/ 10").font(.system(.title3)).foregroundStyle(Palette.muted)
+            GeometryReader { bounds in
+                if typeSize.isAccessibilitySize || bounds.size.height < 330 {
+                    ScrollViewReader { reader in
+                        ScrollView {
+                            editor(minimumHeight: 225)
                         }
-                        Spacer()
-                        Button { score = min(10, (score ?? 0) + 1) } label: { stepper("plus") }
-                            .accessibilityLabel(localizedFormat("%@ plus one", area.title))
+                        .onChange(of: focused) { editing in
+                            if editing { reader.scrollTo("writing", anchor: .bottom) }
+                        }
                     }
-                    .buttonStyle(.plain)
-                    Slider(value: Binding(get: { Double(score ?? 0) }, set: { score = Int($0) }), in: 0...10, step: 1)
-                        .accessibilityLabel(localizedFormat("%@ score", area.title))
-                        .accessibilityValue(localizedScore(score))
-                        .accessibilityIdentifier("score-slider")
-                    HStack {
-                        Text("0 · Not at all satisfied")
-                        Spacer()
-                        Text("10 · Very satisfied")
-                    }
-                    .font(.system(.caption2)).foregroundStyle(Palette.muted)
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Reflection prompts")
-                            .font(.subheadline.weight(.semibold))
-                            .accessibilityAddTraits(.isHeader)
-                        Text("What have you done recently to improve this area of your life?")
-                            .accessibilityIdentifier("reflection-prompt-actions")
-                        Text("What else could you have tried, or what got in the way?")
-                            .accessibilityIdentifier("reflection-prompt-possibilities")
-                        Text("What small step would you like to take next?")
-                            .accessibilityIdentifier("reflection-prompt-next-step")
-                        Text("These questions are optional. Use whichever helps you reflect.")
-                            .font(.footnote).foregroundStyle(Palette.muted)
-                    }
-                    .font(.subheadline)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Palette.pale, in: RoundedRectangle(cornerRadius: 14))
-                    Text("Your reflection").font(.system(.subheadline).weight(.semibold)).padding(.top, 8)
-                    TextEditor(text: $note)
-                        .scrollContentBackground(.hidden)
-                        .font(.system(.body)).padding(8).frame(minHeight: 155)
-                        .background(Palette.background, in: RoundedRectangle(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Palette.line, lineWidth: 1))
-                        .accessibilityLabel("Your reflection")
-                        .accessibilityIdentifier("area-note")
-                    HStack {
-                        Text(failed ? localized("Changes could not be saved") : localized("Changes saved automatically"))
-                        Spacer()
-                        Text("\(note.utf16.count) / 4000")
-                    }
-                    .font(.system(.caption2)).foregroundStyle(failed ? .red : Palette.muted)
-                    if failed {
-                        Text(note.utf16.count > 4000 ? localized("Keep your reflection to 4,000 characters or fewer.") :
-                             localized("Your edits are still here. Tap Done to try saving again."))
-                            .font(.footnote).foregroundStyle(.red)
-                    }
-                    Button {
-                        if persist() { dismiss() }
-                    } label: {
-                        Text("Done").font(.system(.subheadline).weight(.semibold)).frame(maxWidth: .infinity, minHeight: 36)
-                    }
-                    .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
-                    .accessibilityIdentifier("editor-done")
+                } else {
+                    editor(minimumHeight: 90)
                 }
-                .padding(24)
             }
-            .background(Palette.paper).foregroundStyle(Palette.ink)
+            .background(Palette.paper)
+            .foregroundStyle(Palette.ink)
             .navigationTitle(area.title)
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(failed)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { if persist() { dismiss() } }
-                        .accessibilityIdentifier("editor-toolbar-done")
+                    Button("Done") {
+                        dictation.cancel()
+                        if persist() { dismiss() }
+                    }
+                    .accessibilityIdentifier("editor-toolbar-done")
                 }
             }
             .onChange(of: score) { _ in _ = persist() }
             .onChange(of: note) { _ in _ = persist() }
+            .onChange(of: focused) { if $0 { showScore = false; showPrompts = false } }
+            .onChange(of: phase) { if $0 == .background { dictation.cancel() } }
+            .onDisappear { dictation.cancel() }
         }
-        .presentationDragIndicator(.visible)
+    }
+
+    private func editor(minimumHeight: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                focused = false
+                showScore.toggle()
+                if showScore { showPrompts = false }
+            } label: {
+                HStack {
+                    Image(systemName: showScore ? "chevron.down" : "chevron.right").font(.caption)
+                    Text("Score")
+                    Text(score.map(String.init) ?? "—")
+                        .font(.system(.title3, design: .serif))
+                    Text("/ 10").font(.subheadline)
+                    Spacer()
+                }
+                .foregroundStyle(Palette.green)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Score")
+            .accessibilityValue(localizedScore(score))
+            .accessibilityIdentifier("score-panel")
+            if showScore { rating }
+            Divider()
+            ViewThatFits(in: .horizontal) {
+                HStack { Text("Your reflection").font(.headline); Spacer(); writingTools }
+                HStack { writingTools }
+            }
+            if showPrompts { prompts }
+            if let message = dictation.message {
+                Text(message).font(.footnote).fixedSize(horizontal: false, vertical: true)
+                    .foregroundStyle(Palette.green).accessibilityIdentifier("voice-status")
+            }
+            if let overflow {
+                Text("The full dictation won’t fit. Copy the part you want to keep.").font(.footnote)
+                ScrollView { Text(overflow).textSelection(.enabled) }.frame(maxHeight: 90)
+            }
+            ReflectionTextView(text: $note, selection: $selection, focused: $focused, atLimit: $atLimit) {
+                if dictation.phase != .idle { dictation.cancel() }
+                overflow = nil
+            }
+            .frame(maxWidth: .infinity, minHeight: minimumHeight, maxHeight: .infinity)
+            .background(Palette.background, in: RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(focused ? Palette.green : Palette.line, lineWidth: 1.5))
+            .id("writing")
+            HStack {
+                Text(failed ? localized("Changes could not be saved") : localized("Saved"))
+                Spacer()
+                Text(verbatim: count)
+                    .monospacedDigit()
+            }
+            .font(.caption).foregroundStyle(failed ? .red : Palette.muted)
+            if atLimit || note.utf16.count > Wheel.maximumNoteLength {
+                Text("Keep notes to 20,000 characters or fewer.").font(.footnote).foregroundStyle(.red)
+            } else if failed {
+                Text("Your edits are still here. Tap Done to try saving again.")
+                    .font(.footnote).foregroundStyle(.red)
+            }
+        }
+        .padding(.horizontal, 20).padding(.bottom, 10)
+    }
+
+    private var count: String {
+        let format = IntegerFormatStyle<Int>.number.locale(AppLanguage.load().locale)
+        return note.utf16.count.formatted(format) + " / " + Wheel.maximumNoteLength.formatted(format)
+    }
+
+    private var rating: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("How do you feel about this area?").font(.subheadline)
+            HStack(spacing: 12) {
+                Button { score = score.map { max(0, $0 - 1) } ?? 5 } label: { stepper("minus") }
+                    .accessibilityLabel(localizedFormat("%@ minus one", area.title))
+                    .disabled(score == 0)
+                Slider(value: Binding(get: { Double(score ?? 5) }, set: { score = Int($0) }), in: 0...10, step: 1)
+                    .accessibilityLabel(localizedFormat("%@ score", area.title))
+                    .accessibilityValue(localizedScore(score))
+                    .accessibilityIdentifier("score-slider")
+                Button { score = score.map { min(10, $0 + 1) } ?? 5 } label: { stepper("plus") }
+                    .accessibilityLabel(localizedFormat("%@ plus one", area.title))
+                    .disabled(score == 10)
+            }
+            .buttonStyle(.plain)
+            HStack {
+                Text("0 · Not well at all")
+                Spacer()
+                Text("10 · Very well")
+            }
+            .font(.caption).foregroundStyle(Palette.muted)
+        }
+    }
+
+    @ViewBuilder private var writingTools: some View {
+        Button {
+            focused = false
+            showPrompts.toggle()
+            if showPrompts { showScore = false }
+        } label: {
+            Label("Prompts", systemImage: "book").frame(minHeight: 44)
+        }
+        .accessibilityLabel("Reflection prompts")
+        .accessibilityIdentifier("toggle-prompts")
+        .accessibilityAddTraits(showPrompts ? [.isSelected] : [])
+        .font(.subheadline.weight(.semibold))
+        Button {
+            if dictation.active {
+                dictation.stop()
+            } else {
+                overflow = nil
+                showScore = false
+                showPrompts = false
+                focused = true
+                let insertionPoint = selection
+                dictation.start { insertDictation($0, at: insertionPoint) }
+            }
+        } label: {
+            Label(dictation.active ? localized("Stop") : localized("Dictate"),
+                  systemImage: dictation.active ? "stop.fill" : "mic")
+                .font(.subheadline.weight(.semibold)).padding(.horizontal, 12).frame(minHeight: 44)
+                .foregroundStyle(dictation.active ? Color.white : Palette.green)
+                .background(dictation.active ? Palette.green : Palette.pale, in: Capsule())
+        }
+        .disabled(dictation.phase == .finishing)
+        .accessibilityIdentifier("dictate")
+    }
+
+    private var prompts: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("What have you done recently to improve this area of your life?")
+                .accessibilityIdentifier("reflection-prompt-actions")
+            Text("What else could you have tried, or what got in the way?")
+                .accessibilityIdentifier("reflection-prompt-possibilities")
+            Text("What small step would you like to take next?")
+                .accessibilityIdentifier("reflection-prompt-next-step")
+        }
+        .font(.subheadline)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.pale, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func insertDictation(_ words: String, at insertionPoint: NSRange) {
+        guard let edit = Wheel.dictatedEdit(note, selection: insertionPoint, words: words) else {
+            overflow = words
+            return
+        }
+        selection = NSRange(location: edit.caret, length: 0)
+        note = edit.text
+        focused = true
     }
 
     private func stepper(_ symbol: String) -> some View {
@@ -312,9 +418,77 @@ struct AreaEditor: View {
 
     @discardableResult
     private func persist() -> Bool {
-        guard note.utf16.count <= 4000 else { failed = true; return false }
+        guard note.utf16.count <= Wheel.maximumNoteLength else { failed = true; return false }
         failed = !save(score, note)
         return !failed
+    }
+}
+
+// UITextView exposes the insertion point on every supported version of iOS.
+private struct ReflectionTextView: UIViewRepresentable {
+    @Binding var text: String
+    @Binding var selection: NSRange
+    @Binding var focused: Bool
+    @Binding var atLimit: Bool
+    let onEdit: () -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UITextView {
+        let view = UITextView()
+        view.font = .preferredFont(forTextStyle: .body)
+        view.adjustsFontForContentSizeCategory = true
+        view.backgroundColor = .clear
+        view.textColor = UIColor(Palette.ink)
+        view.textContainerInset = UIEdgeInsets(top: 14, left: 10, bottom: 14, right: 10)
+        view.accessibilityIdentifier = "area-note"
+        view.accessibilityLabel = localized("Your reflection")
+        view.delegate = context.coordinator
+        return view
+    }
+
+    func updateUIView(_ view: UITextView, context: Context) {
+        let coordinator = context.coordinator
+        coordinator.parent = self
+        if view.text != text {
+            coordinator.updating = true
+            view.text = text
+            view.selectedRange = selection
+            view.scrollRangeToVisible(selection)
+            coordinator.updating = false
+        }
+        if focused != view.isFirstResponder {
+            DispatchQueue.main.async {
+                guard view.window != nil else { return }
+                if coordinator.parent.focused { view.becomeFirstResponder() }
+                else { view.resignFirstResponder() }
+            }
+        }
+    }
+
+    final class Coordinator: NSObject, UITextViewDelegate {
+        var parent: ReflectionTextView
+        var updating = false
+        init(_ parent: ReflectionTextView) { self.parent = parent }
+        func textView(_ view: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+            if text.utf16.count > range.length && view.text.utf16.count - range.length + text.utf16.count > Wheel.maximumNoteLength {
+                parent.atLimit = true
+                return false
+            }
+            return true
+        }
+        func textViewDidChange(_ view: UITextView) {
+            guard !updating else { return }
+            parent.atLimit = false
+            parent.onEdit()
+            parent.selection = view.selectedRange
+            parent.text = view.text
+        }
+        func textViewDidChangeSelection(_ view: UITextView) {
+            if !updating { parent.selection = view.selectedRange }
+        }
+        func textViewDidBeginEditing(_ view: UITextView) { parent.focused = true }
+        func textViewDidEndEditing(_ view: UITextView) { parent.focused = false }
     }
 }
 
@@ -337,11 +511,11 @@ struct HistoryDetail: View {
                 Picker("Compare with", selection: $comparison) {
                     Text("No comparison").tag("")
                     ForEach(store.state.history.reversed().filter { $0.id != entry.id }) { item in
-                        Text(item.title).tag(item.id)
+                        Text(item.displayTitle).tag(item.id)
                     }
                 }
                 RadarView(wheel: entry.wheel, comparison: other?.wheel)
-                if let other { Label("Dashed line: \(other.title)", systemImage: "minus").foregroundStyle(.secondary) }
+                if let other { Label("Dashed line: \(other.displayTitle)", systemImage: "minus").foregroundStyle(.secondary) }
                 ForEach(Area.allCases) { area in
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
@@ -362,7 +536,7 @@ struct HistoryDetail: View {
             }
             .padding()
         }
-        .navigationTitle(entry.title)
+        .navigationTitle(entry.displayTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .background(Palette.background)

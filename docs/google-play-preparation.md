@@ -1,13 +1,13 @@
-# Google Play preparation — Brújula 1.3.0
+# Google Play preparation — Brújula 1.4.0
 
-Prepared on November 2, 2026. **No app has been uploaded to Play Console, submitted for review, or published on Google Play.** This checklist is preparation, not a guarantee of store acceptance. Recheck requirements when you decide to submit.
+Updated on December 24, 2026. **No app has been uploaded to Play Console, submitted for review, or published on Google Play.** This checklist is preparation, not a guarantee of store acceptance. Recheck requirements when you decide to submit.
 
 ## Build and signing
 
-- Application ID: `app.brujula.life`; version name `1.3.0`; version code `7`.
+- Android version `1.4.0` uses version code `9` and application ID `app.brujula.life`.
 - Minimum Android API: 26 (Android 8). Compile and target API: 36 (Android 16).
-- Release bundle: `Brujula-1.3.0.aab`. This is the file for a future Play Console release; it cannot be installed directly on a phone.
-- Direct installation/update: `Brujula-1.3.0.apk`.
+- Use `Brujula-1.4.0.aab` for a future Play Console submission.
+- Install `Brujula-1.4.0.apk` or the identical `Brujula.apk` directly on Android. Choose **Update** to keep existing data.
 - Both files use the existing Brújula release signing certificate. Check their adjacent SHA-256 files.
 - Expected certificate SHA-256: `9ba64e260876d4c314f13c747486316bbf6078de623274b35a7151855ef94dbe`.
 - Retain the private release keystore and its protected password outside the public repository. Neither is included in delivery archives.
@@ -34,7 +34,7 @@ English full description:
 >
 > Choose an optional daily, weekly or monthly reminder at a local time, or turn reminders off whenever you like. Android battery management may delay notifications.
 >
-> Your reflections stay on your device. No sign-in, ads, analytics or Internet connection are required. Export and restore local JSON backups when you choose. Export before uninstalling or changing phones; exported files include your notes and are not encrypted by Brújula.
+> Write or dictate notes without signing in. Brújula uses on-device dictation where available. Save an encrypted backup manually or choose a compatible folder for automatic backups. Keep your recovery key separately to restore your wheel, notes and history on another device.
 >
 > Available in English and Spanish. Brújula is a personal reflection tool, not a medical device. It does not diagnose, treat, cure or prevent medical conditions and does not replace professional advice.
 
@@ -46,7 +46,7 @@ Spanish full description:
 >
 > Elige un recordatorio diario, semanal o mensual a una hora local, o desactívalo cuando quieras. El ahorro de batería de Android puede retrasar las notificaciones.
 >
-> Tus reflexiones se quedan en tu dispositivo. Sin inicio de sesión, anuncios, analítica ni conexión a Internet. Exporta y restaura copias locales JSON cuando tú decidas. Exporta antes de desinstalar o cambiar de teléfono: las copias incluyen tus notas y Brújula no las cifra.
+> Escribe o dicta tus notas sin iniciar sesión. Brújula transcribe la voz en tu dispositivo cuando es posible. Guarda una copia cifrada a mano o elige una carpeta compatible para hacer copias automáticas. Conserva la clave de recuperación por separado para restaurar tu rueda, tus notas y tu historial en otro dispositivo.
 >
 > Disponible en español e inglés. Brújula es una herramienta de reflexión personal, no un producto sanitario. No diagnostica, trata, cura ni previene enfermedades y no sustituye el consejo profesional.
 
@@ -57,9 +57,9 @@ Suggested category: Lifestyle. Confirm the appropriate category and intended aud
 - Public privacy URL: `https://anderrow.github.io/brujula/privacy.html`. The same policy is available offline under Settings → Privacy policy, in both languages.
 - App access: all features are accessible without credentials; no reviewer account is required.
 - Ads: none. No ads SDK or advertising ID permission.
-- Data Safety draft: the app does not collect or share data off-device. Scores, notes and history are processed locally. An export goes to the document destination selected by the user; the app does not receive data from that destination. Review the current form and Google's definition of collection before submitting. Do not claim an independent security audit, encryption of exported backups, or features that do not exist.
+- Review the Data Safety form against the shipped build. Brújula processes the wheel, notes and history locally. Speech input uses the on-device recognizer only. Users can opt into encrypted files in a folder they choose. A storage provider may sync that folder. Keyboard dictation follows the keyboard provider’s privacy settings.
 - No account creation or server account exists. Local data can be deleted in Settings, through Android storage controls, or by uninstalling. Exported copies require separate deletion by the user.
-- Permissions: notifications for optional reminders; reboot receiver to restore an enabled schedule. No Internet, location, health sensor, Health Connect, broad storage, or exact-alarm permission.
+- Notification access is optional. The reboot receiver reschedules enabled reminders. Microphone permission is requested for local dictation. The system document picker grants access to the chosen files or folder. No Internet, location, health sensor, Health Connect, broad storage or exact-alarm permission is requested.
 - Complete the Health apps declaration, including for testing tracks. Assess the current form's mental-wellbeing/general-wellness categories honestly for a life-reflection app. The presence of a Health area is not a medical certification. No diagnosis, treatment, clinical accuracy or medical outcome is claimed.
 - Complete content rating, target audience, countries, pricing, and any declarations shown by the console. No rating has been assigned yet.
 
@@ -68,7 +68,7 @@ Suggested category: Lifestyle. Confirm the appropriate category and intended aud
 1. Create and verify the developer account, pay the registration fee, and complete device verification if required.
 2. Confirm the developer identity and public support email that you want shown. The privacy policy currently offers GitHub Issues as a contact mechanism. **Issues are public; never post reflections, backups or sensitive personal information.** Play's listing requires a support email; none has been invented or published for you.
 3. Review the listing copy, privacy policy and declarations against the final app and current Google policies.
-4. Inspect the draft 512×512 icon and 1024×500 feature graphics in the delivery archive. Browser-rendered app previews are labeled as drafts; replace or verify them with real Android screenshots before submission. Never use personal reflections in screenshots.
+4. Prepare a 512×512 icon and 1024×500 feature graphic. Verify any draft previews against real Android screenshots before submission. Never use personal reflections in screenshots.
 5. Test the signed release on actual Android versions, including Android 16, notification permission denial, reboot/rescheduling, system back, IME/cutouts, file import/export, accessibility and an in-place update with a backup available.
 6. Upload the AAB to a testing track only when you choose to. New personal accounts created after November 13, 2023 normally need at least 12 continuously opted-in closed testers for 14 days, followed by an application for production access. Meet the actual requirements shown for your account.
 7. Review pre-launch reports, resolve any findings, obtain production access where required, then submit a production release for review.

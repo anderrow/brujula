@@ -1,6 +1,924 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Check your backups": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your backups"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa tus copias de seguridad"
+          }
+        }
+      }
+    },
+    "Saved on this device. No account needed.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved on this device. No account needed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado en tu dispositivo. Sin cuenta."
+          }
+        }
+      }
+    },
+    "Your scores, notes and history are saved on this iPhone. Brújula has no accounts, ads or analytics.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your scores, notes and history are saved on this iPhone. Brújula has no accounts, ads or analytics."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus puntuaciones, notas e historial se guardan en este iPhone. Brújula funciona sin cuentas, anuncios ni analítica."
+          }
+        }
+      }
+    },
+    "Optional dictation": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional dictation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictado opcional"
+          }
+        }
+      }
+    },
+    "Dictate uses the microphone only when you start dictation and the system supports on-device speech recognition. Brújula saves editable text and never stores audio. If you use your keyboard’s microphone, the keyboard provider’s privacy settings apply. It may process speech online.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictate uses the microphone only when you start dictation and the system supports on-device speech recognition. Brújula saves editable text and never stores audio. If you use your keyboard’s microphone, the keyboard provider’s privacy settings apply. It may process speech online."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictar solo usa el micrófono cuando inicias el dictado y el sistema admite el reconocimiento de voz en el dispositivo. Brújula guarda el texto editable y nunca almacena el audio. Si usas el micrófono del teclado, se aplican los ajustes de privacidad de su proveedor, que podría procesar la voz por Internet."
+          }
+        }
+      }
+    },
+    "Brújula encrypts your wheel, notes and history before saving a backup. Keep the recovery key separate. Older JSON backups and emergency recovery files may be unencrypted.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula encrypts your wheel, notes and history before saving a backup. Keep the recovery key separate. Older JSON backups and emergency recovery files may be unencrypted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula cifra la rueda, las notas y el historial antes de guardar una copia. Conserva la clave de recuperación por separado. Las copias JSON antiguas y los archivos de recuperación de emergencia pueden estar sin cifrar."
+          }
+        }
+      }
+    },
+    "Automatic backups are optional. Brújula remembers your chosen folder and keeps the key in this iPhone’s Keychain. Your provider handles uploads. The last backup time confirms a file was written. Syncing may still be in progress.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic backups are optional. Brújula remembers your chosen folder and keeps the key in this iPhone’s Keychain. Your provider handles uploads. The last backup time confirms a file was written. Syncing may still be in progress."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las copias automáticas son opcionales. Brújula recuerda la carpeta que elijas y guarda la clave en el llavero de este iPhone. Tu proveedor gestiona las subidas. La hora de la última copia indica cuándo se escribió el archivo. La sincronización puede seguir pendiente."
+          }
+        }
+      }
+    },
+    "Clearing local data stops automatic backups and reminders. External files are kept until you delete them separately.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing local data stops automatic backups and reminders. External files are kept until you delete them separately."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al borrar los datos locales se detienen las copias automáticas y los recordatorios. Los archivos externos se conservan hasta que los borres por separado."
+          }
+        }
+      }
+    },
+    "Support issues are public. Never post private notes, scores, backup files or recovery keys.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support issues are public. Never post private notes, scores, backup files or recovery keys."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las consultas de ayuda son públicas. Nunca publiques notas privadas, puntuaciones, archivos de copia de seguridad ni claves de recuperación."
+          }
+        }
+      }
+    },
+    "Automatic backups": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic backups"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copias automáticas"
+          }
+        }
+      }
+    },
+    "Set up automatic backups": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up automatic backups"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar copias automáticas"
+          }
+        }
+      }
+    },
+    "Choose a folder": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a folder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir carpeta"
+          }
+        }
+      }
+    },
+    "Back up now": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer una copia ahora"
+          }
+        }
+      }
+    },
+    "Turn off automatic backups": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off automatic backups"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivar copias automáticas"
+          }
+        }
+      }
+    },
+    "Turn off automatic backups?": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off automatic backups?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Desactivar las copias automáticas?"
+          }
+        }
+      }
+    },
+    "Brújula will forget the folder and key on this device. Existing files will stay in the folder. Keep your key to open them.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula will forget the folder and key on this device. Existing files will stay in the folder. Keep your key to open them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula olvidará la carpeta y la clave en este dispositivo. Las copias anteriores seguirán en la carpeta. Conserva la clave para poder abrirlas."
+          }
+        }
+      }
+    },
+    "Choose a local or synced folder. Brújula will save the first backup now and keep the latest three from this device as you make changes. Your provider handles syncing.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a local or synced folder. Brújula will save the first backup now and keep the latest three from this device as you make changes. Your provider handles syncing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una carpeta local o sincronizada. Brújula guardará la primera copia ahora y conservará las tres últimas de este dispositivo tras los cambios. Tu proveedor se encarga de la sincronización."
+          }
+        }
+      }
+    },
+    "Last backup in the folder": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last backup in the folder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última copia en la carpeta"
+          }
+        }
+      }
+    },
+    "Couldn’t update the backup. Check folder access or save a manual backup.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t update the backup. Check folder access or save a manual backup."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo actualizar la copia. Comprueba el acceso a la carpeta o guarda una copia manual."
+          }
+        }
+      }
+    },
+    "Some older versions couldn’t be removed. Check folder permissions.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some older versions couldn’t be removed. Check folder permissions."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron eliminar todas las versiones antiguas. Revisa los permisos de la carpeta."
+          }
+        }
+      }
+    },
+    "Saving backup…": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving backup…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardando la copia…"
+          }
+        }
+      }
+    },
+    "Save your recovery key": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save your recovery key"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda tu clave de recuperación"
+          }
+        }
+      }
+    },
+    "Recovery key": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recovery key"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clave de recuperación"
+          }
+        }
+      }
+    },
+    "Save it separately, for example in your password manager. It’s only shown now. If you lose your device and this key, no one can recover your data.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save it separately, for example in your password manager. It’s only shown now. If you lose your device and this key, no one can recover your data."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guárdala por separado, por ejemplo, en tu gestor de contraseñas. Solo se muestra ahora. Sin ella nadie podrá recuperar tus datos si pierdes el dispositivo."
+          }
+        }
+      }
+    },
+    "This key opens only the backup you’re about to save.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This key opens only the backup you’re about to save."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta clave abre únicamente la copia que vas a guardar."
+          }
+        }
+      }
+    },
+    "Copy key": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy key"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar clave"
+          }
+        }
+      }
+    },
+    "Key copied": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key copied"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clave copiada"
+          }
+        }
+      }
+    },
+    "I’ve saved the key somewhere safe": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I’ve saved the key somewhere safe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He guardado la clave en un lugar seguro"
+          }
+        }
+      }
+    },
+    "Manual backups use the same recovery key.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manual backups use the same recovery key."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las copias manuales usan la misma clave de recuperación."
+          }
+        }
+      }
+    },
+    "Unlock encrypted backup": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock encrypted backup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir copia cifrada"
+          }
+        }
+      }
+    },
+    "Enter the key you saved when you created this backup. You can review the import before replacing your data.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the key you saved when you created this backup. You can review the import before replacing your data."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce la clave que guardaste al crear la copia. Podrás revisar la importación antes de sustituir tus datos."
+          }
+        }
+      }
+    },
+    "Couldn’t open the backup. Check your key and the file. Your data is unchanged.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t open the backup. Check your key and the file. Your data is unchanged."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir la copia. Comprueba la clave y el archivo. Tus datos siguen intactos."
+          }
+        }
+      }
+    },
+    "Save encrypted backup": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save encrypted backup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar copia cifrada"
+          }
+        }
+      }
+    },
+    "Includes your wheel, notes and history. You can also restore older Brújula backups.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Includes your wheel, notes and history. You can also restore older Brújula backups."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluye la rueda, las notas y el historial. También puedes restaurar copias antiguas de Brújula."
+          }
+        }
+      }
+    },
+    "The recovery file is unencrypted. Store it somewhere private.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The recovery file is unencrypted. Store it somewhere private."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo de recuperación se guarda sin cifrar. Guárdalo en un lugar privado."
+          }
+        }
+      }
+    },
+    "Automatic backups will stop. Existing external files will be kept.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic backups will stop. Existing external files will be kept."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las copias automáticas se detendrán y los archivos externos se conservarán."
+          }
+        }
+      }
+    },
+    "Check-ins in this backup · %lld": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check-ins in this backup · %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evaluaciones en esta copia · %lld"
+          }
+        }
+      }
+    },
+    "Your notes": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your notes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus notas"
+          }
+        }
+      }
+    },
+    "Write or dictate in any area. Your notes save as you go and become part of your next check-in.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write or dictate in any area. Your notes save as you go and become part of your next check-in."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe o dicta en cualquier área. Tus notas se guardan al momento y se incluyen en la próxima evaluación."
+          }
+        }
+      }
+    },
+    "Saved": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener"
+          }
+        }
+      }
+    },
+    "Dictate": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictate"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictar"
+          }
+        }
+      }
+    },
+    "Prompts": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guía"
+          }
+        }
+      }
+    },
+    "The full dictation won’t fit. Copy the part you want to keep.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The full dictation won’t fit. Copy the part you want to keep."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cabe todo el dictado. Copia la parte que quieras conservar."
+          }
+        }
+      }
+    },
+    "Preparing on-device dictation…": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing on-device dictation…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando el dictado local…"
+          }
+        }
+      }
+    },
+    "Listening on this device…": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening on this device…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchando en este dispositivo…"
+          }
+        }
+      }
+    },
+    "Finishing transcription…": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finishing transcription…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminando la transcripción…"
+          }
+        }
+      }
+    },
+    "Allow microphone and speech recognition access in Settings, or tap the microphone on your keyboard. Your keyboard may use the internet.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow microphone and speech recognition access in Settings, or tap the microphone on your keyboard. Your keyboard may use the internet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite el acceso al micrófono y al reconocimiento de voz en Ajustes o toca el micrófono del teclado. El teclado puede usar internet."
+          }
+        }
+      }
+    },
+    "On-device dictation is unavailable. Tap the microphone on your keyboard to dictate. Your keyboard may use the internet.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device dictation is unavailable. Tap the microphone on your keyboard to dictate. Your keyboard may use the internet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dictado local no está disponible. Toca el micrófono del teclado para dictar. El teclado puede usar internet."
+          }
+        }
+      }
+    },
+    "No speech detected. Try again.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No speech detected. Try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha detectado voz. Vuelve a intentarlo."
+          }
+        }
+      }
+    },
+    "Could not export the backup. Try a different location.": {
+      "comment": "Brújula interface text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not export the backup. Try a different location."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo exportar la copia. Prueba a guardarla en otra ubicación."
+          }
+        }
+      }
+    },
     "Saved reflections could not be opened.": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -266,7 +1184,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guarda una instantánea de tus puntuaciones y notas actuales."
+            "value": "Guarda tus puntuaciones y notas actuales en el historial."
           }
         }
       }
@@ -523,24 +1441,6 @@
         }
       }
     },
-    "Tap an area to rate it and write a note.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap an area to rate it and write a note."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca un área para valorarla y escribir una nota."
-          }
-        }
-      }
-    },
     "Average of rated areas": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -591,24 +1491,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Valora las ocho áreas para guardar una evaluación."
-          }
-        }
-      }
-    },
-    "Your saved check-ins will appear here.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your saved check-ins will appear here."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aquí aparecerán tus evaluaciones guardadas."
           }
         }
       }
@@ -685,24 +1567,6 @@
         }
       }
     },
-    "Your reflections stay on this device. Brújula has no account, ads, or analytics.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your reflections stay on this device. Brújula has no account, ads, or analytics."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tus reflexiones se quedan en este dispositivo. Brújula no tiene cuenta, anuncios ni analítica."
-          }
-        }
-      }
-    },
     "Privacy policy": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -739,24 +1603,6 @@
         }
       }
     },
-    "Export backup": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export backup"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportar copia de seguridad"
-          }
-        }
-      }
-    },
     "Restore backup": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -771,24 +1617,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restaurar copia de seguridad"
-          }
-        }
-      }
-    },
-    "Backups include your notes and are not encrypted by Brújula. They work on iPhone and Android.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Backups include your notes and are not encrypted by Brújula. They work on iPhone and Android."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las copias incluyen tus notas y Brújula no las cifra. Funcionan en iPhone y Android."
           }
         }
       }
@@ -901,24 +1729,6 @@
         }
       }
     },
-    "Use Settings → Clear data and start fresh or remove the app to delete its local data. Exported backups are separate. You choose where to save them and are responsible for deleting them.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use Settings → Clear data and start fresh or remove the app to delete its local data. Exported backups are separate. You choose where to save them and are responsible for deleting them."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa Ajustes → Borrar datos y empezar de cero, o elimina la app, para borrar sus datos locales. Las copias exportadas son independientes. Tú eliges dónde guardarlas y eres responsable de borrarlas."
-          }
-        }
-      }
-    },
     "Contact": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -951,42 +1761,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Proyecto y soporte de Brújula"
-          }
-        }
-      }
-    },
-    "Support issues are public. Do not include private notes, scores, or backups.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Support issues are public. Do not include private notes, scores, or backups."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las incidencias de soporte son públicas. No incluyas notas, puntuaciones ni copias privadas."
-          }
-        }
-      }
-    },
-    "Could not open the backup. Choose a valid Brújula JSON file under 8 MB.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not open the backup. Choose a valid Brújula JSON file under 8 MB."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo abrir la copia. Elige un archivo JSON válido de Brújula de menos de 8 MB."
           }
         }
       }
@@ -1261,24 +2035,6 @@
         }
       }
     },
-    "Could not save. Your edits are still on this screen.": {
-      "comment": "iPhone interface. Preserve line breaks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not save. Your edits are still on this screen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo guardar. Tus cambios siguen en esta pantalla."
-          }
-        }
-      }
-    },
     "Replace current draft?": {
       "comment": "iPhone interface. Preserve line breaks.",
       "extractionState": "manual",
@@ -1418,7 +2174,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se eliminará esta evaluación y sus notas del historial."
+            "value": "Se eliminarán del historial esta evaluación y sus notas."
           }
         }
       }
@@ -1927,24 +2683,6 @@
         }
       }
     },
-    "%lld / 4000": {
-      "comment": "Format string. Preserve every placeholder and its order unless Spanish grammar requires a different order.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld / 4000"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld / 4000"
-          }
-        }
-      }
-    },
     "On": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
@@ -2107,24 +2845,6 @@
         }
       }
     },
-    "Only on this device. No accounts or connection.": {
-      "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only on this device. No accounts or connection."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo en este dispositivo. Sin cuentas ni conexión."
-          }
-        }
-      }
-    },
     "/ 10": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
@@ -2139,42 +2859,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "/ 10"
-          }
-        }
-      }
-    },
-    "What’s behind\na number.": {
-      "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What’s behind\na number."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lo que hay detrás\nde un número."
-          }
-        }
-      }
-    },
-    "Draft notes are saved as you write. Save a check-in to keep that reflection in your history too.": {
-      "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Draft notes are saved as you write. Save a check-in to keep that reflection in your history too."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las notas de tu borrador se guardan al escribir. Guarda una evaluación para conservar también esa reflexión en el historial."
           }
         }
       }
@@ -2269,38 +2953,38 @@
         }
       }
     },
-    "0 · Not at all satisfied": {
+    "0 · Not well at all": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "0 · Not at all satisfied"
+            "value": "0 · Not well at all"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "0 · Nada satisfecho/a"
+            "value": "0 · Nada bien"
           }
         }
       }
     },
-    "10 · Very satisfied": {
+    "10 · Very well": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "10 · Very satisfied"
+            "value": "10 · Very well"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "10 · Muy satisfecho/a"
+            "value": "10 · Muy bien"
           }
         }
       }
@@ -2427,24 +3111,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un espacio al que puedes volver"
-          }
-        }
-      }
-    },
-    "SPACE TO LISTEN TO YOURSELF": {
-      "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SPACE TO LISTEN TO YOURSELF"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ESPACIO PARA ESCUCHARTE"
           }
         }
       }
@@ -2593,24 +3259,6 @@
         }
       }
     },
-    "Keep your reflection to 4,000 characters or fewer.": {
-      "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep your reflection to 4,000 characters or fewer."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Limita tu reflexión a 4.000 caracteres."
-          }
-        }
-      }
-    },
     "Your edits are still here. Tap Done to try saving again.": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
@@ -2629,20 +3277,20 @@
         }
       }
     },
-    "Keep notes to 4,000 characters or fewer.": {
+    "Keep notes to 20,000 characters or fewer.": {
       "comment": "Interface text for the native reflection app. Preserve format placeholders and user-provided values.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep notes to 4,000 characters or fewer."
+            "value": "Keep notes to 20,000 characters or fewer."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limita las notas a 4.000 caracteres."
+            "value": "Limita las notas a 20.000 caracteres."
           }
         }
       }
@@ -2856,24 +3504,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Qué pequeño paso te gustaría dar ahora?"
-          }
-        }
-      }
-    },
-    "These questions are optional. Use whichever helps you reflect.": {
-      "comment": "User-facing interface text; translate completely for each supported language.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "These questions are optional. Use whichever helps you reflect."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estas preguntas son opcionales. Utiliza las que te ayuden a reflexionar."
           }
         }
       }

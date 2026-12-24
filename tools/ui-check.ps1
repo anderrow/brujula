@@ -17,8 +17,9 @@ function Invoke-Ui([string[]]$UiArgs) {
     if ($LASTEXITCODE -ne 0 -or (($result -join "`n") -match '(?m)^### Error')) { throw 'Playwright command failed' }
 }
 New-Item -ItemType Directory -Path 'output/playwright' -Force | Out-Null
-if ($Stage -eq 'open') {
-    Invoke-Ui @('open','http://127.0.0.1:8765','--browser','chrome')
+if ($Stage -in 'open','open-web') {
+    $url = if ($Stage -eq 'open-web') { 'http://127.0.0.1:8877/docs/web-app/' } else { 'http://127.0.0.1:8765' }
+    Invoke-Ui @('open',$url,'--browser','chrome')
     Invoke-Ui @('resize','393','852')
     Invoke-Ui @('snapshot')
 } elseif ($Stage -eq 'inspect') {
@@ -31,18 +32,11 @@ if ($Stage -eq 'open') {
     if (-not $match.Success) { throw 'Health button missing from current snapshot' }
     Invoke-Ui @('click', $match.Groups[1].Value)
     Invoke-Ui @('snapshot')
-} elseif ($Stage -eq 'flows') {
-    $code = Get-Content -LiteralPath 'tools/ui-reminders.js' -Raw -Encoding UTF8
-    Invoke-Ui @('run-code', $code)
-    Invoke-Ui @('console','error')
-    Invoke-Ui @('snapshot')
-} elseif ($Stage -eq 'reminders') {
-    $code = Get-Content -LiteralPath 'tools/ui-reminders.js' -Raw -Encoding UTF8
-    Invoke-Ui @('run-code', $code)
-    Invoke-Ui @('snapshot')
-} elseif ($Stage -eq 'reliability') {
-    $code = Get-Content -LiteralPath 'tools/ui-reliability.js' -Raw -Encoding UTF8
-    Invoke-Ui @('run-code', $code)
+} elseif ($Stage -in 'flows','reminders','reliability','writing','private-backups','languages') {
+    $scriptName = if ($Stage -eq 'flows') { 'reminders' } else { $Stage }
+    Invoke-Ui @('run-code', "--filename=tools/ui-$scriptName.js")
+    if ($Stage -eq 'flows') { Invoke-Ui @('console','error') }
+    if ($scriptName -eq 'reminders') { Invoke-Ui @('snapshot') }
 } elseif ($Stage -eq 'close') {
     Invoke-Ui @('close')
 }

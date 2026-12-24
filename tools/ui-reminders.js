@@ -1,4 +1,10 @@
-async (page) => {
+async (root) => {
+  const url = new URL(root.url());
+  if (!['localhost', '127.0.0.1'].includes(url.hostname)) throw Error('Open the local Android assets first');
+  const context = await root.context().browser().newContext({locale: 'es-ES', viewport: {width:393, height:852}});
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  try {
   const checks=[], errors=[];
   const check=(value,label)=>{if(!value)throw Error(label);checks.push(label);};
   page.on('pageerror',error=>errors.push(error.message));
@@ -20,7 +26,7 @@ async (page) => {
       importBackup:()=>{},notificationSettings:()=>{window.__openedSettings=true;}
     };
   });
-  await page.reload();
+  await page.goto(url.href);
   const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('brujula-state-v1')));
   const reminder=()=>page.evaluate(()=>JSON.parse(window.BrujulaNative.readReminders()));
   check((await state()).history.length===0,'Fresh installation has no historical check-ins');
@@ -36,10 +42,15 @@ async (page) => {
   for(const [index,name] of categories.entries()){
     await page.getByRole('button',{name:name+', Sin valorar',exact:true}).click();
     if(index===0){
-      check(await page.locator('.reflection-prompts li').count()===3,'Each area offers three optional visible reflection prompts');
+      check(await page.locator('#prompts').isHidden(),'The writing space starts with a collapsed guide');
+      await page.locator('#toggle-prompts').click();
+      check(await page.locator('.reflection-prompts li:visible').count()===3,'Opening the guide reveals three optional prompts');
+      await page.locator('#toggle-prompts').click();
+      check(await page.locator('#prompts').isHidden(),'Closing the guide returns space to the note');
       check(await page.getByRole('textbox',{name:'Tu reflexión',exact:true}).inputValue()==='','Prompts never prefill the reflection note');
       await page.getByRole('textbox',{name:'Tu reflexión',exact:true}).fill('My own reflection <img src=x onerror=alert(1)>');
       check((await state()).draft.notes.health==='My own reflection <img src=x onerror=alert(1)>','Only the written answer is saved, without prompt text');
+      await page.locator('#score-panel summary').click();
       await page.getByRole('slider',{name,exact:true}).focus();
       await page.keyboard.press('Home');
       check((await state()).draft.scores.health===0,'An explicit zero is saved rather than treated as unanswered');
@@ -52,6 +63,9 @@ async (page) => {
   await page.getByRole('textbox',{name:'Dale un nombre (opcional)',exact:true}).fill('My first reflection');
   await page.getByRole('button',{name:'Guardar este momento',exact:true}).click();
   check((await state()).history.length===1,'Only an intentional evaluation becomes the first history item');
+  await page.getByRole('button',{name:'Historial',exact:true}).click();
+  check(await page.getByText('1 evaluación guardada',{exact:true}).isVisible(),'A single saved check-in uses the singular in Spanish');
+  await page.getByRole('button',{name:'Mi rueda',exact:true}).click();
   await page.reload();
   check((await state()).history[0].notes.health==='My own reflection <img src=x onerror=alert(1)>','User scores, history and literal notes survive reload without prompt text');
   const beforeGuide=await state();
@@ -91,6 +105,7 @@ async (page) => {
   await page.getByRole('button',{name:'Cerrar',exact:true}).click();
   await page.getByRole('button',{name:'Ajustes',exact:true}).click();
   await page.getByRole('button',{name:'English',exact:true}).click();
+  check(await page.getByRole('button',{name:'English',pressed:true}).isVisible(),'The selected language is exposed to assistive technology');
   await page.getByRole('button',{name:'Reflection reminder',exact:true}).click();
   check(await page.getByRole('switch',{name:'Enable reminder',exact:true}).isVisible(),'Reminder settings are translated into English');
   await page.getByRole('button',{name:'Close',exact:true}).click();
@@ -125,4 +140,5 @@ async (page) => {
   await page.evaluate(()=>localStorage.clear());await page.setViewportSize({width:393,height:852});await page.reload();
   await page.screenshot({path:'output/playwright/clean-wheel-viewport.png'});
   return {passed:checks.length,checks};
+  } finally { await context.close(); }
 }

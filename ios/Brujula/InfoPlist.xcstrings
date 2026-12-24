@@ -1,6 +1,42 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "NSMicrophoneUsageDescription": {
+      "comment": "Microphone permission for optional on-device dictation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula uses the microphone only when you tap Dictate to turn speech into text on this iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula usa el micrófono solo al tocar Dictar para convertir tu voz en texto en este iPhone."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "comment": "Speech recognition permission for optional on-device dictation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula transcribes speech on this iPhone and saves only the text of your note."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brújula convierte tu voz en texto en este iPhone. Solo guarda el texto de tu nota."
+          }
+        }
+      }
+    },
     "CFBundleDisplayName": {
       "comment": "Name under the iPhone icon.",
       "extractionState": "manual",

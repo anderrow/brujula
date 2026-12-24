@@ -31,7 +31,7 @@ test('restore validation rejects corrupt scores, notes, dates, versions and dupl
     s => s.draft.scores.family = 11,
     s => s.draft.scores.health = 4.5,
     s => s.draft.notes.health = 123,
-    s => s.draft.notes.health = 'x'.repeat(4001),
+    s => s.draft.notes.health = 'x'.repeat(20001),
     s => s.history[0].at = 'bad-date',
     s => s.history.push(C.clone(s.history[0])),
     s => delete s.draft.scores.partner,
@@ -45,6 +45,26 @@ test('old backups migrate without losing scores, notes or historical entries',()
   const migrated=C.migrate(old);
   assert.equal(migrated.version,2);assert.deepEqual(migrated.draft,old.draft);assert.deepEqual(migrated.history,old.history);assert.equal(old.version,1);
   assert.throws(()=>C.migrate({...old,version:99}));
+});
+test('a long note survives saving, editing the draft and restoring the check-in', () => {
+  const state = ratedState();
+  const note = 'a'.repeat(19_998) + '🌱';
+  state.draft.notes.health = note;
+  state.history.push(C.snapshot(state, 'A longer reflection'));
+  state.draft.notes.health = 'A new thought';
+  const restored = C.migrate(JSON.parse(C.serialize(state)));
+  assert.equal(restored.history[0].notes.health, note);
+  assert.equal(restored.draft.notes.health, 'A new thought');
+  restored.history[0].notes.health += '!';
+  assert.equal(C.validate(restored), false);
+});
+test('dictation inserts at the caret or selected range without damaging nearby text', () => {
+  assert.deepEqual(C.dictatedEdit('A walk.', 2, 2, 'quiet'), {text: 'A quiet walk.', caret: 8});
+  assert.deepEqual(C.dictatedEdit('A long walk.', 2, 6, 'quiet'), {text: 'A quiet walk.', caret: 7});
+  assert.deepEqual(C.dictatedEdit('🌱\n', 3, 3, '  Café break!  '), {text: '🌱\nCafé break!', caret: 14});
+  assert.deepEqual(C.dictatedEdit('Yes', 3, 3, '.'), {text: 'Yes.', caret: 4});
+  assert.equal(C.dictatedEdit('Keep this', 0, 9, ' '), null);
+  assert.equal(C.dictatedEdit('a'.repeat(20_000), 20_000, 20_000, 'more'), null);
 });
 test('partial averages ignore unanswered areas and preserve a deliberate zero',()=>{
   const s=C.initial();s.draft.scores.health=0;s.draft.scores.work=8;

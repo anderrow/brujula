@@ -12,7 +12,7 @@
   let releaseData=null,releaseFailed=false;
   const t=key=>translations[locale][key]??translations.en[key];
   function renderRelease(){
-    document.getElementById('hero-version').textContent=releaseData?.tag_name||t('latest');
+    document.getElementById('hero-version').textContent=t('latest');
     if(!releaseData){
       document.getElementById('release-description').textContent=t(releaseFailed?'releaseFallback':'releaseLoading');
       return;
@@ -27,6 +27,7 @@
     if(next!=='en'&&next!=='es')return;
     locale=next;
     document.documentElement.lang=locale;
+    document.querySelector('.phone img').src=locale==='es'?'app-preview.png':'app-preview-en.png';
     document.title=t('title');
     document.querySelector('meta[name="description"]').content=t('description');
     document.querySelectorAll('[data-i18n]').forEach(element=>{element.textContent=t(element.dataset.i18n);});

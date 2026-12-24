@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 enum Area: String, CaseIterable, Identifiable, Codable {
     case health, work, finances, family, friends, partner, leisure, growth
@@ -35,11 +36,26 @@ enum WheelInteraction {
 }
 
 struct Wheel: Codable, Equatable {
+    static let maximumNoteLength = 20_000
     var scores = Dictionary(uniqueKeysWithValues: Area.allCases.map { ($0.rawValue, nil as Int?) })
     var notes = Dictionary(uniqueKeysWithValues: Area.allCases.map { ($0.rawValue, "") })
 
     func score(_ area: Area) -> Int? { scores[area.rawValue] ?? nil }
     func note(_ area: Area) -> String { notes[area.rawValue] ?? "" }
+
+    static func dictatedEdit(_ note: String, selection: NSRange, words: String) -> (text: String, caret: Int)? {
+        guard !words.isEmpty, let range = Range(selection, in: note) else { return nil }
+        let before = String(note[..<range.lowerBound])
+        let after = String(note[range.upperBound...])
+        var prefix = before
+        if let last = before.last, let first = words.first, !last.isWhitespace,
+           !"(¿¡“".contains(last), !".,;:!?)".contains(first) { prefix.append(" ") }
+        prefix += words
+        if let next = after.first, !next.isWhitespace, !".,;:!?)".contains(next) { prefix.append(" ") }
+        guard prefix.utf16.count + after.utf16.count <= maximumNoteLength else { return nil }
+        return (prefix + after, prefix.utf16.count)
+    }
+
     var average: Double? {
         let values = Area.allCases.compactMap(score)
         return values.isEmpty ? nil : Double(values.reduce(0, +)) / Double(values.count)
@@ -51,7 +67,7 @@ struct Wheel: Codable, Equatable {
         return Set(scores.keys) == keys && Set(notes.keys) == keys &&
             Area.allCases.allSatisfy { area in
                 (score(area).map { (0...10).contains($0) } ?? allowUnanswered) &&
-                note(area).utf16.count <= 4000
+                note(area).utf16.count <= Self.maximumNoteLength
             }
     }
 }
@@ -60,6 +76,7 @@ struct CheckIn: Codable, Identifiable, Equatable {
     var id: String
     var at: String
     var title: String
+    var displayTitle: String { title.isEmpty ? localized("My check-in") : title }
     var scores: [String: Int?]
     var notes: [String: String]
     var wheel: Wheel { Wheel(scores: scores, notes: notes) }
@@ -111,6 +128,57 @@ struct ReflectionState: Codable, Equatable {
         let data = try encoder.encode(self)
         guard data.count <= Self.maximumBytes else { throw ReflectionError.tooLarge }
         return data
+    }
+}
+
+struct PrivateBackup: Codable {
+    static let identifier = "brujula-secure-v1"
+    static let maximumFileBytes = 11_000_000
+    let format: String
+    let payload: Data
+
+    static func generateKey() -> Data {
+        SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
+    }
+
+    static func displayKey(_ key: Data) -> String {
+        stride(from: 0, to: key.count, by: 4).map { offset in
+            key[offset..<offset + 4].map { String(format: "%02X", $0) }.joined()
+        }.joined(separator: "-")
+    }
+
+    static func parseKey(_ text: String) throws -> Data {
+        let hex = text.filter { !$0.isWhitespace && $0 != "-" }
+        guard hex.utf8.count == 64, hex.allSatisfy({ $0.isASCII && $0.isHexDigit }) else {
+            throw ReflectionError.invalidBackup
+        }
+        var result = Data()
+        var rest = hex[...]
+        while !rest.isEmpty {
+            guard let byte = UInt8(rest.prefix(2), radix: 16) else { throw ReflectionError.invalidBackup }
+            result.append(byte)
+            rest = rest.dropFirst(2)
+        }
+        return result
+    }
+
+    static func seal(_ data: Data, key: Data) throws -> Data {
+        guard data.count <= ReflectionState.maximumBytes, key.count == 32 else { throw ReflectionError.invalidBackup }
+        let box = try AES.GCM.seal(data, using: SymmetricKey(data: key), authenticating: Data(identifier.utf8))
+        guard let combined = box.combined else { throw ReflectionError.invalidBackup }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
+        return try encoder.encode(PrivateBackup(format: identifier, payload: combined))
+    }
+
+    func restore(key: String) throws -> ReflectionState {
+        guard format == Self.identifier, (28...ReflectionState.maximumBytes + 28).contains(payload.count) else {
+            throw ReflectionError.invalidBackup
+        }
+        let box = try AES.GCM.SealedBox(combined: payload)
+        let data = try AES.GCM.open(box, using: SymmetricKey(data: Self.parseKey(key)),
+                                    authenticating: Data(Self.identifier.utf8))
+        return try ReflectionState.decode(data)
     }
 }
 

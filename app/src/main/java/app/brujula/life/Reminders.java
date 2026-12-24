@@ -23,9 +23,18 @@ public final class Reminders {
     private static volatile boolean registrationFailed;
     private Reminders() { }
     private static SharedPreferences prefs(Context ctx) { return ctx.getSharedPreferences("reminders", Context.MODE_PRIVATE); }
+    private static String deviceLanguage(Context ctx) {
+        String language = ctx.getResources().getConfiguration().getLocales().get(0).getLanguage();
+        return "es".equals(language) ? "es" : "en";
+    }
     public static void ensureChannel(Context ctx) {
         NotificationManager manager = ctx.getSystemService(NotificationManager.class);
-        manager.createNotificationChannel(new NotificationChannel(CHANNEL, "Reflection reminders", NotificationManager.IMPORTANCE_DEFAULT));
+        String language = deviceLanguage(ctx);
+        try {
+            language = new JSONObject(prefs(ctx).getString("config", "{}")).optString("locale", language);
+        } catch (org.json.JSONException ignored) { /* Channel creation can use the device language. */ }
+        String name = "es".equals(language) ? "Recordatorios de reflexión" : "Reflection reminders";
+        manager.createNotificationChannel(new NotificationChannel(CHANNEL, name, NotificationManager.IMPORTANCE_DEFAULT));
     }
     public static boolean allowed(Context ctx) {
         NotificationManager manager = ctx.getSystemService(NotificationManager.class);
@@ -42,7 +51,7 @@ public final class Reminders {
             value.put("minute", value.optInt("minute", 0));
             value.put("weekday", value.optInt("weekday", 1));
             value.put("monthDay", value.optInt("monthDay", 1));
-            value.put("locale", value.optString("locale", "es"));
+            value.put("locale", value.optString("locale", deviceLanguage(ctx)));
             value.put("canNotify", allowed(ctx));
             long registeredAt = prefs(ctx).getLong("registeredAt", 0);
             boolean registered = value.getBoolean("enabled") && allowed(ctx) && registeredAt > 0 && !registrationFailed;
@@ -98,7 +107,9 @@ public final class Reminders {
     }
     public static synchronized void reschedule(Context ctx) {
         registrationFailed = true;
-        prefs(ctx).edit().putLong("registeredAt", 0).commit();
+        if (!prefs(ctx).edit().putLong("registeredAt", 0).commit()) {
+            throw new IllegalStateException("Cannot clear reminder registration status");
+        }
         ensureChannel(ctx);
         AlarmManager manager = ctx.getSystemService(AlarmManager.class);
         manager.cancel(alarm(ctx));

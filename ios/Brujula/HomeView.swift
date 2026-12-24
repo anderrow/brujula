@@ -5,6 +5,7 @@ import Charts
 struct HomeView: View {
     @EnvironmentObject private var store: ReflectionStore
     @EnvironmentObject private var reminders: ReminderStore
+    @EnvironmentObject private var backups: AutomaticBackups
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private var summaryLayout: AnyLayout { dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 12)) }
     @State private var area: Area?
@@ -13,6 +14,7 @@ struct HomeView: View {
     @State private var exportFile = false
     @State private var backup: BackupDocument?
     @State private var imported: ReflectionState?
+    @State private var encrypted: PrivateBackup?
     @State private var restore = false
     @State private var reset = false
     @State private var notice: String?
@@ -42,7 +44,7 @@ struct HomeView: View {
     }
 
     private enum Sheet: String, Identifiable {
-        case settings, reminders
+        case settings, reminders, unlock
         var id: String { rawValue }
     }
 
@@ -72,8 +74,8 @@ struct HomeView: View {
             .foregroundStyle(Palette.ink)
             .toolbar(.hidden, for: .navigationBar)
         }
-        .sheet(item: $area) { item in
-            AreaEditor(area: item, wheel: store.state.draft) { score, note in
+        .fullScreenCover(item: $area) { item in
+            AreaEditor(area: item, wheel: store.state.draft, writing: tab == .notes) { score, note in
                 store.edit(item, score: score, note: note)
             }
         }
@@ -81,6 +83,13 @@ struct HomeView: View {
             switch destination {
             case .settings: settings
             case .reminders: ReminderEditor(schedule: reminders.schedule)
+            case .unlock:
+                if let encrypted {
+                    UnlockBackup(file: encrypted) { candidate in
+                        imported = candidate
+                        dismissSettings { restore = true }
+                    }
+                }
             }
         }
         .alert(localized("Save check-in"), isPresented: $savingCheckIn) {
@@ -97,7 +106,10 @@ struct HomeView: View {
                 imported = nil
             }
             Button("Cancel", role: .cancel) { imported = nil }
-        } message: { Text("This replaces the scores, notes, and check-ins on this device.") }
+        } message: {
+            Text(localized("This replaces the scores, notes, and check-ins on this device.") + "\n" +
+                 localizedFormat("Check-ins in this backup · %lld", imported?.history.count ?? 0))
+        }
         .alert(localized("Clear local data?"), isPresented: $reset) {
             Button("Clear data", role: .destructive) {
                 Task {
@@ -105,14 +117,17 @@ struct HomeView: View {
                 }
             }
             Button("Cancel", role: .cancel) {}
-        } message: { Text("This deletes your local scores, notes, and check-ins and turns off reminders. Export a backup first if you want to keep them.") }
+        } message: {
+            Text(localized("This deletes your local scores, notes, and check-ins and turns off reminders. Export a backup first if you want to keep them.") + " " +
+                 localized("Automatic backups will stop. Existing external files will be kept."))
+        }
         .alert(localized("Brújula"), isPresented: messagePresented) {
             Button("OK") { clearMessages() }
         } message: { Text(store.error ?? reminders.error ?? notice ?? "") }
         .fileImporter(isPresented: $importFile, allowedContentTypes: [.json], onCompletion: loadBackup)
         .fileExporter(isPresented: $exportFile, document: backup, contentType: .json,
                       defaultFilename: store.ready ? "brujula-backup" : "brujula-recovery-copy") { result in
-            if case .failure(let error) = result { notice = error.localizedDescription }
+            if case .failure = result { notice = localized("Could not export the backup. Try a different location.") }
             backup = nil
         }
     }
@@ -151,8 +166,16 @@ struct HomeView: View {
             .accessibilityIdentifier("reminder-shortcut")
             Button { sheet = .settings } label: {
                 Image(systemName: "gearshape").font(.system(.title3)).frame(width: 44, height: 48)
+                    .overlay(alignment: .topTrailing) {
+                        if backups.failed || backups.cleanupFailed {
+                            Image(systemName: "exclamationmark.circle.fill")
+                                .font(.caption).foregroundStyle(Color.white, Color.red)
+                                .padding(4).accessibilityHidden(true)
+                        }
+                    }
             }
             .accessibilityLabel("Settings")
+            .accessibilityValue(backups.failed || backups.cleanupFailed ? localized("Check your backups") : "")
             .accessibilityIdentifier("settings")
         }
         .buttonStyle(.plain)
@@ -288,7 +311,7 @@ struct HomeView: View {
                 Text(store.state.draft.complete ? localized("Changes saved automatically") : localized("Rate all eight areas to save a check-in."))
                     .font(.system(.caption2)).foregroundStyle(Palette.muted)
                     .frame(maxWidth: .infinity).padding(.top, 12)
-                Label("Only on this device. No accounts or connection.", systemImage: "lock")
+                Label("Saved on this device. No account needed.", systemImage: "lock")
                     .font(.system(.caption2)).foregroundStyle(Palette.muted)
                     .frame(maxWidth: .infinity).padding(.top, 12)
             }
@@ -330,9 +353,8 @@ struct HomeView: View {
     private var notes: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                eyebrow("SPACE TO LISTEN TO YOURSELF")
-                Text("What’s behind\na number.").font(.system(.largeTitle, design: .serif)).tracking(-1.4)
-                Text("Draft notes are saved as you write. Save a check-in to keep that reflection in your history too.")
+                Text("Your notes").font(.system(.largeTitle, design: .serif)).tracking(-1.4)
+                Text("Write or dictate in any area. Your notes save as you go and become part of your next check-in.")
                     .font(.system(.subheadline)).foregroundStyle(Palette.muted).lineSpacing(5)
                 ForEach(Area.allCases) { item in
                     Button { area = item } label: {
@@ -346,13 +368,14 @@ struct HomeView: View {
                             }
                             Text(store.state.draft.note(item).isEmpty ? localized("Add a reflection…") : store.state.draft.note(item))
                                 .font(.system(.subheadline)).foregroundStyle(Palette.muted)
+                                .lineLimit(3)
                                 .lineSpacing(5).frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .reflectionCard()
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(item.title)
-                    .accessibilityValue("\(localizedScore(store.state.draft.score(item))). \(store.state.draft.note(item).isEmpty ? localized("Add a reflection") : store.state.draft.note(item))")
+                    .accessibilityValue("\(localizedScore(store.state.draft.score(item))). \(store.state.draft.note(item).isEmpty ? localized("Add a reflection") : String(store.state.draft.note(item).prefix(120)))")
                     .accessibilityIdentifier("note-\(item.rawValue)")
                 }
             }
@@ -403,7 +426,7 @@ struct HomeView: View {
                                     .font(.system(.caption2)).foregroundStyle(Palette.muted)
                             }
                             HStack {
-                                Text(entry.title).font(.system(.body).weight(.semibold))
+                                Text(entry.displayTitle).font(.system(.body).weight(.semibold))
                                 Spacer()
                                 if let average = entry.wheel.average {
                                     Text(average, format: .number.precision(.fractionLength(1)))
@@ -474,20 +497,13 @@ struct HomeView: View {
                         .font(.footnote).foregroundStyle(Palette.muted)
                 }
                 Section("Privacy") {
-                    Text("Your reflections stay on this device. Brújula has no account, ads, or analytics.")
+                    Text("Your scores, notes and history are saved on this iPhone. Brújula has no accounts, ads or analytics.")
                     NavigationLink("Privacy policy") { privacy }
                 }
-                Section("Backups") {
-                    Button(store.ready ? localized("Export backup") : localized("Export preserved data (recovery copy)")) {
-                        do {
-                            backup = BackupDocument(data: try store.ready ? store.state.encoded() : store.originalData())
-                            dismissSettings { exportFile = true }
-                        } catch { notice = error.localizedDescription }
-                    }
-                    Button("Restore backup") { dismissSettings { importFile = true } }
-                    Text("Backups include your notes and are not encrypted by Brújula. They work on iPhone and Android.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
+                BackupSettings { data in
+                    backup = BackupDocument(data: data)
+                    dismissSettings { exportFile = true }
+                } restore: { dismissSettings { importFile = true } }
                 Section {
                     Button("Clear data and start fresh", role: .destructive) { dismissSettings { reset = true } }
                         .disabled(reminders.busy)
@@ -510,6 +526,7 @@ struct HomeView: View {
     }
 
     private func settingsDismissed() {
+        encrypted = nil
         let action = afterSettings
         afterSettings = nil
         action?()
@@ -523,12 +540,19 @@ struct HomeView: View {
             Section("Reminders") {
                 Text("Reminders are off by default. If you enable one, iOS schedules it locally. Notifications never include scores or notes.")
             }
+            Section("Optional dictation") {
+                Text("Dictate uses the microphone only when you start dictation and the system supports on-device speech recognition. Brújula saves editable text and never stores audio. If you use your keyboard’s microphone, the keyboard provider’s privacy settings apply. It may process speech online.")
+            }
+            Section("Backups") {
+                Text("Brújula encrypts your wheel, notes and history before saving a backup. Keep the recovery key separate. Older JSON backups and emergency recovery files may be unencrypted.")
+                Text("Automatic backups are optional. Brújula remembers your chosen folder and keeps the key in this iPhone’s Keychain. Your provider handles uploads. The last backup time confirms a file was written. Syncing may still be in progress.")
+            }
             Section("Retention and deletion") {
-                Text("Use Settings → Clear data and start fresh or remove the app to delete its local data. Exported backups are separate. You choose where to save them and are responsible for deleting them.")
+                Text("Clearing local data stops automatic backups and reminders. External files are kept until you delete them separately.")
             }
             Section("Contact") {
                 Link("Brújula project and support", destination: URL(string: "https://github.com/anderrow/brujula/issues")!)
-                Text("Support issues are public. Do not include private notes, scores, or backups.")
+                Text("Support issues are public. Never post private notes, scores, backup files or recovery keys.")
             }
         }
         .navigationTitle(localized("Privacy policy"))
@@ -540,8 +564,16 @@ struct HomeView: View {
             let url = try result.get()
             let accessed = url.startAccessingSecurityScopedResource()
             defer { if accessed { url.stopAccessingSecurityScopedResource() } }
-            imported = try ReflectionState.decode(LocalFiles.read(url))
-            restore = true
-        } catch { notice = localized("Could not open the backup. Choose a valid Brújula JSON file under 8 MB.") }
+            let data = try LocalFiles.read(url, limit: PrivateBackup.maximumFileBytes)
+            if let privateFile = try? JSONDecoder().decode(PrivateBackup.self, from: data) {
+                guard privateFile.format == PrivateBackup.identifier else { throw ReflectionError.invalidBackup }
+                encrypted = privateFile
+                sheet = .unlock
+            } else {
+                imported = try ReflectionState.decode(data)
+                restore = true
+            }
+        } catch CocoaError.userCancelled { }
+        catch { notice = localized("This file is not a valid Brújula backup.") }
     }
 }
