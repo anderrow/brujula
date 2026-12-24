@@ -15,6 +15,19 @@ test('Shared interface has complete, distinct English and Spanish translations',
  const source=read('app/src/main/assets/web/app.js')+read('app/src/main/assets/web/dictation.js');
  for(const [,key] of source.matchAll(/\bt\('([^']+)'\)/g))assert.ok(key in copy.en,'Missing UI key: '+key);
 });
+test('Both languages show the Android release version in the shared interface',()=>{
+ const version=read('app/build.gradle').match(/versionName\s+'([^']+)'/)[1];
+ const copy=sharedCopy();
+ for(const locale of ['en','es'])assert.ok(copy[locale].version.includes('Brújula '+version+' '));
+});
+test('The website offers the stable APK and its checksum even without JavaScript',()=>{
+ const html=read('docs/index.html');
+ const apk='https://github.com/anderrow/brujula/releases/latest/download/Brujula.apk';
+ const links=Array.from(html.matchAll(/<a\b[^>]*\bdata-download\b[^>]*>/g),match=>match[0]);
+ assert.equal(links.length,2);
+ for(const link of links)assert.ok(link.includes('href="'+apk+'"'));
+ assert.ok(html.match(/<a\b[^>]*\bdata-checksum\b[^>]*>/)[0].includes('href="'+apk+'.sha256"'));
+});
 test('Website translations cover every marked element and include native installation',()=>{
  const context={window:{}};vm.runInNewContext(read('docs/translations.js'),context);
  const copy=context.window.BRUJULA_TRANSLATIONS;complete(copy);

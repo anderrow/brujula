@@ -12,7 +12,7 @@
   let releaseData=null,releaseFailed=false;
   const t=key=>translations[locale][key]??translations.en[key];
   function renderRelease(){
-    document.getElementById('hero-version').textContent=releaseData?.tag_name||t('latest');
+    document.getElementById('hero-version').textContent=t('latest');
     if(!releaseData){
       document.getElementById('release-description').textContent=t(releaseFailed?'releaseFallback':'releaseLoading');
       return;
